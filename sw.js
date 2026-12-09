@@ -5,7 +5,7 @@
 // a cache-first document never updates, and players sit on an old build
 // forever without knowing it. Network-first keeps them current when they
 // have signal, and the cache still carries them when they do not.
-const CACHE = 'ams-adventure-v3';
+const CACHE = 'ams-adventure-v4';
 const ASSETS = ['./', './index.html', './manifest.json'];
 
 self.addEventListener('install', (e) => {
