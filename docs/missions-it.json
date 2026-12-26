@@ -2,7 +2,7 @@
  "1": {
   "title": "Caccia alle Texture dei Mattoni",
   "desc": "Tocca 5 muri diversi di case sui canali del Seicento lungo la Herengracht. Ogni mattone è ruvido, liscio, polveroso o friabile? Descrivili uno per uno nel tuo diario.",
-  "challenge": "Trova 5 texture DIVERSE e descrivile con parole tue. Disegna lo schema con cui sono posati i mattoni. Poi la vera domanda: ogni mattone di queste vecchie case è stato modellato a mano e cotto sul fuoco a legna, quindi non ne è uscito uno uguale all'altro. Trova lì vicino un muro di mattoni moderno e confronta: riesci a capire quali mattoni sono stati fatti da una macchina, e da cosa lo capisci?"
+  "challenge": "Trova 5 texture DIVERSE e descrivile con parole tue. Disegna lo schema con cui sono posati i mattoni. Poi la vera domanda: ogni mattone di queste vecchie case è stato modellato a mano e cotto in un forno che non scaldava mai in modo uniforme, quindi non ne è uscito uno uguale all'altro. Trova lì vicino un muro di mattoni moderno e confronta: riesci a capire quali mattoni sono stati fatti da una macchina, e da cosa lo capisci?"
  },
  "2": {
   "title": "Caccia ai Riflessi nel Canale",
@@ -37,7 +37,7 @@
  "8": {
   "title": "Il Traghetto Gratis per Noord",
   "desc": "Passa dietro la Stazione Centrale fino alla riva dell'IJ e prendi il traghetto GRATUITO del GVB per Amsterdam-Noord. Funziona 24 ore su 24 ed è completamente gratis! Guarda Amsterdam rimpicciolirsi alle tue spalle.",
-  "challenge": "Fai andata E ritorno, e dall'acqua conta i campanili nello skyline. Poi osserva la traversata in sé: niente biglietto, niente tornello, niente coda, e funziona tutta la notte. Ogni altro modo di muoversi in questa città costa. Perché Amsterdam avrebbe deciso che proprio questa traversata deve essere gratis? Pensa a chi vive dall'altra parte, e a cosa cambierebbe per loro se non lo fosse."
+  "challenge": "Fai andata E ritorno, e dall'acqua conta i campanili nello skyline. Poi osserva la traversata in sé: niente biglietto, niente tornello, niente coda, e funziona tutta la notte. Il tram, l'autobus e la metro si pagano. Perché Amsterdam avrebbe deciso che proprio questa traversata deve essere gratis? Pensa a chi vive dall'altra parte, e a cosa cambierebbe per loro se non lo fosse."
  },
  "9": {
   "title": "Il Segreto di Singel 7",
@@ -66,7 +66,7 @@
  },
  "14": {
   "title": "In Piedi su 60.000 Persone",
-  "desc": "La Oude Kerk è l'edificio più antico di Amsterdam: una chiesa di pietra consacrata nel 1306, nel punto in cui dal 1213 sorgeva una cappella di legno. Entra e guarda in basso. Quel pavimento non è lastricato: sono 2.500 lapidi, e sotto i tuoi piedi sono sepolte circa 60.000 persone. (L'ingresso alla Oude Kerk è a pagamento; è gratuito con la Museumkaart o la Stadspas.)",
+  "desc": "La Oude Kerk è l'edificio più antico di Amsterdam: una chiesa di pietra consacrata nel 1306, nel punto in cui dal 1213 sorgeva una cappella di legno. Entra e guarda in basso. Quel pavimento non è lastricato: sono 2.500 lapidi, e nel corso dei secoli qui sono state sepolte circa 60.000 persone. (L'ingresso alla Oude Kerk è a pagamento; è gratuito con la Museumkaart o la Stadspas.)",
   "challenge": "Fai il calcolo lì in piedi: 60.000 persone sotto 2.500 lapidi, quante sepolture per lapide? Poi trova la tomba di Saskia van Uylenburgh, moglie di Rembrandt, sotto il piccolo organo del coro; morì nel 1642, a 29 anni. Infine guarda IN ALTO il soffitto di legno, costruito intorno al 1390 con quercia estone. È la più grande volta lignea medievale d'Europa e si regge da oltre 600 anni senza alcun rinforzo moderno. Che cosa la tiene su?"
  },
  "15": {
@@ -127,7 +127,7 @@
  "26": {
   "title": "La Grande Caccia ai Frontoni",
   "desc": "Alza lo sguardo su una qualsiasi casa sui canali e troverai un frontone (gevel): la parte decorativa in cima all'edificio. Amsterdam ne ha sei tipi principali: a gradoni (trapgevel), a campana (klokgevel), a collo (halsgevel), a beccuccio (tuitgevel), a cornicione (lijstgevel) e a punta (puntgevel). Cammina lungo la Herengracht e guarda quanti ne riesci a trovare.",
-  "challenge": "Tombola dei frontoni: le sei forme sono a gradoni, a campana, a collo, a beccuccio, a cornicione e a punta. Grida il nome appena ne vedi una: vince chi ne trova per primo quattro diverse, e tutte e sei fanno tombola. Quale vedi più spesso? Il frontone a gradoni è il più antico e quello a collo è arrivato dopo: riesci a capire quale tratto della Herengracht è stato costruito per primo? Perché i mercanti di Amsterdam facevano a gara con il frontone della propria casa?"
+  "challenge": "Tombola dei frontoni: le sei forme sono a gradoni, a campana, a collo, a beccuccio, a cornicione e a punta. Grida il nome appena ne vedi una: vince chi ne trova per primo quattro diverse, e tutte e sei fanno tombola. Quale vedi più spesso? Il frontone a gradoni è arrivato prima e quello a collo ne è derivato: riesci a capire quale tratto della Herengracht è stato costruito per primo? Perché i mercanti di Amsterdam facevano a gara con il frontone della propria casa?"
  },
  "27": {
   "title": "La Scuola della Bici",
@@ -186,7 +186,7 @@
  },
  "38": {
   "title": "I Pescatori di Bici",
-  "desc": "Amsterdam detiene un record mondiale che nessuno si aspettava: più biciclette ripescate dalle sue acque di qualsiasi altra città sulla Terra. Ogni anno tra le 12.000 e le 15.000 bici vengono tirate fuori dai canali da una barca con un enorme artiglio di metallo davanti. Sporgiti da un ponte (tieniti forte!) e guarda giù nell'acqua.",
+  "desc": "Ad Amsterdam esiste un mestiere che si trova in poche città: il pescatore di biciclette. Ogni anno tra le 10.000 e le 15.000 bici vengono tirate fuori dai canali da una barca con un enorme artiglio di metallo davanti. Mettiti alla ringhiera di un ponte con il tuo adulto, piedi per terra, e guarda giù nell'acqua.",
   "challenge": "Guarda in tre canali diversi. Riesci a vedere qualcosa sotto la superficie: un manubrio, una ruota, una forma che non dovrebbe essere lì? Ne escono migliaia ogni anno, il che vuol dire che ogni giorno ne finiscono dentro di nuove. Come ci arrivano secondo te? Scrivi tre modi diversi in cui una bicicletta può finire in un canale."
  },
  "39": {
@@ -196,7 +196,7 @@
  },
  "40": {
   "title": "Il Passaggio Attraverso il Museo",
-  "desc": "Una pista ciclabile attraversa il centro esatto del Rijksmuseum. Dal 1885 la gente ha il diritto di passare sotto questo edificio, e ancora oggi lo usano circa 15.000 ciclisti al giorno. Quando il museo è stato ristrutturato, gli architetti volevano chiudere il passaggio. I ciclisti di Amsterdam li hanno portati in tribunale, e hanno vinto. La ristrutturazione è durata più di dieci anni e il passaggio è rimasto.",
+  "desc": "Una pista ciclabile attraversa il centro esatto del Rijksmuseum. Dal 1885 la gente ha il diritto di passare sotto questo edificio, e ancora oggi lo usano circa 15.000 ciclisti al giorno. Quando il museo è stato ristrutturato, gli architetti volevano chiudere il passaggio. I ciclisti di Amsterdam si sono opposti per più di dieci anni, e hanno vinto. Nel 2013 ci sono ripassati in bici.",
   "challenge": "Mettiti dentro il passaggio. Conta quanti ciclisti passano in tre minuti, poi calcola quanti all'ora. Ascolta anche: qui suonano spesso dei musicisti per via dell'eco. Poi la vera domanda: il museo è proprietario dell'edificio, ma la gente ha mantenuto il diritto di attraversarlo in bici. Chi pensi che dovrebbe vincere una discussione così, e perché?"
  },
  "41": {
