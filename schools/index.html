@@ -23,11 +23,13 @@
 
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='26' fill='%239C3A28'/%3E%3Ccircle cx='38' cy='78' r='18' fill='none' stroke='%23F7F4EC' stroke-width='5.5'/%3E%3Ccircle cx='82' cy='78' r='18' fill='none' stroke='%23F7F4EC' stroke-width='5.5'/%3E%3Cpath d='M38 78 L60 42 L82 78' fill='none' stroke='%23F7F4EC' stroke-width='5' stroke-linejoin='round'/%3E%3Cpath d='M60 42 L60 30 M50 58 L68 58' stroke='%23F7F4EC' stroke-width='4.5' stroke-linecap='round'/%3E%3C/svg%3E">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Public+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 
 <style>
+/* Fonts ship with the page: nobody's browser calls Google */
+@font-face{font-family:'Fraunces';src:url(fonts/fraunces.woff2) format('woff2');font-weight:100 900;font-display:swap;}
+@font-face{font-family:'Public Sans';src:url(fonts/public-sans.woff2) format('woff2');font-weight:100 900;font-display:swap;}
+@font-face{font-family:'IBM Plex Mono';src:url(fonts/ibm-plex-mono-400.woff2) format('woff2');font-weight:400;font-display:swap;}
+@font-face{font-family:'IBM Plex Mono';src:url(fonts/ibm-plex-mono-500.woff2) format('woff2');font-weight:500;font-display:swap;}
 :root{
   --paper:#F7F4EC;
   --paper-2:#FFFDF8;
@@ -207,6 +209,8 @@ tbody tr:nth-child(odd){background:var(--canal-wash);}
 }
 .subj{font-weight:600;white-space:nowrap;}
 .miss{color:var(--ink-soft);}
+.kd-old{opacity:.75;}
+@media(max-width:640px){.kd-old::before{content:'2006: ';}}
 .caveat{
   font-size:13.5px;color:var(--ink-faint);margin-top:13px;
   padding-left:13px;border-left:2px solid var(--rule);max-width:62ch;
@@ -365,70 +369,86 @@ footer{
     <div class="sec-kicker"><span class="en">Curriculum</span><span class="nl">Kerndoelen</span></div>
     <h2><span class="en">Mapped to the Dutch kerndoelen</span><span class="nl">Gekoppeld aan de kerndoelen</span></h2>
     <p>
-      <span class="en">Missions were written against the SLO kerndoelen for primary education. A selection, with the mission that carries each one:</span>
-      <span class="nl">De opdrachten zijn geschreven vanuit de SLO-kerndoelen voor het basisonderwijs. Een selectie, met de opdracht die er invulling aan geeft:</span>
+      <span class="en">The strongest match is the new goal 25C: pupils explore the area around their school from geographical, historical, economic and social angles, and recognise its heritage. A selection, with the new number, the 2006 number and the missions that carry each one:</span>
+      <span class="nl">De sterkste aansluiting is het nieuwe kerndoel 25C: de leerling verkent de omgeving van de school vanuit geografische, historische, economische en sociale invalshoeken, en herkent het erfgoed. Een selectie, met het nieuwe nummer, het nummer uit 2006 en de opdrachten die er invulling aan geven:</span>
     </p>
     <div class="tablewrap">
       <table>
         <thead>
           <tr>
-            <th><span class="en">Code</span><span class="nl">Code</span></th>
+            <th><span class="en">New</span><span class="nl">Nieuw</span></th>
+            <th><span class="en">2006</span><span class="nl">2006</span></th>
             <th><span class="en">Area</span><span class="nl">Gebied</span></th>
             <th><span class="en">Carried by</span><span class="nl">Ingevuld door</span></th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td class="kd">KD 1 · 2</td>
-            <td class="subj"><span class="en">Dutch — oral</span><span class="nl">Nederlands — mondeling</span></td>
+            <td class="kd">4A</td>
+            <td class="kd kd-old">1 · 2</td>
+            <td class="subj"><span class="en">Dutch — conversation</span><span class="nl">Nederlands — gesprekken</span></td>
             <td class="miss"><span class="en">Tram Language Catcher; Bestel in het Nederlands — listening to tram announcements, then ordering in a café unaided</span><span class="nl">Tramtaalleer; Bestel in het Nederlands — luisteren naar omroepen, daarna zelfstandig bestellen in een café</span></td>
           </tr>
           <tr>
-            <td class="kd">KD 4 · 5 · 9</td>
-            <td class="subj"><span class="en">Dutch — written</span><span class="nl">Nederlands — schriftelijk</span></td>
+            <td class="kd">3A · 3C</td>
+            <td class="kd kd-old">4 · 5 · 9</td>
+            <td class="subj"><span class="en">Dutch — writing</span><span class="nl">Nederlands — schrijven</span></td>
             <td class="miss"><span class="en">Dutchspotter; The House on Prinsengracht — collecting unfamiliar words from signage; diary writing in response to the Secret Annex</span><span class="nl">Nederlandsspotter; Het Huis aan de Prinsengracht — woorden verzamelen van straatborden; dagboekschrijven n.a.v. het Achterhuis</span></td>
           </tr>
           <tr>
-            <td class="kd">KD 24 · 33</td>
-            <td class="subj"><span class="en">Mathematics</span><span class="nl">Rekenen</span></td>
+            <td class="kd">7B</td>
+            <td class="kd kd-old">—</td>
+            <td class="subj"><span class="en">Dutch — language change</span><span class="nl">Nederlands — taalverandering</span></td>
+            <td class="miss"><span class="en">The Words Nobody Knows They Know — Yiddish words in Amsterdam Dutch, and why they stayed</span><span class="nl">De Woorden die Niemand Weet — Jiddische woorden in het Amsterdams, en waarom ze bleven</span></td>
+          </tr>
+          <tr>
+            <td class="kd">12A · 18A</td>
+            <td class="kd kd-old">24 · 33</td>
+            <td class="subj"><span class="en">Mathematics in real life</span><span class="nl">Rekenen in de echte wereld</span></td>
             <td class="miss"><span class="en">Bridge Counter; Standing on 60,000 People; The Nutmeg Millionaires — predicting and checking estimates, division, historical currency</span><span class="nl">Bruggen Tellen; Je Staat op 60.000 Mensen; De Nootmuskaatmiljonairs — schattingen voorspellen en controleren, delen, historische valuta</span></td>
           </tr>
           <tr>
-            <td class="kd">KD 47 · 50</td>
-            <td class="subj"><span class="en">Geography</span><span class="nl">Aardrijkskunde</span></td>
-            <td class="miss"><span class="en">Albert Cuyp Market Safari; Singel 7 Secret — reading a city's spatial and economic layout on foot</span><span class="nl">Albert Cuypmarkt Safari; Singel 7: Klopt het Verhaal? — de ruimtelijke en economische opbouw van een stad te voet lezen</span></td>
+            <td class="kd">25C · 26B</td>
+            <td class="kd kd-old">47 · 50</td>
+            <td class="subj"><span class="en">Exploring the local area</span><span class="nl">De eigen omgeving verkennen</span></td>
+            <td class="miss"><span class="en">Albert Cuyp Market Safari; Singel 7 Secret; Water Level Logic at Locks — how a city uses its space, earns its living and manages its water</span><span class="nl">Albert Cuypmarkt Safari; Singel 7: Klopt het Verhaal?; Hoe Werkt een Sluis? — hoe een stad haar ruimte gebruikt, geld verdient en het water regelt</span></td>
           </tr>
           <tr>
-            <td class="kd">KD 51 · 52 · 53</td>
+            <td class="kd">27A · 27B</td>
+            <td class="kd kd-old">51 · 52 · 53</td>
             <td class="subj"><span class="en">History</span><span class="nl">Geschiedenis</span></td>
             <td class="miss"><span class="en">Begijnhof; The Nutmeg Millionaires; Prinsengracht 263 — medieval city, Dutch Golden Age trade, and the Second World War, each at its own address</span><span class="nl">Begijnhof; De Nootmuskaatmiljonairs; Prinsengracht 263 — middeleeuwse stad, Gouden Eeuw en Tweede Wereldoorlog, elk op de eigen plek</span></td>
           </tr>
           <tr>
-            <td class="kd">KD 40 · 42</td>
+            <td class="kd">28E</td>
+            <td class="kd kd-old">35</td>
+            <td class="subj"><span class="en">Traffic</span><span class="nl">Verkeer</span></td>
+            <td class="miss"><span class="en">Bike Law School — watching a real junction and comparing what cyclists do with the rules</span><span class="nl">Verkeersschool op de Fiets — een echte kruising observeren en vergelijken met de verkeersregels</span></td>
+          </tr>
+          <tr>
+            <td class="kd">29A · 32C</td>
+            <td class="kd kd-old">40 · 42</td>
             <td class="subj"><span class="en">Nature &amp; science</span><span class="nl">Natuur &amp; techniek</span></td>
             <td class="miss"><span class="en">The Parakeet Problem; The Great Bird Sit; Canal Science Lab — identifying local species and arguing about an invasive one, a point count uploaded to waarneming.nl, and comparing the water of two canals</span><span class="nl">Het Parkietenprobleem; De Grote Vogelteldag; Grachtenwaterlab — inheemse soorten herkennen en over een invasieve soort discussiëren, een punttelling die naar waarneming.nl gaat, en het water van twee grachten vergelijken</span></td>
           </tr>
           <tr>
-            <td class="kd">KD 54 · 55</td>
+            <td class="kd">36A · 37A</td>
+            <td class="kd kd-old">54 · 55</td>
             <td class="subj"><span class="en">Arts</span><span class="nl">Kunstzinnig</span></td>
             <td class="miss"><span class="en">Draw the Jordaan; Rijksmuseum Treasure Hunt — fifteen minutes of observational drawing; working out how Rembrandt shows who matters without a single word</span><span class="nl">Teken de Jordaan; Rijksmuseum Schattenjacht — vijftien minuten waarnemend tekenen; uitzoeken hoe Rembrandt laat zien wie er het belangrijkst is, zonder één woord</span></td>
           </tr>
           <tr>
-            <td class="kd">KD 56</td>
+            <td class="kd">25C · 37B</td>
+            <td class="kd kd-old">56</td>
             <td class="subj"><span class="en">Heritage</span><span class="nl">Erfgoed</span></td>
             <td class="miss"><span class="en">Present across the canal-house, gable-stone and Begijnhof missions</span><span class="nl">Aanwezig in de opdrachten over grachtenpanden, gevelstenen en het Begijnhof</span></td>
-          </tr>
-          <tr>
-            <td class="kd">KD 57 · 58</td>
-            <td class="subj"><span class="en">Movement</span><span class="nl">Bewegen</span></td>
-            <td class="miss"><span class="en">Sustained walking is structural — a district is covered on foot, in groups, over several hours</span><span class="nl">Langdurig lopen zit in de opzet — een stadsdeel wordt te voet en in groepjes afgelegd</span></td>
           </tr>
         </tbody>
       </table>
     </div>
     <p class="caveat">
-      <span class="en">This alignment is the author's own mapping, offered so teachers can place the missions in their planning. It is not an SLO certification, and I am happy to walk through it with a curriculum coordinator.</span>
-      <span class="nl">Deze koppeling is een eigen inschatting van de maker, bedoeld om de opdrachten in de planning te kunnen plaatsen. Het is geen SLO-certificering; ik licht het graag toe aan een leerplancoördinator.</span>
+      <span class="en">New numbers follow the SLO edition of July 2026. Dutch and mathematics have been in force since 1 August 2026; the other subjects are due to follow in 2027, and every school must have switched by August 2031. These goals cover primary school only. This alignment is the author's own mapping, offered so teachers can place the missions in their planning. It is not an SLO certification, and I am happy to walk through it with a curriculum coordinator.</span>
+      <span class="nl">De nieuwe nummers volgen de SLO-uitgave van juli 2026. Nederlands en rekenen-wiskunde gelden sinds 1 augustus 2026; de andere leergebieden volgen naar verwachting in 2027, en in augustus 2031 moeten alle scholen over zijn. Deze doelen gelden alleen voor het basisonderwijs. Deze koppeling is een eigen inschatting van de maker, bedoeld om de opdrachten in de planning te kunnen plaatsen. Het is geen SLO-certificering; ik licht het graag toe aan een leerplancoördinator.</span>
     </p>
 
     <div class="pyp">
@@ -437,8 +457,8 @@ footer{
         <span class="nl">Internationale scholen · IB PYP</span>
       </div>
       <p>
-        <span class="en">For schools running the Primary Years Programme, the missions sit inside three transdisciplinary themes — and the whole app doubles as host-country integration, since every mission happens in the city your students live in and half of them involve Dutch.</span>
-        <span class="nl">Voor scholen met het Primary Years Programme vallen de opdrachten binnen drie transdisciplinaire thema's — en de app werkt tegelijk als kennismaking met het gastland: elke opdracht speelt zich af in de stad waar de leerlingen wonen, en de helft raakt aan het Nederlands.</span>
+        <span class="en">For schools running the Primary Years Programme, the missions sit inside three transdisciplinary themes — and the whole app doubles as host-country integration, since every mission happens in the city your students live in and nine of them work directly on language.</span>
+        <span class="nl">Voor scholen met het Primary Years Programme vallen de opdrachten binnen drie transdisciplinaire thema's — en de app werkt tegelijk als kennismaking met het gastland: elke opdracht speelt zich af in de stad waar de leerlingen wonen, en negen opdrachten draaien om taal.</span>
       </p>
       <ul class="themes">
         <li>
