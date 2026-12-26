@@ -613,6 +613,11 @@ button:active{transform:scale(0.93);}
 /* ── Modals ── */
 .modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.88);z-index:1000;align-items:flex-end;justify-content:center;padding:0;}
 .modal.active{display:flex;}
+.ask{margin:auto;width:min(340px,calc(100vw - 32px));padding:22px 20px;border:3px solid var(--yellow,#FFD000);border-radius:20px;background:#1E0A52;color:#fff;text-align:center;font-family:'Fredoka',sans-serif;}
+.ask::backdrop{background:rgba(0,0,0,0.8);}
+.ask p{white-space:pre-line;font-size:1.05em;line-height:1.4;margin-bottom:14px;}
+.ask input{width:100%;padding:10px;margin-bottom:14px;border:2px solid rgba(255,208,0,0.5);border-radius:12px;background:rgba(255,255,255,0.08);color:#fff;font:600 1.6em 'Fredoka',sans-serif;letter-spacing:.4em;text-align:center;}
+.ask .btn+.btn{margin-top:8px;}
 .mc{
   background:linear-gradient(160deg,#2D1278,#1A0850);
   border-radius:22px 22px 0 0;padding:22px;
@@ -879,6 +884,16 @@ button:active{transform:scale(0.93);}
     </div>
   </div>
 </div>
+
+<!-- Questions for the parent: PIN, reset. In the page, because browsers may block pop-ups -->
+<dialog id="askBox" class="ask" aria-labelledby="askMsg">
+  <div>
+    <p id="askMsg"></p>
+    <input id="askPin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" aria-labelledby="askMsg" onkeydown="if(event.key==='Enter'){event.preventDefault();askBox.close('ok')}">
+    <button class="btn ylw pop" type="button" id="askOk" onclick="askBox.close('ok')">OK</button>
+    <button class="btn sec pop" type="button" id="askNo" data-i18n="cancel" onclick="askBox.close('')">Cancel</button>
+  </div>
+</dialog>
 
 <!-- Lightbox -->
 <div id="lbModal" class="modal" onclick="closeModal('lbModal')">
@@ -1703,6 +1718,7 @@ const UI = {
   psDistricts:   ['Districts finished', 'Wijken afgerond'],
   psBadges:      ['Badges earned', 'Badges verdiend'],
   psTop:         ['Top skill', 'Sterkste talent'],
+  cancel:        ['Cancel', 'Annuleren'],
   pinWelcome:    ['Welcome, parent!\n\nSet a 4-digit PIN to protect this area:', 'Welkom!\n\nKies een pincode van 4 cijfers om dit deel voor ouders te beveiligen:'],
   pin4:          ['Please enter exactly 4 digits.', 'Vul precies 4 cijfers in.'],
   pinConfirm:    ['Confirm your PIN:', 'Bevestig je pincode:'],
@@ -2055,38 +2071,51 @@ function changeProfile() {
 // ═══════════════════════════════════════════════════════════════════
 // PARENT GATE
 // ═══════════════════════════════════════════════════════════════════
-function parentGate(cb) {
-  const stored = localStorage.getItem('amsAdv3_pin');
-  if (!stored) {
-    const pin = window.prompt(tr('pinWelcome'));
-    if (!pin) return;
-    if (!/^\d{4}$/.test(pin)) { alert(tr('pin4')); return; }
-    const confirm = window.prompt(tr('pinConfirm'));
-    if (confirm !== pin) { alert(tr('pinMismatch')); return; }
-    localStorage.setItem('amsAdv3_pin', pin);
-    cb();
-  } else {
-    const entered = window.prompt(tr('pinEnter'));
-    if (entered === null) return;
-    entered === stored ? cb() : alert(tr('pinWrong'));
-  }
+// Resolves to the PIN typed, true for OK, or null when the parent backs out
+function ask(msg, kind) {
+  const box = document.getElementById('askBox'), pin = document.getElementById('askPin');
+  document.getElementById('askMsg').textContent = msg;
+  pin.value = ''; pin.hidden = kind !== 'pin';
+  document.getElementById('askNo').hidden = kind === 'tell';
+  box.returnValue = '';
+  box.showModal();
+  document.getElementById(kind === 'pin' ? 'askPin' : kind === 'sure' ? 'askNo' : 'askOk').focus();
+  return new Promise(done => box.addEventListener('close', () => {
+    const v = box.returnValue === 'ok' ? (kind === 'pin' ? pin.value : true) : null;
+    pin.value = '';
+    done(v);
+  }, {once:true}));
 }
-function changePin() {
-  const stored = localStorage.getItem('amsAdv3_pin');
-  if (stored) {
-    const current = window.prompt(tr('pinCurrent'));
-    if (current !== stored) { alert(tr('pinWrong')); return; }
-  }
-  const pin = window.prompt(tr('pinNew'));
-  if (!pin || !/^\d{4}$/.test(pin)) { alert(tr('pin4')); return; }
-  const confirm = window.prompt(tr('pinNewConfirm'));
-  if (confirm !== pin) { alert(tr('pinMismatch2')); return; }
+async function choosePin(first, again, mismatch) {
+  const pin = await ask(tr(first), 'pin');
+  if (pin === null) return false;
+  if (!/^\d{4}$/.test(pin)) { await ask(tr('pin4'), 'tell'); return false; }
+  const repeat = await ask(tr(again), 'pin');
+  if (repeat === null) return false;
+  if (repeat !== pin) { await ask(tr(mismatch), 'tell'); return false; }
   localStorage.setItem('amsAdv3_pin', pin);
-  alert(tr('pinUpdated'));
+  return true;
+}
+async function enterPin(msg) {
+  const entered = await ask(tr(msg), 'pin');
+  if (entered === null) return false;
+  if (entered === localStorage.getItem('amsAdv3_pin')) return true;
+  await ask(tr('pinWrong'), 'tell');
+  return false;
+}
+async function parentGate(cb) {
+  const ok = localStorage.getItem('amsAdv3_pin')
+    ? await enterPin('pinEnter')
+    : await choosePin('pinWelcome', 'pinConfirm', 'pinMismatch');
+  if (ok) cb();
+}
+async function changePin() {
+  if (localStorage.getItem('amsAdv3_pin') && !await enterPin('pinCurrent')) return;
+  if (await choosePin('pinNew', 'pinNewConfirm', 'pinMismatch2')) ask(tr('pinUpdated'), 'tell');
 }
 
-function secureReset() {
-  if (!confirm(tr('resetConfirm'))) return;
+async function secureReset() {
+  if (!await ask(tr('resetConfirm'), 'sure')) return;
   S = freshState(); photoKeys.clear();
   // After any save still in flight, so it cannot put the old progress back
   photoQueue = photoQueue.then(async () => {
@@ -3307,6 +3336,7 @@ function dimissReminder() {
 // Keyboard: cards act like the buttons they look like, Escape closes a sheet
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') {
+    if (document.getElementById('askBox').open) return;
     const top = ['lbModal','mModal'].find(id => document.getElementById(id).classList.contains('active'));
     if (top) closeModal(top);
   } else if ((e.key === 'Enter' || e.key === ' ') && e.target.matches?.('.mcard,.mreg,.age-card,.char-card')) {
