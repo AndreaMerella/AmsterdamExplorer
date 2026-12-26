@@ -642,6 +642,18 @@ button:active{transform:scale(0.93);}
 }
 .mcls:active{transform:scale(0.88);}
 .mtitle{font-family:'Bangers',cursive;font-size:1.7em;color:var(--gold);margin-bottom:2px;letter-spacing:2px;}
+.say{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;margin-bottom:13px;border:2px solid var(--cyan);border-radius:14px;background:rgba(0,207,255,0.14);color:#fff;font:600 1.05em 'Fredoka',sans-serif;cursor:pointer;}
+.say[aria-pressed=true]{background:var(--cyan);color:#06222e;}
+.say-msg{color:#FFD98A;font-size:.92em;margin:-5px 0 12px;}
+.say-msg:empty{display:none;}
+.ysteps{list-style:none;counter-reset:y;margin-bottom:14px;}
+.ysteps li{counter-increment:y;display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:8px;border:2px solid transparent;border-radius:14px;background:rgba(255,255,255,0.08);color:#fff;font-size:1.15em;line-height:1.4;}
+.ysteps li::before{content:counter(y);flex:none;width:34px;height:34px;border-radius:50%;background:#FFD000;color:#1E0A52;font-weight:700;display:grid;place-items:center;}
+.yintro{color:#fff;font-size:1.2em;line-height:1.45;margin-bottom:12px;border-radius:10px;}
+.yintro.now,.ysteps li.now{background:rgba(0,207,255,0.24);border-color:var(--cyan);}
+.ymore{margin-bottom:14px;}
+.ymore summary{min-height:44px;display:flex;align-items:center;gap:8px;color:#D0C0F0;cursor:pointer;}
+.ymore summary::before{content:'▸';}.ymore[open] summary::before{content:'▾';}
 .mdesc{font-size:1em;color:#D0C0F0;line-height:1.6;margin-bottom:13px;}
 .cbox{background:rgba(0,207,255,0.08);border-radius:12px;padding:12px;border-left:5px solid var(--cyan);margin-bottom:12px;}
 .cbox h4{font-family:'Bangers',cursive;color:var(--cyan);font-size:1.12em;margin-bottom:4px;letter-spacing:1px;}
@@ -1063,6 +1075,77 @@ const BADGES = [
 ];
 
 // ── Dutch guide lines, so a child playing in Dutch hears Dutch ──
+// Short versions for ages 5–8: one opening line, then three small steps.
+// The full text stays one tap away for the grown-up.
+const YOUNG = {
+  1:[["These old houses are made of bricks. Every brick is a little different.","Touch five walls. Are they rough or smooth?","Draw the pattern the bricks make.","Find a new wall. How is it different?"],
+     ["Deze oude huizen zijn van baksteen. Elke steen is een beetje anders.","Voel aan vijf muren. Zijn ze ruw of glad?","Teken het patroon van de stenen.","Zoek een nieuwe muur. Wat is er anders?"]],
+  2:[["Water can be a mirror. Look into the canal!","Find a house in the water. Which way up is it?","Find a cloud in the water. Take a photo of both.","Watch the little waves. What happens to the house?"],
+     ["Water kan een spiegel zijn. Kijk maar in de gracht!","Zoek een huis in het water. Staat het rechtop?","Zoek een wolk in het water. Maak een foto van allebei.","Kijk naar de golfjes. Wat gebeurt er met het huis?"]],
+  3:[["Leaves fall from the trees here. Each tree has its own shape.","Pick up five different leaves from the ground.","Draw around each leaf.","Look up! Which tree did one of them come from?"],
+     ["Hier vallen bladeren van de bomen. Elke boom heeft zijn eigen vorm.","Raap vijf verschillende bladeren op van de grond.","Trek elk blad om met je potlood.","Kijk omhoog! Van welke boom komt een van je bladeren?"]],
+  4:[["Dutch children eat hagelslag on bread. It looks like cake sprinkles!","Find the hagelslag in the supermarket.","Count all the flavours.","Take a photo of the strangest one."],
+     ["Hagelslag op je brood: dat doen ze bijna nergens anders!","Zoek de hagelslag in de supermarkt.","Tel alle smaken.","Maak een foto van de gekste."]],
+  5:[["Nijntje is a little white rabbit. In English her name is Miffy.","Find Nijntje in a shop, or a cat behind a window.","Take a photo.","Draw your own animal with thick black lines."],
+     ["Nijntje is een klein wit konijntje. Ze is heel simpel getekend.","Zoek Nijntje in een winkel, of een kat achter het raam.","Maak een foto.","Teken je eigen dier met dikke zwarte lijnen."]],
+  6:[["Ding ding! Trams ring a bell to say: watch out!","Stand at a tram stop with your grown-up.","Guess how many bells you will hear.","Listen for five minutes and count. Who guessed best?"],
+     ["Ting ting! De tram belt en zegt: pas op!","Ga met je volwassene bij een tramhalte staan.","Raad hoe vaak je de bel zult horen.","Luister vijf minuten en tel. Wie raadde het best?"]],
+  7:[["A bakfiets is a bike with a big box in front.","Find three of these bikes.","Look what is inside. Children? Shopping? A dog?","Take a photo of your favourite."],
+     ["Een bakfiets is een fiets met een grote bak voorop.","Zoek drie bakfietsen.","Kijk wat erin zit. Kinderen? Boodschappen? Een hond?","Maak een foto van de leukste."]],
+  8:[["This boat takes you across the water. It is free!","Ride the boat there and back.","Count the church towers you can see.","Who uses this boat every day? Take a guess."],
+     ["Deze boot brengt je naar de overkant. Het is gratis!","Vaar heen en weer terug.","Tel de kerktorens die je ziet.","Wie neemt deze boot elke dag? Raad maar."]],
+  9:[["People say this is the smallest house in the world. Is that true?","Stand in front of it. Spread your arms wide.","Are you wider than the house?","Now look from the side. Is it small there too?"],
+     ["Ze zeggen dat dit het smalste huis van de wereld is. Klopt dat?","Ga ervoor staan. Doe je armen wijd.","Ben jij breder dan het huis?","Kijk nu van opzij. Is het daar ook zo smal?"]],
+  10:[["Lots of birds live on the canals.","Count the different birds you see.","Pick one bird and watch it for two minutes.","What is it doing? Take a photo or draw it."],
+      ["Op de grachten wonen veel vogels.","Tel hoeveel soorten je ziet.","Kies één vogel en kijk er twee minuten naar.","Wat doet hij? Maak een foto of teken hem."]],
+  11:[["A stroopwafel is a cookie with caramel inside.","Ask your grown-up to lay it on top of a hot drink.","Count to sixty together.","Take a bite. How did the caramel change?"],
+      ["In een stroopwafel zit zachte karamel.","Vraag je volwassene om hem op een warme beker te leggen.","Tel samen tot zestig.","Neem een hap. Wat is er met de karamel gebeurd?"]],
+  12:[["Amsterdam has more than a thousand bridges!","Guess how many you will cross in twenty minutes.","Walk, and draw a line for every bridge.","Which bridge was the prettiest?"],
+      ["Amsterdam heeft meer dan duizend bruggen!","Raad hoeveel bruggen je in twintig minuten oversteekt.","Ga lopen en zet een streepje bij elke brug.","Welke brug was het mooist?"]],
+  13:[["Three crosses, X X X, are the sign of Amsterdam.","Look for the three crosses in Noord.","Look at poles, walls and bridges.","Can you find five? Take a photo."],
+      ["Drie kruisen, X X X, zijn het teken van Amsterdam.","Zoek de drie kruisen in Noord.","Kijk op paaltjes, muren en bruggen.","Vind jij er vijf? Maak een foto."]],
+  16:[["This building looks like a giant green ship. You can walk on its roof!","Climb up and count the steps.","Look at the city. What can you see?","Find three different plants on the roof."],
+      ["Dit gebouw lijkt op een reuzengroot groen schip. Je mag op het dak!","Loop omhoog en tel de treden.","Kijk naar de stad. Wat zie je?","Zoek drie verschillende planten op het dak."]],
+  26:[["Look up! The tops of the houses have funny shapes.","Find one that looks like stairs.","Find one that looks like a bell.","Draw the one you like best."],
+      ["Kijk omhoog! De huizen hebben grappige toppen.","Zoek een top die op een trap lijkt.","Zoek een top die op een klok lijkt.","Teken de mooiste."]],
+  27:[["Cyclists stick out an arm when they turn.","Stand on the pavement with your grown-up, well back from the bikes.","Watch for five minutes. Count the arms!","Who was the best cyclist you saw?"],
+      ["Fietsers steken hun hand uit als ze afslaan.","Ga met je volwassene op de stoep staan, een flink stuk van de fietsers.","Kijk vijf minuten. Tel de handen!","Wie fietste het best?"]],
+  28:[["Birds come closer when you are very quiet.","Sit still for five minutes.","Draw a line for every bird you see or hear.","Which bird did you see the most?"],
+      ["Vogels komen dichterbij als je heel stil bent.","Zit vijf minuten stil.","Zet een streepje voor elke vogel die je ziet of hoort.","Welke vogel zag je het vaakst?"]],
+  31:[["Today you are an artist in the street.","Find a safe place to sit where you can see three houses.","Draw what you see: roofs, windows, bikes.","Add one thing that looks very new."],
+      ["Vandaag ben jij een kunstenaar op straat.","Zoek een veilig plekje waar je drie huizen ziet.","Teken wat je ziet: daken, ramen, fietsen.","Teken er iets bij dat heel nieuw is."]],
+  32:[["This museum looks like a castle.","Look at the walls. Find animals made of stone.","How many can you count?","Draw the big gate."],
+      ["Dit museum lijkt wel een kasteel.","Kijk naar de muren. Zoek dieren van steen.","Hoeveel tel je er?","Teken de grote poort."]],
+  33:[["This street is one long market.","Find something you have never seen before.","Find the seller with the loudest voice.","Buy one small thing. You do the talking!"],
+      ["Deze straat is één lange markt.","Zoek iets wat je nog nooit hebt gezien.","Zoek de verkoper met de hardste stem.","Koop iets kleins. Jij doet het woord!"]],
+  35:[["There are words everywhere in the street.","Find five words you do not know.","Guess what they mean.","Ask your grown-up. How many did you get right?"],
+      ["Op straat staan overal woorden.","Zoek vijf woorden die je niet kent.","Raad wat ze betekenen.","Vraag het aan je volwassene. Hoeveel had je er goed?"]],
+  36:[["The tram can talk! Listen carefully.","Sit down with your grown-up and listen.","Count the stops.","Say it like the tram: \"Let op, de deuren gaan sluiten.\""],
+      ["De tram kan praten! Luister goed.","Ga met je volwassene zitten en luister.","Tel de haltes.","Zeg de tram na: \"Let op, de deuren gaan sluiten.\""]],
+  38:[["Bikes fall into the canals. A boat with a big claw fishes them out!","Stand by the railing of a bridge with your grown-up. Keep both feet on the ground.","Look into the water. Do you see something strange?","How do you think a bike ends up in there?"],
+      ["Er vallen fietsen in de gracht. Een boot met een grote grijper vist ze eruit!","Ga met je volwassene bij de reling van een brug staan. Houd allebei je voeten op de grond.","Kijk in het water. Zie je iets geks?","Hoe komt een fiets daar terecht, denk je?"]],
+  39:[["Some people live in a house on the water.","Count the houseboats.","Pick your favourite and draw it.","What happens inside when a big boat goes by?"],
+      ["Sommige mensen wonen in een huis op het water.","Tel de woonboten.","Kies de leukste en teken hem.","Wat gebeurt er binnen als er een grote boot langsvaart?"]],
+  40:[["Bikes ride right through the middle of this museum!","Stand at the side, away from the bikes.","Count the bikes for three minutes.","Listen. Is someone making music?"],
+      ["Fietsers rijden hier dwars door het museum!","Ga aan de kant staan, weg van de fietsers.","Tel drie minuten lang de fietsers.","Luister. Maakt er iemand muziek?"]],
+  41:[["Vincent van Gogh loved the colour yellow.","Find his painting of sunflowers and count the flowers.","How many different yellows do you see?","Give one yellow your own name."],
+      ["Vincent van Gogh hield van geel.","Zoek zijn schilderij met zonnebloemen en tel de bloemen.","Hoeveel soorten geel zie je?","Verzin een naam voor één soort geel."]],
+  42:[["The streets here are named after painters.","Read the street signs with your grown-up.","Find four painter names.","If a street had your name, what would it look like? Draw it."],
+      ["De straten zijn hier genoemd naar schilders.","Lees de straatnaambordjes met je volwassene.","Vind vier namen van schilders.","Stel: een straat krijgt jouw naam. Hoe ziet die eruit? Teken hem."]],
+  43:[["There is a quiet park in the middle of the busy city.","Stand at the edge. Close your eyes and listen.","Walk to the middle and listen again. Which sound is gone?","Find the stone man with a face. His name is Sarphati."],
+      ["Midden in de drukke stad ligt een rustig park.","Ga aan de rand staan. Doe je ogen dicht en luister.","Loop naar het midden en luister weer. Welk geluid is weg?","Zoek het gezicht van steen. Hij heet Sarphati."]],
+  44:[["This white building is a museum about films.","Walk all the way around it.","Where does it look like a ship? Take a photo.","What else does it look like?"],
+      ["Dit witte gebouw is een museum over films.","Loop er helemaal omheen.","Waar lijkt het op een schip? Maak een foto.","Waar lijkt het nog meer op?"]],
+  45:[["On this side of the water the houses look different.","Look at the houses and gardens.","Find three things you do not see in the old city.","Take a photo of one."],
+      ["Aan deze kant van het water zien de huizen er anders uit.","Kijk naar de huizen en de tuinen.","Zoek drie dingen die je in de oude stad niet ziet.","Maak een foto van één ding."]],
+  46:[["Green parrots live in this park!","Listen for a loud screech.","Look up. Count the green birds.","What are they doing?"],
+      ["In dit park wonen groene papegaaien!","Luister of je hard gekrijs hoort.","Kijk omhoog. Tel de groene vogels.","Wat doen ze?"]],
+  48:[["This tower has a crown on top!","Find the blue and gold crown. Draw it.","Wait for the bells. How long do they ring?","Walk on. When can you no longer see the tower?"],
+      ["Deze toren heeft een kroon op zijn hoofd!","Zoek de kroon van blauw en goud. Teken hem.","Wacht op de klokken. Hoe lang luiden ze?","Loop verder. Wanneer zie je de toren niet meer?"]],
+  49:[["A tree gets fatter as it gets older.","Hug three trees.","Which tree is the fattest?","How many people do you need to hug it all the way round?"],
+      ["Een boom wordt steeds dikker als hij ouder wordt.","Geef drie bomen een knuffel.","Welke boom is het dikst?","Hoeveel mensen heb je nodig om er helemaal omheen te komen?"]],
+};
+
 const NL_VOICE = {
   1:{zoe:"Misschien zitten er geheime patronen in de stenen — leg er een vel papier op en wrijf met een potlood om de structuur te vangen!",paco:"Luister terwijl je voelt — klinken ruwe stenen anders als je erop tikt dan gladde?",rio:"Hoe hoog kom jij? Tel hoeveel stenen er passen tot waar je net kunt reiken!",botu:"Geef elke structuur een cijfer van 1 tot 5. Een echt wetenschappelijk onderzoek heeft een vaste schaal nodig."},
   2:{zoe:"Spiegelbeelden veranderen met elke rimpeling — wacht tot het water helemaal stil ligt en maak dan je foto.",paco:"Het wateroppervlak is net een trommelvel. Gooi er een steentje in en kijk hoe het spiegelbeeld vervormt.",rio:"Zoek het indrukwekkendste spiegelbeeld — het hoogste gebouw, perfect weerspiegeld.",botu:"Ga door je knieën en sta weer op terwijl je naar hetzelfde spiegelbeeld kijkt. Beweegt het huis mee? Licht kaatst van water af onder dezelfde hoek als waarin het aankomt — dus wat je ziet hangt af van waar jouw ogen zijn."},
@@ -1718,6 +1801,11 @@ const UI = {
   psDistricts:   ['Districts finished', 'Wijken afgerond'],
   psBadges:      ['Badges earned', 'Badges verdiend'],
   psTop:         ['Top skill', 'Sterkste talent'],
+  readAloud:     ['🔊 Read it to me', '🔊 Lees het voor'],
+  readStop:      ['⏹ Stop reading', '⏹ Stop met voorlezen'],
+  readNoVoice:   ['This device has no English voice. Add one in its text-to-speech settings.', 'Dit apparaat heeft geen Nederlandse stem. Voeg er een toe bij de instellingen voor tekst-naar-spraak.'],
+  readFailed:    ['Reading aloud did not work here.', 'Voorlezen lukt hier niet.'],
+  moreText:      ['The whole story, for grown-ups', 'Het hele verhaal, voor volwassenen'],
   cancel:        ['Cancel', 'Annuleren'],
   pinWelcome:    ['Welcome, parent!\n\nSet a 4-digit PIN to protect this area:', 'Welkom!\n\nKies een pincode van 4 cijfers om dit deel voor ouders te beveiligen:'],
   pin4:          ['Please enter exactly 4 digits.', 'Vul precies 4 cijfers in.'],
@@ -2383,7 +2471,52 @@ function renderMissions() {
 const TRACK_RE = /\s+(?=(?:OLDER EXPLORERS|IF DUTCH IS ALREADY YOURS|IF DUTCH IS YOUR OWN LANGUAGE|OUDERE ONTDEKKERS|ALS NEDERLANDS AL VAN JOU IS|ALS NEDERLANDS JE EIGEN TAAL IS):)/g;
 function splitTracks(txt){ return txt.replace(TRACK_RE, '</p><p class="track2">'); }
 let modalOpener = null;
+
+// ── Read aloud, with a voice that is on the device ──
+let reading = null;
+const canRead = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
+if (canRead) speechSynthesis.getVoices(); // starts loading the list in Chrome
+function stopReading(msg) {
+  if (reading) { reading = null; speechSynthesis.cancel(); }
+  document.querySelectorAll('#mBody .now').forEach(e => e.classList.remove('now'));
+  const b = document.getElementById('sayBtn');
+  if (b) { b.textContent = tr('readAloud'); b.setAttribute('aria-pressed', 'false'); }
+  const m = document.getElementById('sayMsg');
+  if (m) m.textContent = msg || '';
+}
+function toggleReading() {
+  if (reading) return stopReading();
+  stopReading();
+  const voices = speechSynthesis.getVoices();
+  // Some browsers offer voices that send the text to a server: leave those out
+  const voice = voices.find(v => v.localService && v.lang.toLowerCase().startsWith(LANG));
+  if (voices.length && !voice) return stopReading(tr('readNoVoice'));
+  // One short piece at a time: long ones get cut off in some browsers
+  const parts = [...document.querySelectorAll('#mBody [data-say]')].filter(e => !e.closest('details'))
+    .flatMap(el => (el.textContent.match(/[^.!?]+[.!?]*["”']?\s*/g) || []).map(text => ({el, text})));
+  const run = reading = {};
+  const b = document.getElementById('sayBtn');
+  b.textContent = tr('readStop'); b.setAttribute('aria-pressed', 'true');
+  speechSynthesis.cancel();
+  run.queue = parts.map(({el, text}, i) => { // kept on run, or Chrome can drop them before they end
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = LANG === 'nl' ? 'nl-NL' : 'en-GB';
+    if (voice) u.voice = voice;
+    u.rate = S.mode === 'young' ? 0.85 : 1;
+    u.onstart = () => {
+      if (reading !== run) return;
+      document.querySelectorAll('#mBody .now').forEach(e => e.classList.remove('now'));
+      el.classList.add('now');
+    };
+    u.onend = () => { if (reading === run && i === parts.length - 1) stopReading(); };
+    u.onerror = () => { if (reading === run) stopReading(tr('readFailed')); };
+    speechSynthesis.speak(u);
+    return u;
+  });
+}
+window.addEventListener('pagehide', () => stopReading());
 function openMission(id) {
+  stopReading();
   currentMissionId = id;
   const m = MISSIONS.find(m=>m.id===id); if (!m) return;
   const info = MISSION_INFO[id];
@@ -2428,14 +2561,20 @@ function openMission(id) {
     ? `<div class="voice-bubble"><span class="vb-ava"><img src="${ch.avatar}" alt=""></span><span class="vb-text"><strong>${ch.name}:</strong> ${vTxt}</span></div>`
     : '';
 
+  const short = S.mode === 'young' && YOUNG[id]?.[LANG === 'nl' ? 1 : 0];
+  const fullText = `<p class="mdesc" data-say>${t(m,'desc')}</p>
+    <div class="cbox"><h4>🎯 ${LANG==='nl'?'Opdracht':'Challenge'}</h4><p data-say>${splitTracks(t(m,'challenge')).replaceAll('<p class="track2">','<p class="track2" data-say>')}</p></div>`;
+
   document.getElementById('mBody').innerHTML = `
     <div class="mhead"><span>${m.icon}</span><div class="mtitle" id="mTitle">${t(m,'title')}</div></div>
     <div class="facts">
       <div class="where">📍 ${placeOf(m)}${info.map ? `<a href="https://www.google.com/maps/dir/?api=1&travelmode=walking&destination=${encodeURIComponent(info.map)}" target="_blank" rel="noopener noreferrer">${tr('directions')}</a>` : ''}</div>
       <div>⏱️ ${timeOf(m)}</div><div>💶 ${costOf(m)}</div>
     </div>
-    <p class="mdesc">${t(m,'desc')}</p>
-    <div class="cbox"><h4>🎯 ${LANG==='nl'?'Opdracht':'Challenge'}</h4><p>${splitTracks(t(m,'challenge'))}</p></div>
+    ${canRead ? `<button type="button" class="say" id="sayBtn" aria-pressed="false" onclick="toggleReading()">${tr('readAloud')}</button><div class="say-msg" id="sayMsg" role="status"></div>` : ''}
+    ${short ? `<p class="yintro" data-say>${short[0]}</p>
+    <ol class="ysteps">${short.slice(1).map(x => `<li data-say><span>${x}</span></li>`).join('')}</ol>
+    <details class="ymore"><summary>${tr('moreText')}</summary>${fullText}</details>` : fullText}
     ${voiceLine}
     <div class="saw">${sawd}</div>
     ${photoSection}
@@ -3312,6 +3451,7 @@ function openLightbox(src) {
   document.getElementById('lbModal').classList.add('active');
 }
 function closeModal(id) {
+  if (id==='mModal') stopReading();
   document.getElementById(id).classList.remove('active');
   if (id==='mModal') {
     if (draftTimer) saveDraft(currentMissionId);

@@ -5,7 +5,7 @@
 // a cache-first document never updates, and players sit on an old build
 // forever without knowing it. Network-first keeps them current when they
 // have signal, and the cache still carries them when they do not.
-const CACHE = 'ams-adventure-v8';
+const CACHE = 'ams-adventure-v9';
 const ASSETS = ['./', './index.html', './manifest.json',
   './fonts/fredoka.woff2', './fonts/bangers.woff2', './fonts/caveat.woff2',
   './icons/icon-192.png', './icons/apple-touch-icon.png',
