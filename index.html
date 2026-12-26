@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover">
 <title>Amsterdam Adventure</title>
 <meta name="description" content="A free bilingual app that turns Amsterdam into a classroom: 50 real-world missions across 7 districts, for ages 5–14. No account, works offline.">
 
@@ -24,17 +24,18 @@
 <meta name="twitter:image" content="https://amsterdamadventure.nl/social-card.png">
 
 <!-- HD Red Bicycle PWA Icon -->
-<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cdefs%3E%3CradialGradient id='g' cx='50%25' cy='50%25' r='50%25'%3E%3Cstop offset='0%25' stop-color='%23FF5722'/%3E%3Cstop offset='100%25' stop-color='%23B71C1C'/%3E%3C/radialGradient%3E%3Cfilter id='gl'%3E%3CfeGaussianBlur stdDeviation='3' result='b'/%3E%3CfeMerge%3E%3CfeMergeNode in='b'/%3E%3CfeMergeNode in='SourceGraphic'/%3E%3C/feMerge%3E%3C/filter%3E%3C/defs%3E%3Crect width='120' height='120' rx='26' fill='url(%23g)'/%3E%3Ccircle cx='38' cy='78' r='18' fill='none' stroke='%23fff' stroke-width='5.5' filter='url(%23gl)'/%3E%3Ccircle cx='82' cy='78' r='18' fill='none' stroke='%23fff' stroke-width='5.5' filter='url(%23gl)'/%3E%3Ccircle cx='38' cy='78' r='3' fill='%23fff'/%3E%3Ccircle cx='82' cy='78' r='3' fill='%23fff'/%3E%3Cpath d='M38 78 L60 42 L82 78' fill='none' stroke='%23fff' stroke-width='5' stroke-linejoin='round' filter='url(%23gl)'/%3E%3Cpath d='M60 42 L60 30' stroke='%23fff' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M50 58 L68 58' stroke='%23fff' stroke-width='4' stroke-linecap='round'/%3E%3Ccircle cx='60' cy='26' r='6' fill='%23F9A825'/%3E%3Cpath d='M54 30 Q48 34 48 40' stroke='%23F9A825' stroke-width='2.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='26' fill='%23D84315'/%3E%3Ccircle cx='38' cy='78' r='18' fill='none' stroke='%23fff' stroke-width='5.5'/%3E%3Ccircle cx='82' cy='78' r='18' fill='none' stroke='%23fff' stroke-width='5.5'/%3E%3Cpath d='M38 78 L60 42 L82 78' fill='none' stroke='%23fff' stroke-width='5' stroke-linejoin='round'/%3E%3Cpath d='M60 42 L60 30 M50 58 L68 58' stroke='%23fff' stroke-width='4.5' stroke-linecap='round'/%3E%3Ccircle cx='60' cy='26' r='5' fill='%23F9A825'/%3E%3C/svg%3E">
 <link rel="manifest" href="./manifest.json">
 <meta name="theme-color" content="#FFD000">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Caveat:wght@600&family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
-
 <style>
+/* Fonts ship with the app: they work offline, and no child's device calls Google */
+@font-face{font-family:'Fredoka';src:url(fonts/fredoka.woff2) format('woff2');font-weight:300 700;font-display:swap;}
+@font-face{font-family:'Bangers';src:url(fonts/bangers.woff2) format('woff2');font-weight:400;font-display:swap;}
+@font-face{font-family:'Caveat';src:url(fonts/caveat.woff2) format('woff2');font-weight:600;font-display:swap;}
 /* ── Reset & Root ── */
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
 :root{
@@ -116,6 +117,7 @@ body{
 .c6{width:165px;height:62px;top:27%;animation:fc 93s linear infinite;animation-delay:-35s;}
 .c6::before{width:82px;height:72px;top:-36px;left:22px;}
 .c6::after{width:92px;height:62px;top:-26px;right:22px;}
+.cloud{display:none;}
 @keyframes fc{from{transform:translateX(-230px);}to{transform:translateX(calc(100vw + 230px));}}
 
 /* ── Juice ── */
@@ -249,7 +251,7 @@ button:active{transform:scale(0.93);}
   .hrow .mb{padding:2px 6px;white-space:nowrap;}
 }
 .hbadges{display:flex;gap:5px;flex-wrap:wrap;margin-top:3px;}
-.mb{background:rgba(0,207,255,0.25);color:var(--cyan);padding:2px 9px;border-radius:11px;font-size:0.68em;font-weight:700;border:1px solid rgba(0,207,255,0.4);}
+.mb{background:rgba(0,207,255,0.25);color:var(--cyan);padding:2px 9px;border-radius:11px;font-size:0.75em;font-weight:700;border:1px solid rgba(0,207,255,0.4);}
 .mb.g{background:rgba(24,232,122,0.2);color:var(--lime);border-color:rgba(24,232,122,0.4);}
 .mb.p{background:rgba(255,208,0,0.18);color:var(--gold);border-color:rgba(255,208,0,0.4);}
 .lang-btn{background:none;border:none;font-size:1.5em;cursor:pointer;padding:0;margin-left:auto;align-self:center;line-height:1;}
@@ -264,9 +266,9 @@ button:active{transform:scale(0.93);}
 
 /* ── Bottom nav ── */
 .bottom-nav{flex-shrink:0;position:relative;z-index:10;}
-.canal-svg{display:block;width:100%;height:96px;}
-@media(max-height:760px){.canal-svg{height:56px;}}
-@media(max-height:600px){.canal-svg{height:36px;}}
+/* True proportions: a stretched skyline was eating a tenth of the screen */
+.canal-svg{display:block;width:100%;height:auto;aspect-ratio:800/96;}
+@media(max-height:600px){.canal-svg{display:none;}}
 .tab-bar{
   display:flex;
   background:linear-gradient(90deg,#1A0848,#25106A);
@@ -275,8 +277,8 @@ button:active{transform:scale(0.93);}
 }
 .tab-btn{
   flex:1;padding:8px 2px 7px;background:none;border:none;
-  font-family:'Fredoka',sans-serif;font-size:0.68em;font-weight:600;
-  color:rgba(168,136,216,0.7);cursor:pointer;display:flex;flex-direction:column;
+  font-family:'Fredoka',sans-serif;font-size:0.75em;font-weight:600;
+  color:#C3ABEA;cursor:pointer;display:flex;flex-direction:column;
   align-items:center;gap:1px;transition:color 0.18s,transform 0.1s;
 }
 .tab-btn .ti{font-size:1.4em;line-height:1;transition:transform 0.18s;}
@@ -315,7 +317,7 @@ button:active{transform:scale(0.93);}
 }
 
 /* ── Districts: card grid ── */
-.map-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;}
+.map-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
 .mreg{
   background:linear-gradient(135deg,#311880,#1E0A52);
   border-radius:14px;padding:13px 9px;text-align:center;
@@ -332,7 +334,7 @@ button:active{transform:scale(0.93);}
 .mreg.completed{border-color:var(--gold);background:linear-gradient(135deg,#3D2A00,#2D1E00,#311880);box-shadow:0 4px 0 rgba(0,0,0,0.4),0 0 16px rgba(255,208,0,0.3);}
 .ri{font-size:2.2em;margin-bottom:4px;filter:drop-shadow(0 2px 4px rgba(0,0,0,0.5));}
 .rn{font-weight:700;color:#fff;font-size:0.92em;}
-.rs{font-size:0.7em;color:var(--dim);margin-top:1px;}
+.rs{font-size:0.78em;color:var(--dim);margin-top:1px;}
 .rlk{position:absolute;top:6px;right:6px;font-size:0.95em;opacity:0.3;}
 
 /* ── Cards / map switch ── */
@@ -438,10 +440,10 @@ button:active{transform:scale(0.93);}
 .mico{font-size:1.9em;flex-shrink:0;line-height:1;}
 .mbody{flex:1;}
 .mtit{font-weight:700;font-size:1em;color:#fff;margin-bottom:2px;}
-.mdsc{font-size:0.8em;color:var(--dim);line-height:1.38;}
+.mdsc{font-size:0.86em;color:#C9B8EA;line-height:1.4;}
 .mmeta{display:flex;gap:5px;margin-top:6px;flex-wrap:wrap;}
-.stag{font-size:0.66em;font-weight:700;padding:2px 8px;border-radius:10px;background:rgba(0,207,255,0.25);color:var(--cyan);border:1px solid rgba(0,207,255,0.4);}
-.rtag{font-size:0.66em;padding:2px 8px;border-radius:10px;background:rgba(255,255,255,0.08);color:var(--dim);font-weight:600;}
+.stag{font-size:0.75em;font-weight:700;padding:2px 8px;border-radius:10px;background:rgba(0,207,255,0.25);color:var(--cyan);border:1px solid rgba(0,207,255,0.4);}
+.rtag{font-size:0.75em;padding:2px 8px;border-radius:10px;background:rgba(255,255,255,0.08);color:var(--dim);font-weight:600;}
 .dst{position:absolute;top:8px;right:8px;font-size:1.4em;}
 .mcard.done .mtit{padding-right:30px;}
 
@@ -517,6 +519,7 @@ button:active{transform:scale(0.93);}
   padding:max(24px,env(safe-area-inset-top,0px)) 20px calc(24px + env(safe-area-inset-bottom,0px));}
 #cardReveal::before,#cardReveal::after{content:'';flex:1 0 0;}
 #cardReveal.active{display:flex;}
+#crBody{display:flex;flex-direction:column;align-items:center;width:100%;}
 .cr-new{font-family:'Bangers',cursive;font-size:2.1em;letter-spacing:2px;color:var(--gold);
   -webkit-text-stroke:1px #000;paint-order:stroke fill;margin-bottom:14px;}
 .cr-new.quiet{font-family:'Fredoka',sans-serif;font-size:1.05em;font-weight:600;letter-spacing:.5px;
@@ -539,6 +542,37 @@ button:active{transform:scale(0.93);}
   .cr-card{animation:none;}
   .acard.r-legendary::after,.cr-card.r-legendary::after{animation:none;opacity:0;}
 }
+
+/* ── Up next ── */
+.nextcard{
+  background:linear-gradient(135deg,#FFD000,#FF9A1F);color:#1A0845;border-radius:20px;
+  padding:15px 16px 16px;margin-bottom:13px;box-shadow:0 6px 0 var(--gold-shadow);
+}
+.nx-top{display:flex;justify-content:space-between;align-items:center;min-height:32px;}
+.nx-k{font-weight:700;font-size:.86em;}
+.nx-swap{background:rgba(26,8,69,.12);border:0;border-radius:22px;color:inherit;font:600 .84em 'Fredoka',sans-serif;padding:0 14px;min-height:44px;margin:-6px -6px -6px 0;cursor:pointer;}
+.nx-main{display:flex;gap:12px;align-items:center;margin:8px 0 10px;}
+.nx-ic{font-size:2.7em;line-height:1;}
+.nx-t{font-family:'Bangers',cursive;font-size:1.6em;letter-spacing:1px;line-height:1.05;}
+.nx-w{font-weight:600;font-size:.92em;line-height:1.35;margin-top:3px;}
+.nx-go{width:100%;min-height:48px;border:0;border-radius:14px;background:#1A0845;color:#fff;font:700 1em 'Fredoka',sans-serif;cursor:pointer;}
+
+/* ── Filters ── */
+.chips{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;}
+.chip{min-height:44px;padding:0 15px;border-radius:22px;border:2px solid rgba(255,255,255,.2);background:transparent;color:#E6DDFB;font:600 .9em 'Fredoka',sans-serif;cursor:pointer;}
+.chip[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#1A0845;}
+
+/* ── Mission facts: where, how long, what it costs ── */
+.mhead{display:flex;align-items:center;gap:12px;padding-right:40px;margin-bottom:12px;}
+.mhead span{font-size:2.5em;line-height:1;}
+.mhead .mtitle{margin:0;line-height:1.05;}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px;}
+.facts div{background:rgba(255,255,255,.07);border-radius:12px;padding:9px 12px;color:#fff;font-weight:600;font-size:.92em;}
+.facts .where{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:10px;}
+.facts a{flex:none;display:inline-flex;align-items:center;min-height:44px;margin:-4px -6px -4px 0;padding:0 14px;border-radius:10px;background:var(--cyan);color:#0B2340;font-weight:700;text-decoration:none;}
+.saved{font-size:.84em;color:var(--lime);min-height:1.5em;margin:-6px 0 8px;}
+.saved.bad{color:#FFB3A0;}
+:focus-visible{outline:3px solid #fff;outline-offset:2px;}
 
 /* ── Journal ── */
 .je{background:linear-gradient(135deg,#2D1270,#1E0A52);border-radius:14px;padding:13px;margin-bottom:10px;border-left:6px solid #C77DFF;}
@@ -592,18 +626,18 @@ button:active{transform:scale(0.93);}
 }
 .mc.center{border-radius:22px;margin:20px;width:calc(100% - 40px);}
 .mcls{
-  position:sticky;top:8px;z-index:6;
-  display:block;margin:-11px -11px -25px auto;
+  position:sticky;top:0;z-index:6;
+  display:block;margin:-13px -13px -31px auto;
   background:linear-gradient(135deg,#FF3DB0,#C0007A);color:#fff;border:none;
-  width:36px;height:36px;border-radius:50%;font-size:1.2em;cursor:pointer;font-weight:700;
+  width:44px;height:44px;border-radius:50%;font-size:1.3em;cursor:pointer;font-weight:700;
   box-shadow:0 3px 0 #700040;transition:transform 0.1s;
 }
 .mcls:active{transform:scale(0.88);}
 .mtitle{font-family:'Bangers',cursive;font-size:1.7em;color:var(--gold);margin-bottom:2px;letter-spacing:2px;}
-.mdesc{font-size:0.91em;color:#D0C0F0;line-height:1.6;margin-bottom:13px;}
+.mdesc{font-size:1em;color:#D0C0F0;line-height:1.6;margin-bottom:13px;}
 .cbox{background:rgba(0,207,255,0.08);border-radius:12px;padding:12px;border-left:5px solid var(--cyan);margin-bottom:12px;}
 .cbox h4{font-family:'Bangers',cursive;color:var(--cyan);font-size:1.12em;margin-bottom:4px;letter-spacing:1px;}
-.cbox p{font-size:0.87em;color:#C0B0E0;line-height:1.5;}
+.cbox p{font-size:0.97em;color:#DDD2F5;line-height:1.5;}
 .cbox p.track2{margin-top:8px;}
 .psec label{display:flex;align-items:center;gap:8px;background:linear-gradient(135deg,#7B2FBE,#3D1A6E);color:#fff;padding:10px 15px;border-radius:12px;cursor:pointer;font-weight:700;font-size:0.9em;box-shadow:0 4px 0 #1A0048;}
 .psec label:active{transform:translateY(2px);box-shadow:0 1px 0 #1A0048;}
@@ -674,7 +708,7 @@ button:active{transform:scale(0.93);}
 <!-- Screen reminder -->
 <div id="sr" class="screen-reminder">
   <span data-i18n="reminder">📱 30 min played — take a real-world break!</span>
-  <button onclick="dimissReminder()">✖</button>
+  <button data-i18n-aria="close" aria-label="Close" onclick="dimissReminder()">✖</button>
 </div>
 
 <!-- Onboarding -->
@@ -1005,10 +1039,10 @@ button:active{transform:scale(0.93);}
     <input type="text" id="nameIn" class="ob-input" data-i18n-ph="namePh" placeholder="Your explorer name…" maxlength="20" autocomplete="off">
     <div class="ob-label" data-i18n="howOld">HOW OLD ARE YOU?</div>
     <div class="age-cards">
-      <div class="age-card pop" onclick="selectAge('young')">
+      <div class="age-card pop" role="button" tabindex="0" onclick="selectAge('young')">
         <span class="ai">🌟</span><div class="al" data-i18n="junior">JUNIOR</div><div class="ar" data-i18n="ages58">Ages 5–8</div>
       </div>
-      <div class="age-card pop" onclick="selectAge('teen')">
+      <div class="age-card pop" role="button" tabindex="0" onclick="selectAge('teen')">
         <span class="ai">🔬</span><div class="al" data-i18n="explorer">EXPLORER</div><div class="ar" data-i18n="ages914">Ages 9–14</div>
       </div>
     </div>
@@ -1053,6 +1087,7 @@ button:active{transform:scale(0.93);}
 <div class="app-content">
 
   <div id="missionsTab" class="tab-pane active">
+    <div id="nextUp"></div>
     <div class="pcard">
       <div class="ctitle" id="exploreTitle" data-i18n="whereNext">🧭 WHERE TO NEXT?</div>
       <div class="viewtoggle" role="tablist">
@@ -1078,6 +1113,7 @@ button:active{transform:scale(0.93);}
     </div>
     <div class="pcard">
       <div class="ctitle" data-i18n="yourMissions">🎯 YOUR MISSIONS</div>
+      <div class="chips" id="mChips"></div>
       <div class="mlist" id="mList"></div>
     </div>
   </div>
@@ -1105,7 +1141,7 @@ button:active{transform:scale(0.93);}
     </div>
     <div class="pcard" style="font-size:0.87em;color:var(--dim);line-height:1.62;">
       <div class="ctitle" style="font-size:1.05em;" data-i18n="about">📋 ABOUT</div>
-      <p id="aboutPrivacy" data-i18n="privacy">Everything you do here is stored on this device alone. No account, no login, no tracking, no analytics. The one exception is the prize request at the very end: if a parent chooses to send it, the name, email and photo they enter are transmitted so a prize can be posted. Nothing else ever leaves the device.</p>
+      <p id="aboutPrivacy" data-i18n="privacy">Everything you do here is stored on this device alone. No account, no login, no tracking, no analytics. The one exception is the prize request at the very end: if a parent chooses to send it, the name, email and photo they enter are transmitted so a prize can be posted. The Directions button opens Google Maps, outside this app.</p>
       <p style="margin-top:7px;" data-i18n="aboutModes">Junior missions (5–8): sensory discovery. Explorer missions (9–14): science, urban history &amp; logic.</p>
     </div>
   </div>
@@ -1210,8 +1246,8 @@ button:active{transform:scale(0.93);}
 
 
 <!-- Mission modal -->
-<div id="mModal" class="modal">
-  <div class="mc"><button class="mcls" onclick="closeModal('mModal')">×</button><div id="mBody"></div></div>
+<div id="mModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="mc"><button class="mcls" data-i18n-aria="close" aria-label="Close" onclick="closeModal('mModal')">×</button><div id="mBody"></div></div>
 </div>
 
 <!-- Mini-game modal -->
@@ -1453,6 +1489,61 @@ const NL_VOICE = {
   48:{zoe:"De kroon is blauw met goud tegen een grijze lucht. Teken hem in kleur en let goed op de vorm van de beugels.",paco:"Wacht op het hele uur. Tel de slagen en luister daarna hoe lang het duurt voordat het geluid helemaal wegsterft.",rio:"85 meter. Schat hoeveel kinderen van jouw lengte dat zouden zijn, op elkaars schouders.",botu:"Een kroon van dat formaat moet wind op 85 meter hoogte doorstaan. Welke vormkeuzes zou jij maken zodat hij niet als een zeil gaat werken?"},
   50:{zoe:"Schrijf de vijf woorden met de hand over, langzaam. Woorden zijn ook voorwerpen — ze hebben een vorm en een geschiedenis, net als een gebouw.",paco:"Zeg ze hardop: mazzel, gozer, tof, jatten, stiekem. Ze klinken anders dan de meeste Nederlandse woorden. Hoor jij waar de naad zit?",rio:"Vijf mensen, vijf antwoorden. Hoeveel van de vijf wisten het echt? Maak er een percentage van.",botu:"Gozer komt van het Jiddische chosen, dat bruidegom betekent. Zoek nog één woord terug naar zijn oorspronkelijke betekenis en schrijf op hoe ver het daarvandaan is gekomen."},
   49:{zoe:"Druk een vel papier tegen de bast en wrijf met een potlood. Elke boom laat een ander patroon achter.",paco:"Klop zachtjes op elke stam. Klinken de dikke oude anders dan de dunne jonge?",rio:"Drie bomen, drie knuffels, en elke keer je telling onthouden. Niet vergeten!",botu:"De dikste is meestal de oudste, maar niet altijd — een boom in de volle zon groeit sneller dan een boom in de schaduw. Welke van jouw bomen kreeg het meeste licht?"}
+};
+
+// Where a mission happens, roughly how long it takes on the spot (an estimate,
+// not a measurement), what it costs, and a map search when there is one address.
+const MISSION_INFO = {
+  1:{place:['Herengracht','Herengracht'], min:25, cost:'free', map:'Herengracht, Amsterdam'},
+  4:{place:['Any supermarket','Elke supermarkt'], min:20, cost:'free', map:''},
+  6:{place:['Any tram stop in Centrum','Elke tramhalte in het Centrum'], min:10, cost:'free', map:''},
+  9:{place:['Singel 7','Singel 7'], min:10, cost:'free', map:'Singel 7, Amsterdam'},
+  12:{place:['Anywhere in Centrum','Overal in het Centrum'], min:20, cost:'free', map:''},
+  14:{place:['Oude Kerk','Oude Kerk'], min:45, cost:'ticket', map:'Oude Kerk, Oudekerksplein, Amsterdam'},
+  19:{place:['Begijnhof','Begijnhof'], min:25, cost:'free', map:'Begijnhof, Amsterdam'},
+  2:{place:['Any canal','Elke gracht'], min:15, cost:'free', map:''},
+  10:{place:['Any canal','Elke gracht'], min:10, cost:'free', map:''},
+  15:{place:['Any canal house','Elk grachtenpand'], min:20, cost:'free', map:''},
+  21:{place:['Any drawbridge','Elke ophaalbrug'], min:30, cost:'free', map:''},
+  5:{place:['Streets of the Jordaan','Straten van de Jordaan'], min:20, cost:'free', map:''},
+  7:{place:['Streets of the Jordaan','Straten van de Jordaan'], min:15, cost:'free', map:''},
+  22:{place:['Streets of the Jordaan','Straten van de Jordaan'], min:45, cost:'free', map:''},
+  16:{place:['NEMO, roof square','NEMO, het dakplein'], min:30, cost:'free', map:'NEMO Science Museum, Amsterdam'},
+  20:{place:['Kalverstraat 58','Kalverstraat 58'], min:15, cost:'free', map:'Kalverstraat 58, Amsterdam'},
+  23:{place:['Bike park, Stationsplein','Fietsenstalling Stationsplein'], min:20, cost:'free', map:'Stationsplein, Amsterdam'},
+  3:{place:['Vondelpark','Vondelpark'], min:25, cost:'free', map:'Vondelpark, Amsterdam'},
+  17:{place:['A lock near the Amstel or Centraal','Een sluis bij de Amstel of Centraal'], min:30, cost:'free', map:''},
+  25:{place:['Bosbaan, Amsterdamse Bos','Bosbaan, Amsterdamse Bos'], min:45, cost:'free', map:'Bosbaan, Amstelveen'},
+  11:{place:['Market stall in De Pijp (not Sunday)','Marktkraam in De Pijp (niet op zondag)'], min:15, cost:'buy', map:'Albert Cuypmarkt, Amsterdam'},
+  18:{place:['Shops in De Pijp','Winkels in De Pijp'], min:30, cost:'free', map:''},
+  8:{place:['Ferry behind Centraal Station','Pont achter Centraal Station'], min:30, cost:'free', map:'Amsterdam Centraal, IJzijde'},
+  13:{place:['Streets of Noord','Straten van Noord'], min:30, cost:'free', map:''},
+  24:{place:['NDSM wharf','NDSM-werf'], min:45, cost:'free', map:'NDSM-Plein, Amsterdam'},
+  26:{place:['Any row of canal houses','Elke rij grachtenpanden'], min:30, cost:'free', map:''},
+  27:{place:['Any busy cycle junction','Elk druk fietskruispunt'], min:10, cost:'free', map:''},
+  28:{place:['Vondelpark','Vondelpark'], min:10, cost:'free', map:'Vondelpark, Amsterdam'},
+  29:{place:['Two canals far apart','Twee grachten ver uit elkaar'], min:45, cost:'free', map:''},
+  30:{place:['Canal ring, then a supermarket','Grachtengordel, dan een supermarkt'], min:30, cost:'free', map:''},
+  31:{place:['Any Jordaan street','Elke straat in de Jordaan'], min:20, cost:'free', map:''},
+  32:{place:['Rijksmuseum','Rijksmuseum'], min:60, cost:'ticket', map:'Rijksmuseum, Amsterdam'},
+  33:{place:['Albert Cuyp market (not Sunday)','Albert Cuypmarkt (niet op zondag)'], min:45, cost:'buy', map:'Albert Cuypmarkt, Amsterdam'},
+  34:{place:['Prinsengracht 263','Prinsengracht 263'], min:20, cost:'free', map:'Prinsengracht 263, Amsterdam'},
+  35:{place:['One block in Centrum','Eén blok in het Centrum'], min:20, cost:'free', map:''},
+  36:{place:['On any tram','In elke tram'], min:20, cost:'fare', map:''},
+  37:{place:['Any café in De Pijp','Elk café in De Pijp'], min:30, cost:'buy', map:''},
+  38:{place:['Any canal','Elke gracht'], min:20, cost:'free', map:''},
+  39:{place:['Any canal with houseboats','Elke gracht met woonboten'], min:25, cost:'free', map:''},
+  40:{place:['Passage under the Rijksmuseum','Doorgang onder het Rijksmuseum'], min:15, cost:'free', map:'Museumstraat 1, Amsterdam'},
+  41:{place:['Van Gogh Museum','Van Gogh Museum'], min:45, cost:'ticket', map:'Van Gogh Museum, Amsterdam'},
+  42:{place:['Streets around Albert Cuypstraat','Straten rond de Albert Cuypstraat'], min:30, cost:'free', map:'Albert Cuypstraat, Amsterdam'},
+  43:{place:['Sarphatipark','Sarphatipark'], min:20, cost:'free', map:'Sarphatipark, Amsterdam'},
+  44:{place:['EYE film museum, outside','EYE Filmmuseum, buiten'], min:25, cost:'free', map:'Eye Filmmuseum, Amsterdam'},
+  45:{place:['Five minutes inland from the ferry','Vijf minuten lopen vanaf de pont'], min:30, cost:'free', map:''},
+  46:{place:['Vondelpark','Vondelpark'], min:25, cost:'free', map:'Vondelpark, Amsterdam'},
+  47:{place:['Amsterdamse Bos','Amsterdamse Bos'], min:60, cost:'free', map:'Amsterdamse Bos, Amstelveen'},
+  48:{place:['Westerkerk','Westerkerk'], min:30, cost:'free', map:'Westerkerk, Amsterdam'},
+  49:{place:['Vondelpark','Vondelpark'], min:20, cost:'free', map:'Vondelpark, Amsterdam'},
+  50:{place:['Waterlooplein and Nieuwmarkt','Waterlooplein en Nieuwmarkt'], min:45, cost:'free', map:'Waterlooplein, Amsterdam'},
 };
 
 const MISSIONS = [
@@ -1895,15 +1986,15 @@ const MISSIONS = [
 // ═══════════════════════════════════════════════════════════════════
 // STATE
 // ═══════════════════════════════════════════════════════════════════
-const DEF = {
+// Built fresh every time: a shared object would leak old progress past a reset
+const freshState = () => ({
   name:'', mode:null,
   done:[], unlocked:REGIONS.map(r=>r.id),
   xp:{explorer:0,active:0,nature:0,language:0,photographer:0,detective:0,creator:0,masterCrafter:0,urbanHistorian:0,architect:0,scientist:0},
-  badges:[], journal:[], grandFinale:false, character:null, sessionStart:Date.now()
-};
-let S = {...DEF};
+  badges:[], journal:[], drafts:{}, grandFinale:false, character:null
+});
+let S = freshState();
 let tabHistory = [];
-let tmpPhotos = {};
 let currentMissionId = null;
 // Language: remembered between visits; a first visit follows the device
 let LANG = (() => {
@@ -1946,8 +2037,8 @@ const UI = {
   resetAll:      ['🗑️ Reset All Progress', '🗑️ Alle voortgang wissen'],
   changePin:     ['🔑 Change PIN', '🔑 Pincode wijzigen'],
   about:         ['📋 ABOUT', '📋 OVER DEZE APP'],
-  privacy:       ['Everything you do here is stored on this device alone. No account, no login, no tracking, no analytics. The one exception is the prize request at the very end: if a parent chooses to send it, the name, email and photo they enter are transmitted so a prize can be posted. Nothing else ever leaves the device.',
-                  'Alles wat je hier doet, wordt alleen op dit apparaat bewaard. Geen account, geen inlog, geen tracking, geen statistieken. De enige uitzondering is de prijsaanvraag helemaal aan het eind: als een ouder ervoor kiest die te versturen, worden de ingevulde naam, het e-mailadres en de foto verzonden, zodat de prijs kan worden opgestuurd. Verder verlaat er nooit iets het apparaat.'],
+  privacy:       ['Everything you do here is stored on this device alone. No account, no login, no tracking, no analytics. The one exception is the prize request at the very end: if a parent chooses to send it, the name, email and photo they enter are transmitted so a prize can be posted. The Directions button opens Google Maps, outside this app.',
+                  'Alles wat je hier doet, wordt alleen op dit apparaat bewaard. Geen account, geen inlog, geen tracking, geen statistieken. De enige uitzondering is de prijsaanvraag helemaal aan het eind: als een ouder ervoor kiest die te versturen, worden de ingevulde naam, het e-mailadres en de foto verzonden, zodat de prijs kan worden opgestuurd. De knop Route opent Google Maps, buiten deze app.'],
   aboutModes:    ['Junior missions (5–8): sensory discovery. Explorer missions (9–14): science, urban history & logic.',
                   'Junior-opdrachten (5–8): ontdekken met je zintuigen. Ontdekker-opdrachten (9–14): wetenschap, stadsgeschiedenis en logisch denken.'],
   tabMissions:   ['Missions', 'Opdrachten'],
@@ -1977,6 +2068,23 @@ const UI = {
   skipGame:      ['Skip game & complete anyway', 'Spel overslaan en toch voltooien'],
   journalEmpty:  ['Journal empty — complete missions to fill it! 📔', 'Je dagboek is nog leeg — voltooi opdrachten om het te vullen! 📔'],
   mission:       ['Mission', 'Opdracht'],
+  close:         ['Close', 'Sluiten'],
+  upNext:        ['Up next', 'Volgende opdracht'],
+  carryOn:       ['Carry on where you stopped', 'Ga verder waar je was'],
+  swap:          ['Another one', 'Een andere'],
+  start:         ["Let's go", 'Op pad'],
+  resume:        ['Carry on', 'Verder'],
+  fAll:          ['All', 'Alles'],
+  fFree:         ['Free', 'Gratis'],
+  fQuick:        ['Under 20 min', 'Korter dan 20 min'],
+  fNone:         ['Nothing left that matches. Try another filter!', 'Niets meer dat past. Probeer een ander filter!'],
+  directions:    ['Directions', 'Route'],
+  costFree:      ['Free', 'Gratis'],
+  costBuy:       ['Small purchase', 'Kleine aankoop'],
+  costTicket:    ['Ticket needed', 'Kaartje nodig'],
+  costFare:      ['Tram fare', 'Tramkaartje'],
+  savedOk:       ['Saved on this device', 'Bewaard op dit apparaat'],
+  savedBad:      ['This device is full, so the photo may not be kept. Your progress is safe.', 'Dit apparaat is vol, dus de foto blijft misschien niet bewaard. Je voortgang is veilig.'],
   psAge:         ['Age profile', 'Leeftijdsprofiel'],
   psJunior:      ['Junior (5–8)', 'Junior (5–8)'],
   psExplorer:    ['Explorer (9–14)', 'Ontdekker (9–14)'],
@@ -2168,18 +2276,85 @@ function t(m, field) {
 // ═══════════════════════════════════════════════════════════════════
 // STORAGE
 // ═══════════════════════════════════════════════════════════════════
-async function saveS() { await Prefs.set({key:'amsAdv3',value:JSON.stringify(S)}); }
+// localStorage holds about 5 MB, which a couple of dozen photos fill. So the
+// photos live in IndexedDB and the saved state only refers to them.
+const Photos = (() => {
+  let db = null;
+  const open = () => db || (db = new Promise((ok, no) => {
+    const q = indexedDB.open('amsAdv3_photos', 1);
+    q.onupgradeneeded = () => q.result.createObjectStore('p');
+    q.onsuccess = () => ok(q.result); q.onerror = () => no(q.error);
+  }).catch(e => { db = null; throw e; }));
+  const run = async (mode, fn) => {
+    const d = await open();
+    return new Promise((ok, no) => {
+      const tx = d.transaction('p', mode), q = fn(tx.objectStore('p'));
+      tx.oncomplete = () => ok(q.result); tx.onabort = tx.onerror = () => no(tx.error);
+    });
+  };
+  return { put:(k,v) => run('readwrite', s => s.put(v,k)), get:k => run('readonly', s => s.get(k)), clear:() => run('readwrite', s => s.clear()) };
+})();
+const photoKeys = new Map();   // photo data -> { key, stored }
+const isPhoto = v => typeof v === 'string' && v.startsWith('data:image');
+function photoRec(v) {
+  if (!photoKeys.has(v)) photoKeys.set(v, { key:'idb:' + Date.now().toString(36) + Math.random().toString(36).slice(2), stored:false });
+  return photoKeys.get(v);
+}
+// Photos not yet in IndexedDB stay inline, so a crash halfway loses nothing
+const packState = inlinePending => JSON.stringify(S, (k, v) => {
+  if (!isPhoto(v)) return v;
+  const p = photoRec(v);
+  return p.stored || !inlinePending ? p.key : v;
+});
+async function writeState() {
+  try { await Prefs.set({key:'amsAdv3', value:packState(true)}); }
+  catch (e) { await Prefs.set({key:'amsAdv3', value:packState(false)}); }  // progress before photos
+}
+let photoQueue = Promise.resolve(true);
+// Resolves to false when a photo could not be stored; progress is written first either way
+function saveS() {
+  const first = writeState().then(() => true, () => false);
+  photoQueue = photoQueue.then(async () => {
+    let ok = await first;
+    const pending = [];
+    JSON.stringify(S, (k, v) => { if (isPhoto(v) && !photoRec(v).stored) pending.push(v); return v; });
+    if (!pending.length) return ok;
+    for (const v of pending) {
+      const p = photoKeys.get(v); if (!p) continue;
+      try { await Photos.put(p.key, v); p.stored = true; } catch (e) { ok = false; }
+    }
+    try { await writeState(); } catch (e) { ok = false; }
+    return ok;
+  });
+  return photoQueue;
+}
+async function unpack(list) {
+  const out = [];
+  for (const v of list || []) {
+    if (isPhoto(v)) { out.push(v); continue; }
+    try {
+      const d = await Photos.get(v);
+      if (d) { photoKeys.set(d, { key:v, stored:true }); out.push(d); }
+    } catch (e) {}
+  }
+  return out;
+}
 async function loadS() {
   const {value} = await Prefs.get({key:'amsAdv3'});
   if (value) { try {
-    const saved = JSON.parse(value);
-    S = {...DEF,...saved};
+    const saved = JSON.parse(value), base = freshState();
+    S = {...base, ...saved};
+    delete S.sessionStart;
     // Districts are no longer gated — release anyone held by an older save
     S.unlocked = REGIONS.map(r=>r.id);
     // ensure new xp keys are always present (backwards compat)
-    S.xp = {...DEF.xp, ...(saved.xp||{})};
+    S.xp = {...base.xp, ...(saved.xp||{})};
+    for (const e of [...S.journal, ...Object.values(S.drafts)]) e.photos = await unpack(e.photos);
   } catch(e){} }
 }
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const modeMissions = () => MISSIONS.filter(m => m.age === S.mode || m.age === 'all');
+const doneInMode = () => modeMissions().filter(m => S.done.includes(m.id));
 
 // ═══════════════════════════════════════════════════════════════════
 // INIT
@@ -2195,7 +2370,11 @@ async function initApp() {
     document.getElementById('ob').classList.add('hidden');
     renderAll();
   }
-  setInterval(checkScreenReminder, 5 * 60 * 1000);
+  setInterval(checkScreenReminder, 60 * 1000);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) hiddenAt = Date.now();
+    else if (Date.now() - hiddenAt > 5 * 60 * 1000) screenMin = 0;   // that was a real break
+  });
   // PWA service worker
   if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('./sw.js').catch(()=>{});
@@ -2205,7 +2384,7 @@ async function initApp() {
 function selectAge(mode) {
   const n = document.getElementById('nameIn').value.trim();
   S.name = n || tr(mode==='young' ? 'defNameYoung' : 'defNameTeen');
-  S.mode = mode; S.sessionStart = Date.now();
+  S.mode = mode; screenMin = 0;
   playDing();
   showCharSelect();
 }
@@ -2213,7 +2392,7 @@ function selectAge(mode) {
 function showCharSelect() {
   const grid = document.getElementById('charGrid');
   grid.innerHTML = CHARACTERS.map(ch => `
-    <div class="char-card pop" onclick="selectCharacter('${ch.id}')"
+    <div class="char-card pop" role="button" tabindex="0" onclick="selectCharacter('${ch.id}')"
          style="background:${ch.bg};box-shadow:0 8px 0 rgba(0,0,0,0.5),0 0 0 2px ${ch.color},0 0 18px ${ch.color}66;">
       <img class="char-art" src="${ch.img}" alt="" draggable="false">
       <div class="char-name" style="color:${ch.color}">${ch.name}</div>
@@ -2247,11 +2426,19 @@ function confirmCharacter() {
   saveS(); renderAll();
 }
 
+function openOnboarding() {
+  // Choosing a character fades this screen out; undo that or it returns invisible
+  const o = document.getElementById('ob');
+  o.style.opacity = o.style.pointerEvents = '';
+  o.style.display = 'flex';
+  o.classList.remove('hidden');
+  tabHistory = []; selectedRegion = null;
+  switchTab('missions', null, true);
+}
 function changeProfile() {
   S.mode = null;
   document.getElementById('nameIn').value = S.name || '';
-  document.getElementById('ob').style.display = 'flex';
-  document.getElementById('ob').classList.remove('hidden');
+  openOnboarding();
   saveS();
 }
 
@@ -2290,10 +2477,15 @@ function changePin() {
 
 function secureReset() {
   if (!confirm(tr('resetConfirm'))) return;
-  Prefs.remove({key:'amsAdv3'});
-  S = {...DEF}; tabHistory = [];
-  document.getElementById('ob').style.display = 'flex';
-  document.getElementById('ob').classList.remove('hidden');
+  S = freshState(); photoKeys.clear();
+  // After any save still in flight, so it cannot put the old progress back
+  photoQueue = photoQueue.then(async () => {
+    await Photos.clear().catch(() => {});
+    if (!S.mode) await Prefs.remove({key:'amsAdv3'}); else await writeState();
+    return true;
+  });
+  document.getElementById('nameIn').value = '';
+  openOnboarding();
 }
 
 // ═══════════════════════════════════════════════════════════════════
@@ -2343,7 +2535,7 @@ function updateHeader() {
   if (_ch) _hAv.innerHTML = `<img class="char-face" src="${_ch.avatar}" alt="">`;
   else _hAv.textContent = S.mode==='teen' ? '🔬' : '🌟';
   document.getElementById('hName').textContent = S.name || tr('defName');
-  document.getElementById('sMis').textContent = S.done.length;
+  document.getElementById('sMis').textContent = doneInMode().length;
   document.getElementById('sBdg').textContent = badgesForMode().filter(b=>b.ok(S)).length;
   const mb = document.getElementById('sMod');
   mb.textContent = tr(S.mode==='teen' ? 'modeExplorer' : 'modeJunior');
@@ -2437,7 +2629,7 @@ function renderMap() {
     const hint = (S.done.length === 0 && r.id === 'centrum');
     const sub  = hint ? (nl ? 'Begin hier!' : 'Start here!')
                       : `${done}/${ms.length} ${nl ? 'klaar' : 'done'}`;
-    return `<div class="mreg ${cls}${hint ? ' hint' : ''}" onclick="goReg('${r.id}')">
+    return `<div class="mreg ${cls}${hint ? ' hint' : ''}" role="button" tabindex="0" onclick="goReg('${r.id}')">
       <div class="ri">${r.icon}</div>
       <div class="rn">${districtName(r.id)}</div>
       <div class="rs">${sub}</div>
@@ -2512,7 +2704,38 @@ function clearRegion() {
 // ═══════════════════════════════════════════════════════════════════
 // MISSIONS
 // ═══════════════════════════════════════════════════════════════════
+let listFilter = 'all', nextSkip = 0;
+const hasDraft = id => { const d = S.drafts[id]; return !S.done.includes(id) && !!d && !!(d.note || d.photos.length); };
+const placeOf = m => MISSION_INFO[m.id].place[LANG === 'nl' ? 1 : 0];
+const costOf  = m => tr({free:'costFree', buy:'costBuy', ticket:'costTicket', fare:'costFare'}[MISSION_INFO[m.id].cost]);
+const timeOf  = m => '± ' + MISSION_INFO[m.id].min + ' min';
+
+// One clear suggestion, so opening the app outdoors takes one tap, not a scroll
+function renderNext() {
+  const el = document.getElementById('nextUp');
+  const open = modeMissions().filter(m => !S.done.includes(m.id));
+  if (!open.length) { el.innerHTML = ''; return; }
+  const last = MISSIONS.find(m => m.id === S.done[S.done.length - 1]);
+  const near = last ? last.region : 'centrum';
+  const rank = m => (hasDraft(m.id) ? 0 : 1000) + (m.region === near ? 0 : 500)
+                  + (MISSION_INFO[m.id].cost === 'free' ? 0 : 100) + MISSION_INFO[m.id].min;
+  open.sort((a, b) => rank(a) - rank(b) || a.id - b.id);
+  const m = open[nextSkip % open.length], draft = hasDraft(m.id);
+  el.innerHTML = `<div class="nextcard">
+    <div class="nx-top"><span class="nx-k">${tr(draft ? 'carryOn' : 'upNext')}</span>${open.length > 1 ? `<button class="nx-swap" onclick="nextSkip++;renderNext()">${tr('swap')}</button>` : ''}</div>
+    <div class="nx-main"><div class="nx-ic">${m.icon}</div><div>
+      <div class="nx-t">${t(m,'title')}</div>
+      <div class="nx-w">${placeOf(m)}<br>${timeOf(m)}, ${costOf(m).toLowerCase()}</div>
+    </div></div>
+    <button class="nx-go" onclick="openMission(${m.id})">${tr(draft ? 'resume' : 'start')}</button>
+  </div>`;
+}
+function setFilter(f) { listFilter = f; renderMissions(); }
+
 function renderMissions() {
+  if (S.mode) renderNext();
+  document.getElementById('mChips').innerHTML = [['all','fAll'],['free','fFree'],['quick','fQuick']]
+    .map(([f, k]) => `<button class="chip" aria-pressed="${listFilter === f}" onclick="setFilter('${f}')">${tr(k)}</button>`).join('');
   const list = document.getElementById('mList');
   const et = document.getElementById('exploreTitle');
   if (et) et.textContent = LANG==='nl' ? '🧭 WAAR GAAN WE HEEN?' : '🧭 WHERE TO NEXT?';
@@ -2522,29 +2745,29 @@ function renderMissions() {
   if (selectedRegion) vis = vis.filter(m=>m.region===selectedRegion);
 
   const reg = selectedRegion ? REGIONS.find(r=>r.id===selectedRegion) : null;
+  const inRegion = vis.length;
+  if (listFilter === 'free')  vis = vis.filter(m => MISSION_INFO[m.id].cost === 'free');
+  if (listFilter === 'quick') vis = vis.filter(m => MISSION_INFO[m.id].min < 20);
+  vis.sort((a, b) => S.done.includes(a.id) - S.done.includes(b.id));   // finished ones sink
   const header = reg
     ? `<div class="reg-filter-bar"><button class="reg-back-btn" onclick="clearRegion()">${LANG==='nl'?'← Alle wijken':'← All Regions'}</button><span>${reg.icon} ${districtName(reg.id)}</span></div>`
     : '';
 
-  if (!vis.length) { list.innerHTML=header+'<div class="mempty">'+(LANG==='nl'?'Hier staan nog geen opdrachten voor jouw leeftijd — kies een ander stadsdeel! 🗺️':'No missions here for your age group — try another district! 🗺️')+'</div>'; return; }
+  if (!inRegion) { list.innerHTML=header+'<div class="mempty">'+(LANG==='nl'?'Hier staan nog geen opdrachten voor jouw leeftijd — kies een ander stadsdeel! 🗺️':'No missions here for your age group — try another district! 🗺️')+'</div>'; return; }
+
+  if (!vis.length && inRegion) { list.innerHTML = header + `<div class="mempty">${tr('fNone')}</div>`; return; }
 
   list.innerHTML = header + vis.map(m => {
     const done = S.done.includes(m.id);
-    const mr = REGIONS.find(r=>r.id===m.region);
-    const stags = Object.keys(m.xp).map(sk=>{
-      const d = SKILLS.find(s=>s.id===sk);
-      return `<span class="stag">${d?.icon||''} ${d?skillName(d):sk}</span>`;
-    }).join('');
     const cardTitle = t(m,'title');
-    const cardDesc = t(m,'desc').substring(0,80)+'…';
-    return `<div class="mcard ${m.type} ${done?'done':''}" onclick="openMission(${m.id})" data-rg="${m.region}">
+    return `<div class="mcard ${m.type} ${done?'done':''}" role="button" tabindex="0" onclick="openMission(${m.id})" data-rg="${m.region}">
       ${done?'<div class="dst">✅</div>':''}
       <div class="mtop">
         <div class="mico">${m.icon}</div>
         <div class="mbody">
           <div class="mtit">${cardTitle}</div>
-          <div class="mdsc">${cardDesc}</div>
-          <div class="mmeta">${stags}${!selectedRegion?`<span class="rtag">${mr?.icon||''} ${mr?districtName(mr.id):m.region}</span>`:''}</div>
+          <div class="mdsc">${placeOf(m)}</div>
+          <div class="mmeta"><span class="stag">${timeOf(m)}</span><span class="stag">${costOf(m)}</span>${hasDraft(m.id)?`<span class="rtag">${tr('lgOpen')}</span>`:''}</div>
         </div>
       </div>
     </div>`;
@@ -2557,15 +2780,17 @@ function renderMissions() {
 // Missions with a track per age or per language: give each track its own paragraph
 const TRACK_RE = /\s+(?=(?:OLDER EXPLORERS|IF DUTCH IS ALREADY YOURS|IF DUTCH IS YOUR OWN LANGUAGE|OUDERE ONTDEKKERS|ALS NEDERLANDS AL VAN JOU IS|ALS NEDERLANDS JE EIGEN TAAL IS):)/g;
 function splitTracks(txt){ return txt.replace(TRACK_RE, '</p><p class="track2">'); }
+let modalOpener = null;
 function openMission(id) {
   currentMissionId = id;
-  if (!tmpPhotos[id]) tmpPhotos[id] = [];
   const m = MISSIONS.find(m=>m.id===id); if (!m) return;
+  const info = MISSION_INFO[id];
   const done = S.done.includes(id);
   const je = S.journal.find(j=>j.id===id);
-  const note = je?.note || '';
+  const draft = S.drafts[id];
+  const note = draft?.note ?? je?.note ?? '';
   const existPhotos = je?.photos || [];
-  const allPhotos = [...existPhotos, ...tmpPhotos[id]];
+  const allPhotos = [...existPhotos, ...(draft?.photos || [])];
   const hasPhoto = allPhotos.length > 0;
 
   const sawd = Object.entries(m.xp).map(([sk,v])=>{
@@ -2602,17 +2827,27 @@ function openMission(id) {
     : '';
 
   document.getElementById('mBody').innerHTML = `
-    <div style="font-size:2.8em;text-align:center;margin-bottom:6px;">${m.icon}</div>
-    <div class="mtitle">${t(m,'title')}</div>
-    ${voiceLine}
+    <div class="mhead"><span>${m.icon}</span><div class="mtitle" id="mTitle">${t(m,'title')}</div></div>
+    <div class="facts">
+      <div class="where">📍 ${placeOf(m)}${info.map ? `<a href="https://www.google.com/maps/dir/?api=1&travelmode=walking&destination=${encodeURIComponent(info.map)}" target="_blank" rel="noopener noreferrer">${tr('directions')}</a>` : ''}</div>
+      <div>⏱️ ${timeOf(m)}</div><div>💶 ${costOf(m)}</div>
+    </div>
     <p class="mdesc">${t(m,'desc')}</p>
     <div class="cbox"><h4>🎯 ${LANG==='nl'?'Opdracht':'Challenge'}</h4><p>${splitTracks(t(m,'challenge'))}</p></div>
+    ${voiceLine}
     <div class="saw">${sawd}</div>
     ${photoSection}
-    <textarea class="narea" id="mn_${id}" placeholder="${tr('notesPh')}" rows="3">${note}</textarea>
+    <textarea class="narea" id="mn_${id}" placeholder="${tr('notesPh')}" rows="3" oninput="keepDraft(${id})">${esc(note)}</textarea>
+    <div class="saved" id="sv_${id}" role="status"></div>
     ${completeSection}`;
 
-  document.getElementById('mModal').classList.add('active');
+  const modal = document.getElementById('mModal');
+  if (!modal.classList.contains('active')) {
+    modalOpener = document.activeElement;
+    modal.classList.add('active');
+    modal.querySelector('.mc').scrollTop = 0;
+    modal.querySelector('.mcls').focus({ preventScroll:true });
+  }
   playDing();
 }
 
@@ -2635,8 +2870,8 @@ function handlePhotoFile(event, missionId) {
 }
 
 function processPhotoData(dataUrl, missionId) {
-  if (!tmpPhotos[missionId]) tmpPhotos[missionId] = [];
-  tmpPhotos[missionId].push(dataUrl);
+  noteTarget(missionId).photos.push(dataUrl);
+  saveDraft(missionId);
   const pp = document.getElementById(`pp_${missionId}`);
   if (pp) pp.innerHTML += `<div class="pit" onclick="openLightbox('${dataUrl}')"><img src="${dataUrl}" alt=""></div>`;
   // Unlock race button
@@ -2646,13 +2881,41 @@ function processPhotoData(dataUrl, missionId) {
   if (gm) gm.style.display = 'none';
 }
 
+// Where notes and photos go while a mission sheet is open: the journal entry
+// once the mission is done, a draft until then. Both are saved as you go.
+function noteTarget(id) {
+  if (S.done.includes(id)) {
+    let e = S.journal.find(j => j.id === id);
+    if (!e) S.journal.push(e = {id, note:'', photos:[], date:new Date().toLocaleDateString('en-GB')});
+    return e;
+  }
+  return S.drafts[id] || (S.drafts[id] = { note: S.journal.find(j => j.id === id)?.note || '', photos: [] });
+}
+let draftTimer = null;
+async function saveDraft(id) {
+  clearTimeout(draftTimer); draftTimer = null;
+  const ok = await saveS();
+  const el = document.getElementById('sv_' + id); if (!el) return;
+  el.textContent = tr(ok ? 'savedOk' : 'savedBad');
+  el.classList.toggle('bad', !ok);
+}
+function keepDraft(id) {
+  noteTarget(id).note = document.getElementById('mn_' + id).value;
+  clearTimeout(draftTimer);
+  draftTimer = setTimeout(() => saveDraft(id), 400);
+}
+
 function saveNote(id) {
-  const note = (document.getElementById(`mn_${id}`)?.value || '').trim();
-  const photos = [...(S.journal.find(j=>j.id===id)?.photos||[]), ...(tmpPhotos[id]||[])];
+  const old = S.journal.find(j => j.id === id), draft = S.drafts[id];
+  const field = document.getElementById(`mn_${id}`);
+  const note = (field ? field.value : draft?.note ?? old?.note ?? '').trim();
+  const photos = [...(old?.photos||[]), ...(draft?.photos||[])];
   const entry = {id, note, photos, date:new Date().toLocaleDateString('en-GB')};
-  const idx = S.journal.findIndex(j=>j.id===id);
-  if (idx>=0) S.journal[idx]=entry; else S.journal.push(entry);
-  tmpPhotos[id] = [];
+  if (old) S.journal[S.journal.indexOf(old)] = entry; else S.journal.push(entry);
+  delete S.drafts[id];
+  clearTimeout(draftTimer);
+  // Ask the browser not to clear a child's journal to free up space
+  navigator.storage?.persist?.().catch(() => {});
 }
 
 // ═══════════════════════════════════════════════════════════════════
@@ -2825,8 +3088,9 @@ function checkBadges(quiet) {
   });
 
   // THE BIG CELEBRATION: Check if total done matches total available
-  const totalAvailable = MISSIONS.filter(m => m.age === S.mode || m.age === 'all').length;
-  if (S.done.length >= totalAvailable && totalAvailable > 0) {
+  // Only this age group's missions count, or switching profile wins the game early
+  const totalAvailable = modeMissions().length;
+  if (doneInMode().length >= totalAvailable && totalAvailable > 0) {
     triggerGrandFinale();
   }
 }
@@ -3055,6 +3319,7 @@ let gNextSpawn = 80;
 function launchGame(missionId) {
   currentMissionId = missionId;
   saveNote(missionId); // save note/photos before game
+  saveS();
   closeModal('mModal');
   document.getElementById('gameOver').classList.remove('vis');
   document.getElementById('gameModal').classList.add('active');
@@ -3414,7 +3679,7 @@ function renderJournal() {
     return `<div class="je">
       <div class="jmn">${m?.icon||'📝'} ${m?t(m,'title'):tr('mission')}</div>
       <div class="jdt">${e.date||''}</div>
-      ${e.note?`<div class="jnt">"${e.note}"</div>`:''}
+      ${e.note?`<div class="jnt">"${esc(e.note)}"</div>`:''}
       ${ph?`<div class="jph">${ph}</div>`:''}
     </div>`;
   }).join('');
@@ -3428,8 +3693,8 @@ function renderParent() {
   const top=SKILLS.map(s=>({n:skillName(s),v:S.xp[s.id]||0})).sort((a,b)=>b.v-a.v)[0];
   document.getElementById('pStats').innerHTML=`
     <div class="ps"><span>${tr('psAge')}</span><strong>${tr(S.mode==='teen'?'psExplorer':'psJunior')}</strong></div>
-    <div class="ps"><span>${tr('psName')}</span><strong>${S.name||'—'}</strong></div>
-    <div class="ps"><span>${tr('psDone')}</span><strong>${S.done.length} / ${total}</strong></div>
+    <div class="ps"><span>${tr('psName')}</span><strong>${esc(S.name||'—')}</strong></div>
+    <div class="ps"><span>${tr('psDone')}</span><strong>${doneInMode().length} / ${total}</strong></div>
     <div class="ps"><span>${tr('psDistricts')}</span><strong>${REGIONS.filter(r=>{const ms=MISSIONS.filter(m=>m.region===r.id&&(m.age===S.mode||m.age==='all'));return ms.length&&ms.every(m=>S.done.includes(m.id));}).length} / ${REGIONS.length}</strong></div>
     <div class="ps"><span>${tr('psBadges')}</span><strong>${badgesForMode().filter(b=>b.ok(S)).length} / ${badgesForMode().length}</strong></div>
     <div class="ps"><span>${tr('psTop')}</span><strong>${top?.n||'—'} (${top?.v||0} XP)</strong></div>`;
@@ -3446,16 +3711,35 @@ function openLightbox(src) {
 }
 function closeModal(id) {
   document.getElementById(id).classList.remove('active');
+  if (id==='mModal') {
+    if (draftTimer) saveDraft(currentMissionId);
+    if (S.mode) renderMissions();
+    if (modalOpener?.isConnected) modalOpener.focus({ preventScroll:true });
+    modalOpener = null;
+  }
   if (id==='gameModal' && gAnimId) { cancelAnimationFrame(gAnimId); gAnimId=null; }
 }
+// Counts minutes the app is actually on screen, so it does not greet a child
+// with "30 minutes played" the moment they open it the next day
+let screenMin = 0, hiddenAt = 0;
 function checkScreenReminder() {
-  if (Date.now()-(S.sessionStart||Date.now()) > 30*60*1000)
-    document.getElementById('sr').classList.add('vis');
+  if (document.hidden) return;
+  if (++screenMin >= 30) document.getElementById('sr').classList.add('vis');
 }
 function dimissReminder() {
   document.getElementById('sr').classList.remove('vis');
-  S.sessionStart=Date.now(); saveS();
+  screenMin = 0;
 }
+
+// Keyboard: cards act like the buttons they look like, Escape closes a sheet
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    const top = ['lbModal','mModal'].find(id => document.getElementById(id).classList.contains('active'));
+    if (top) closeModal(top);
+  } else if ((e.key === 'Enter' || e.key === ' ') && e.target.matches?.('.mcard,.mreg,.age-card,.char-card')) {
+    e.preventDefault(); e.target.click();
+  }
+});
 
 // ═══════════════════════════════════════════════════════════════════
 // BOOT

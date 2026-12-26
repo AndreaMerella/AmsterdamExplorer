@@ -1,12 +1,14 @@
 // Amsterdam Adventure — offline service worker
 //
-// The app is one self-contained HTML file, so caching it is enough to run
-// everything with no signal. But the page must be fetched network-first:
+// The app is one HTML file plus its fonts and icons, so caching those is
+// enough to run everything with no signal. But the page must be fetched network-first:
 // a cache-first document never updates, and players sit on an old build
 // forever without knowing it. Network-first keeps them current when they
 // have signal, and the cache still carries them when they do not.
-const CACHE = 'ams-adventure-v4';
-const ASSETS = ['./', './index.html', './manifest.json'];
+const CACHE = 'ams-adventure-v5';
+const ASSETS = ['./', './index.html', './manifest.json',
+  './fonts/fredoka.woff2', './fonts/bangers.woff2', './fonts/caveat.woff2',
+  './icons/icon-192.png', './icons/apple-touch-icon.png'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(
@@ -59,8 +61,7 @@ self.addEventListener('fetch', (e) => {
       if (cached) return cached;
       return fetch(e.request)
         .then((res) => {
-          if (res.ok && (e.request.url.startsWith(self.location.origin)
-              || e.request.url.includes('fonts.g'))) {
+          if (res.ok && e.request.url.startsWith(self.location.origin)) {
             const copy = res.clone();
             caches.open(CACHE).then((c) => c.put(e.request, copy));
           }

@@ -11,13 +11,13 @@ No servers. No tracking. Just pure exploration. 🧭
 
 This application is designed with two distinct modes to keep the adventure engaging for all ages:
 * **🌟 Junior Mode (Ages 5–8):** Focuses on sensory discovery, nature observation, color recognition, and getting active.
-* **🕵️ Senior Mode (Ages 9–12):** Challenges older kids with logic puzzles, history, architecture, and market economics.
+* **🕵️ Explorer Mode (Ages 9–14):** Challenges older kids with logic puzzles, history, architecture, and market economics.
 
 ### Core Systems
-* **25 Offline Missions:** From counting bakfietsen to estimating the height of industrial cranes, missions dynamically filter based on age and unlocked regions.
-* **Skill Progression:** Explorers level up in 7 distinct skill trees, including *Detective*, *Creator*, *Language*, and *Active* exploration.
+* **50 Offline Missions:** From counting bakfietsen to estimating the height of industrial cranes, missions dynamically filter based on age and district.
+* **Skill Progression:** Explorers level up in 11 distinct skill trees, including *Detective*, *Creator*, *Language*, and *Active* exploration.
 * **Local Discovery Journal:** Kids take photos to prove they completed a mission. The app uses a hidden canvas to compress images so they fit perfectly on-screen.
-* **The Parent Gate:** A secret, math-protected dashboard for parents to add custom missions, change difficulty, and set gentle screen-time reminders.
+* **The Parent Gate:** A PIN-protected area where parents see progress, change the age profile or reset the app.
 
 ---
 
@@ -26,7 +26,7 @@ This application is designed with two distinct modes to keep the adventure engag
 We built this for kids, which means safety is the ultimate priority. This app relies entirely on **local data architecture**:
 
 * **Zero Tracking:** No analytics, no cookies, no GPS tracking.
-* **No Cloud Storage:** Every photo, mission, and badge is saved directly on the phone or tablet's local storage. If you drop the device in a canal, the data sleeps with the fishes. 🐟
+* **No Cloud Storage:** Every photo, mission, and badge is saved only on the phone or tablet itself. If you drop the device in a canal, the data sleeps with the fishes. 🐟
 * **Screen-Time Nudges:** The app gently reminds explorers when they've been staring at the screen for too long, encouraging them to look back up at the real world.
 
 ---
@@ -54,7 +54,7 @@ npx cap init "Amsterdam Adventure" com.yourdomain.amsterdam --web-dir www
 
 # 3. Move the code
 mkdir -p www
-# Copy the index.html, sw.js, and manifest.json into the /www folder!
+# npm run build copies index.html, sw.js, manifest.json, fonts/ and icons/ into /www
 
 # 4. Build for iOS
 npx cap add ios
