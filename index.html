@@ -15,7 +15,7 @@
 <meta property="og:image" content="https://amsterdamadventure.nl/social-card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="A game map of Amsterdam showing seven explorable districts around the canal ring.">
+<meta property="og:image:alt" content="Amsterdam canal houses at dusk with the four explorers: Zoë, Paco, Rio and Botu.">
 <meta property="og:locale" content="en_GB">
 <meta property="og:locale:alternate" content="nl_NL">
 <meta name="twitter:card" content="summary_large_image">
@@ -163,6 +163,8 @@ button:active{transform:scale(0.93);}
 /* Keep all four explorers on one screen on an ordinary phone */
 #charSelect .char-card .char-art{max-height:min(24dvh,200px);}
 .ob-scene{position:absolute;inset:0;overflow:hidden;z-index:0;}
+.ob-art{position:absolute;inset:0;width:100%;height:78%;object-fit:cover;object-position:52% 0;}
+@media(min-aspect-ratio:1/1){.ob-art{height:100%;object-position:50% 30%;}}
 .ob-form{position:absolute;bottom:0;left:0;right:0;z-index:2;padding:16px 24px calc(36px + env(safe-area-inset-bottom,0px));background:linear-gradient(to bottom,transparent,rgba(24,10,72,0.97) 32%);text-align:center;display:flex;flex-direction:column;align-items:center;}
 .ob-top-title{position:absolute;top:calc(18px + env(safe-area-inset-top,0px));left:0;right:0;z-index:3;text-align:center;}
 .ob-logo{font-size:4.5em;margin-bottom:6px;animation:pop-badge 0.6s ease;filter:drop-shadow(0 0 16px rgba(255,208,0,0.8));}
@@ -267,7 +269,7 @@ button:active{transform:scale(0.93);}
 /* ── Bottom nav ── */
 .bottom-nav{flex-shrink:0;position:relative;z-index:10;}
 /* True proportions: a stretched skyline was eating a tenth of the screen */
-.canal-svg{display:block;width:100%;height:auto;aspect-ratio:800/96;}
+.canal-svg{display:block;width:100%;height:auto;}
 @media(max-height:600px){.canal-svg{display:none;}}
 .tab-bar{
   display:flex;
@@ -332,7 +334,7 @@ button:active{transform:scale(0.93);}
 .mreg.hint .rs{color:var(--gold);font-weight:600;}
 .mreg.unlocked{border-color:var(--lime);animation:pulse-unlock 2.5s ease infinite;box-shadow:0 4px 0 rgba(0,0,0,0.4),0 0 16px rgba(24,232,122,0.3);}
 .mreg.completed{border-color:var(--gold);background:linear-gradient(135deg,#3D2A00,#2D1E00,#311880);box-shadow:0 4px 0 rgba(0,0,0,0.4),0 0 16px rgba(255,208,0,0.3);}
-.ri{font-size:2.2em;margin-bottom:4px;filter:drop-shadow(0 2px 4px rgba(0,0,0,0.5));}
+.ri{display:block;width:min(104px,86%);height:auto;margin:-4px auto 4px;filter:drop-shadow(0 5px 6px rgba(0,0,0,.4));}
 .rn{font-weight:700;color:#fff;font-size:0.92em;}
 .rs{font-size:0.78em;color:var(--dim);margin-top:1px;}
 .rlk{position:absolute;top:6px;right:6px;font-size:0.95em;opacity:0.3;}
@@ -381,8 +383,7 @@ button:active{transform:scale(0.93);}
 .mnode.open   .nbody{fill:#2C1576;}
 .mnode.done   .nbody{fill:#3E2B02;}
 
-.nicon{font-size:25px;text-anchor:middle;dominant-baseline:central;}
-.mnode.fresh  .nicon{opacity:.75;}
+.nplate{fill:#1B0B4C;opacity:.9;}
 .nlabel{
   font-family:'Fredoka',sans-serif;font-weight:700;font-size:14px;
   fill:#fff;text-anchor:middle;paint-order:stroke fill;
@@ -530,7 +531,9 @@ button:active{transform:scale(0.93);}
   box-shadow:0 10px 0 rgba(0,0,0,.5),0 0 70px var(--glow,transparent);
   animation:card-in .75s cubic-bezier(.2,1.35,.4,1) both;}
 @keyframes card-in{0%{transform:perspective(900px) rotateY(95deg) scale(.55);opacity:0}100%{transform:none;opacity:1}}
-.cr-ic{font-size:4.3em;line-height:1;margin-top:16px;filter:drop-shadow(0 4px 6px rgba(0,0,0,.5));}
+.cr-ic{position:relative;width:88%;filter:drop-shadow(0 8px 8px rgba(0,0,0,.45));}
+.cr-ic img{display:block;width:100%;}
+.cr-ic span{position:absolute;right:-6px;bottom:-4px;font-size:2.3em;line-height:1;}
 .cr-t{font-family:'Bangers',cursive;font-size:1.45em;letter-spacing:1px;line-height:1.05;color:#fff;
   -webkit-text-stroke:.5px rgba(0,0,0,.5);paint-order:stroke fill;}
 .cr-r{font-size:.75em;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:3px 11px;
@@ -552,7 +555,7 @@ button:active{transform:scale(0.93);}
 .nx-k{font-weight:700;font-size:.86em;}
 .nx-swap{background:rgba(26,8,69,.12);border:0;border-radius:22px;color:inherit;font:600 .84em 'Fredoka',sans-serif;padding:0 14px;min-height:44px;margin:-6px -6px -6px 0;cursor:pointer;}
 .nx-main{display:flex;gap:12px;align-items:center;margin:8px 0 10px;}
-.nx-ic{font-size:2.7em;line-height:1;}
+.nx-ic{flex:none;width:104px;height:104px;margin:-14px 0 -4px -6px;filter:drop-shadow(0 6px 6px rgba(80,40,0,.35));}
 .nx-t{font-family:'Bangers',cursive;font-size:1.6em;letter-spacing:1px;line-height:1.05;}
 .nx-w{font-weight:600;font-size:.92em;line-height:1.35;margin-top:3px;}
 .nx-go{width:100%;min-height:48px;border:0;border-radius:14px;background:#1A0845;color:#fff;font:700 1em 'Fredoka',sans-serif;cursor:pointer;}
@@ -715,316 +718,7 @@ button:active{transform:scale(0.93);}
 <div id="ob" class="onboarding" style="padding:0;display:none;">
   <!-- Full-screen Amsterdam cityscape -->
   <div class="ob-scene">
-    <svg viewBox="0 0 800 560" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;">
-      <defs>
-        <linearGradient id="obSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1E90FF"/><stop offset="70%" stop-color="#63B8FF"/><stop offset="100%" stop-color="#A8D8FF"/></linearGradient>
-        <linearGradient id="obWater" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1565C0"/><stop offset="100%" stop-color="#1976D2"/></linearGradient>
-      </defs>
-      <!-- Sky -->
-      <rect width="800" height="560" fill="url(#obSky)"/>
-      <!-- Clouds -->
-      <ellipse cx="115" cy="52" rx="50" ry="20" fill="white" opacity="0.95"/>
-      <ellipse cx="88" cy="54" rx="34" ry="24" fill="white" opacity="0.95"/>
-      <ellipse cx="148" cy="50" rx="38" ry="18" fill="white" opacity="0.95"/>
-      <ellipse cx="390" cy="38" rx="44" ry="17" fill="white" opacity="0.9"/>
-      <ellipse cx="360" cy="40" rx="30" ry="21" fill="white" opacity="0.9"/>
-      <ellipse cx="426" cy="37" rx="32" ry="16" fill="white" opacity="0.9"/>
-      <ellipse cx="640" cy="48" rx="55" ry="21" fill="white" opacity="0.88"/>
-      <ellipse cx="610" cy="50" rx="38" ry="25" fill="white" opacity="0.88"/>
-      <ellipse cx="678" cy="46" rx="42" ry="19" fill="white" opacity="0.88"/>
-      <ellipse cx="750" cy="80" rx="38" ry="16" fill="white" opacity="0.8"/>
-      <ellipse cx="725" cy="82" rx="26" ry="19" fill="white" opacity="0.8"/>
-
-      <!-- ===== BACKGROUND: Westerkerk tower (centre-left) ===== -->
-      <!-- Base large section -->
-      <rect x="170" y="220" width="52" height="140" fill="#9C8265" stroke="#2A1A0A" stroke-width="2.5"/>
-      <!-- Brickwork hints -->
-      <line x1="170" y1="235" x2="222" y2="235" stroke="#8A7055" stroke-width="1" opacity="0.5"/>
-      <line x1="170" y1="255" x2="222" y2="255" stroke="#8A7055" stroke-width="1" opacity="0.5"/>
-      <line x1="170" y1="275" x2="222" y2="275" stroke="#8A7055" stroke-width="1" opacity="0.5"/>
-      <line x1="170" y1="295" x2="222" y2="295" stroke="#8A7055" stroke-width="1" opacity="0.5"/>
-      <line x1="170" y1="315" x2="222" y2="315" stroke="#8A7055" stroke-width="1" opacity="0.5"/>
-      <!-- Tower mid section -->
-      <rect x="177" y="175" width="38" height="50" fill="#B09878" stroke="#2A1A0A" stroke-width="2"/>
-      <!-- Tower upper section -->
-      <rect x="183" y="140" width="26" height="40" fill="#C0A880" stroke="#2A1A0A" stroke-width="2"/>
-      <!-- Belfry -->
-      <rect x="187" y="110" width="18" height="35" fill="#B09070" stroke="#2A1A0A" stroke-width="1.5"/>
-      <!-- Octagonal drum -->
-      <polygon points="192,105 196,110 196,110 186,110 186,110 190,105" fill="#C8A870" stroke="#2A1A0A" stroke-width="1"/>
-      <rect x="188" y="85" width="16" height="22" fill="#C0A068" stroke="#2A1A0A" stroke-width="1.5"/>
-      <!-- Onion dome -->
-      <ellipse cx="196" cy="80" rx="13" ry="10" fill="#C8A428" stroke="#2A1A0A" stroke-width="1.5"/>
-      <polygon points="196,55 190,80 202,80" fill="#D4B030" stroke="#2A1A0A" stroke-width="1.5"/>
-      <!-- Cross -->
-      <line x1="196" y1="44" x2="196" y2="55" stroke="#2A1A0A" stroke-width="2.5"/>
-      <line x1="190" y1="49" x2="202" y2="49" stroke="#2A1A0A" stroke-width="2.5"/>
-      <!-- Clock face -->
-      <circle cx="196" cy="152" r="10" fill="#F8F0D8" stroke="#2A1A0A" stroke-width="2"/>
-      <circle cx="196" cy="152" r="7" fill="none" stroke="#9B7820" stroke-width="1.5"/>
-      <line x1="196" y1="152" x2="196" y2="147" stroke="#2A1A0A" stroke-width="1.5"/>
-      <line x1="196" y1="152" x2="200" y2="152" stroke="#2A1A0A" stroke-width="1.5"/>
-      <!-- Tower windows -->
-      <rect x="180" y="230" width="10" height="14" rx="1" fill="#1A1530" stroke="#3A2A0A" stroke-width="1"/>
-      <rect x="198" y="230" width="10" height="14" rx="1" fill="#1A1530" stroke="#3A2A0A" stroke-width="1"/>
-      <rect x="180" y="254" width="10" height="14" rx="1" fill="#1A1530" stroke="#3A2A0A" stroke-width="1"/>
-      <rect x="198" y="254" width="10" height="14" rx="1" fill="#1A1530" stroke="#3A2A0A" stroke-width="1"/>
-      <rect x="180" y="278" width="10" height="14" rx="1" fill="#1A1530" stroke="#3A2A0A" stroke-width="1"/>
-      <rect x="198" y="278" width="10" height="14" rx="1" fill="#1A1530" stroke="#3A2A0A" stroke-width="1"/>
-      <rect x="180" y="302" width="10" height="14" rx="1" fill="#1A1530" stroke="#3A2A0A" stroke-width="1"/>
-      <rect x="198" y="302" width="10" height="14" rx="1" fill="#1A1530" stroke="#3A2A0A" stroke-width="1"/>
-
-      <!-- ===== BACKGROUND: Large domed church (centre-right) ===== -->
-      <rect x="430" y="230" width="145" height="130" fill="#7A6248" stroke="#2A1A0A" stroke-width="2"/>
-      <!-- Sub-towers either side -->
-      <rect x="418" y="195" width="22" height="60" fill="#8A7258" stroke="#2A1A0A" stroke-width="2"/>
-      <polygon points="418,196 429,175 440,196" fill="#9A8268" stroke="#2A1A0A" stroke-width="2"/>
-      <rect x="565" y="195" width="22" height="60" fill="#8A7258" stroke="#2A1A0A" stroke-width="2"/>
-      <polygon points="565,196 576,175 587,196" fill="#9A8268" stroke="#2A1A0A" stroke-width="2"/>
-      <!-- Dome base drum -->
-      <rect x="452" y="190" width="101" height="45" fill="#8A7858" stroke="#2A1A0A" stroke-width="2"/>
-      <!-- Main dome -->
-      <ellipse cx="502" cy="178" rx="62" ry="46" fill="#9A9898" stroke="#2A1A0A" stroke-width="2.5"/>
-      <ellipse cx="502" cy="174" rx="48" ry="35" fill="#B8B0B0" stroke="#2A1A0A" stroke-width="1.5"/>
-      <!-- Dome lantern -->
-      <rect x="494" y="142" width="16" height="25" fill="#C8C0C0" stroke="#2A1A0A" stroke-width="1.5"/>
-      <polygon points="502,125 493,142 511,142" fill="#D0C8C8" stroke="#2A1A0A" stroke-width="1.5"/>
-      <!-- Cross -->
-      <line x1="502" y1="112" x2="502" y2="125" stroke="#2A1A0A" stroke-width="2.5"/>
-      <line x1="496" y1="117" x2="508" y2="117" stroke="#2A1A0A" stroke-width="2.5"/>
-      <!-- Church windows -->
-      <rect x="444" y="248" width="20" height="28" rx="2" fill="#1A1530" stroke="#3A2A0A" stroke-width="1"/>
-      <rect x="472" y="248" width="20" height="28" rx="2" fill="#1A1530" stroke="#3A2A0A" stroke-width="1"/>
-      <rect x="513" y="248" width="20" height="28" rx="2" fill="#1A1530" stroke="#3A2A0A" stroke-width="1"/>
-      <rect x="541" y="248" width="20" height="28" rx="2" fill="#1A1530" stroke="#3A2A0A" stroke-width="1"/>
-
-      <!-- ===== TREES ===== -->
-      <ellipse cx="138" cy="278" rx="24" ry="30" fill="#2E7D32" stroke="#1B5E20" stroke-width="2"/>
-      <rect x="135" y="300" width="7" height="20" fill="#5D4037"/>
-      <ellipse cx="162" cy="285" rx="18" ry="22" fill="#388E3C" stroke="#1B5E20" stroke-width="2"/>
-      <ellipse cx="330" cy="285" rx="20" ry="26" fill="#2E7D32" stroke="#1B5E20" stroke-width="2"/>
-      <rect x="327" y="305" width="7" height="18" fill="#5D4037"/>
-      <ellipse cx="630" cy="272" rx="26" ry="32" fill="#2E7D32" stroke="#1B5E20" stroke-width="2"/>
-      <rect x="627" y="295" width="7" height="22" fill="#5D4037"/>
-      <ellipse cx="660" cy="280" rx="20" ry="24" fill="#388E3C" stroke="#1B5E20" stroke-width="2"/>
-
-      <!-- ===== CANAL HOUSES — stepped gable style ===== -->
-      <!-- Each house: body rect + stepped polygon gable + white trim lines + dark windows -->
-
-      <!-- HOUSE 1: Dark charcoal, x=0–90 -->
-      <rect x="0" y="240" width="90" height="120" fill="#2C2E42" stroke="#111" stroke-width="2.5"/>
-      <polygon points="0,240 0,218 14,218 14,198 28,198 28,180 45,163 62,180 62,198 76,198 76,218 90,218 90,240" fill="#1E2032" stroke="#111" stroke-width="2.5"/>
-      <polyline points="0,240 0,218 14,218 14,198 28,198 28,180 45,163" stroke="#E8E0C8" stroke-width="2" fill="none"/>
-      <polyline points="90,240 90,218 76,218 76,198 62,198 62,180 45,163" stroke="#E8E0C8" stroke-width="2" fill="none"/>
-      <!-- H1 windows -->
-      <rect x="7" y="250" width="16" height="20" rx="1" fill="#1A1530" stroke="#555" stroke-width="1"/>
-      <rect x="30" y="250" width="16" height="20" rx="1" fill="#1A1530" stroke="#555" stroke-width="1"/>
-      <rect x="53" y="250" width="16" height="20" rx="1" fill="#1A1530" stroke="#555" stroke-width="1"/>
-      <rect x="72" y="250" width="14" height="20" rx="1" fill="#1A1530" stroke="#555" stroke-width="1"/>
-      <rect x="7" y="278" width="16" height="20" rx="1" fill="#1A1530" stroke="#555" stroke-width="1"/>
-      <rect x="30" y="278" width="16" height="20" rx="1" fill="#1A1530" stroke="#555" stroke-width="1"/>
-      <rect x="53" y="278" width="16" height="20" rx="1" fill="#1A1530" stroke="#555" stroke-width="1"/>
-      <rect x="72" y="278" width="14" height="20" rx="1" fill="#1A1530" stroke="#555" stroke-width="1"/>
-      <rect x="7" y="306" width="16" height="20" rx="1" fill="#1A1530" stroke="#555" stroke-width="1"/>
-      <rect x="30" y="306" width="16" height="20" rx="1" fill="#1A1530" stroke="#555" stroke-width="1"/>
-      <rect x="53" y="306" width="16" height="20" rx="1" fill="#1A1530" stroke="#555" stroke-width="1"/>
-      <rect x="72" y="306" width="14" height="20" rx="1" fill="#1A1530" stroke="#555" stroke-width="1"/>
-      <!-- H1 door -->
-      <rect x="34" y="330" width="22" height="30" rx="2" fill="#111" stroke="#555" stroke-width="1"/>
-
-      <!-- HOUSE 2: Orange-brown, x=88–182 -->
-      <rect x="88" y="222" width="94" height="138" fill="#C85818" stroke="#111" stroke-width="2.5"/>
-      <polygon points="88,222 88,200 102,200 102,180 116,180 116,162 135,143 154,162 154,180 168,180 168,200 182,200 182,222" fill="#A84608" stroke="#111" stroke-width="2.5"/>
-      <polyline points="88,222 88,200 102,200 102,180 116,180 116,162 135,143" stroke="#F5E8D0" stroke-width="2.5" fill="none"/>
-      <polyline points="182,222 182,200 168,200 168,180 154,180 154,162 135,143" stroke="#F5E8D0" stroke-width="2.5" fill="none"/>
-      <rect x="96" y="233" width="16" height="20" rx="1" fill="#1A1530" stroke="#333" stroke-width="1"/>
-      <rect x="118" y="233" width="16" height="20" rx="1" fill="#1A1530" stroke="#333" stroke-width="1"/>
-      <rect x="140" y="233" width="16" height="20" rx="1" fill="#1A1530" stroke="#333" stroke-width="1"/>
-      <rect x="162" y="233" width="16" height="20" rx="1" fill="#1A1530" stroke="#333" stroke-width="1"/>
-      <rect x="96" y="260" width="16" height="20" rx="1" fill="#1A1530" stroke="#333" stroke-width="1"/>
-      <rect x="118" y="260" width="16" height="20" rx="1" fill="#1A1530" stroke="#333" stroke-width="1"/>
-      <rect x="140" y="260" width="16" height="20" rx="1" fill="#1A1530" stroke="#333" stroke-width="1"/>
-      <rect x="162" y="260" width="16" height="20" rx="1" fill="#1A1530" stroke="#333" stroke-width="1"/>
-      <rect x="96" y="287" width="16" height="20" rx="1" fill="#1A1530" stroke="#333" stroke-width="1"/>
-      <rect x="118" y="287" width="16" height="20" rx="1" fill="#1A1530" stroke="#333" stroke-width="1"/>
-      <rect x="140" y="287" width="16" height="20" rx="1" fill="#1A1530" stroke="#333" stroke-width="1"/>
-      <rect x="162" y="287" width="16" height="20" rx="1" fill="#1A1530" stroke="#333" stroke-width="1"/>
-      <rect x="96" y="314" width="16" height="20" rx="1" fill="#1A1530" stroke="#333" stroke-width="1"/>
-      <rect x="118" y="314" width="16" height="20" rx="1" fill="#1A1530" stroke="#333" stroke-width="1"/>
-      <rect x="140" y="314" width="16" height="20" rx="1" fill="#1A1530" stroke="#333" stroke-width="1"/>
-      <rect x="162" y="314" width="16" height="20" rx="1" fill="#1A1530" stroke="#333" stroke-width="1"/>
-      <rect x="119" y="334" width="24" height="26" rx="2" fill="#111" stroke="#333" stroke-width="1"/>
-
-      <!-- HOUSE 3: Cream/beige, x=180–268 -->
-      <rect x="180" y="228" width="88" height="132" fill="#E8DDB8" stroke="#111" stroke-width="2.5"/>
-      <polygon points="180,228 180,207 193,207 193,188 206,188 206,170 224,152 242,170 242,188 255,188 255,207 268,207 268,228" fill="#D8CDA8" stroke="#111" stroke-width="2.5"/>
-      <polyline points="180,228 180,207 193,207 193,188 206,188 206,170 224,152" stroke="#9A8A60" stroke-width="2.5" fill="none"/>
-      <polyline points="268,228 268,207 255,207 255,188 242,188 242,170 224,152" stroke="#9A8A60" stroke-width="2.5" fill="none"/>
-      <rect x="188" y="238" width="15" height="20" rx="1" fill="#2A2048" stroke="#888" stroke-width="1"/>
-      <rect x="210" y="238" width="15" height="20" rx="1" fill="#2A2048" stroke="#888" stroke-width="1"/>
-      <rect x="233" y="238" width="15" height="20" rx="1" fill="#2A2048" stroke="#888" stroke-width="1"/>
-      <rect x="250" y="238" width="15" height="20" rx="1" fill="#2A2048" stroke="#888" stroke-width="1"/>
-      <rect x="188" y="265" width="15" height="20" rx="1" fill="#2A2048" stroke="#888" stroke-width="1"/>
-      <rect x="210" y="265" width="15" height="20" rx="1" fill="#2A2048" stroke="#888" stroke-width="1"/>
-      <rect x="233" y="265" width="15" height="20" rx="1" fill="#2A2048" stroke="#888" stroke-width="1"/>
-      <rect x="250" y="265" width="15" height="20" rx="1" fill="#2A2048" stroke="#888" stroke-width="1"/>
-      <rect x="188" y="292" width="15" height="20" rx="1" fill="#2A2048" stroke="#888" stroke-width="1"/>
-      <rect x="210" y="292" width="15" height="20" rx="1" fill="#2A2048" stroke="#888" stroke-width="1"/>
-      <rect x="233" y="292" width="15" height="20" rx="1" fill="#2A2048" stroke="#888" stroke-width="1"/>
-      <rect x="250" y="292" width="15" height="20" rx="1" fill="#2A2048" stroke="#888" stroke-width="1"/>
-      <rect x="188" y="319" width="15" height="20" rx="1" fill="#2A2048" stroke="#888" stroke-width="1"/>
-      <rect x="210" y="319" width="15" height="20" rx="1" fill="#2A2048" stroke="#888" stroke-width="1"/>
-      <rect x="233" y="319" width="15" height="20" rx="1" fill="#2A2048" stroke="#888" stroke-width="1"/>
-      <rect x="250" y="319" width="15" height="20" rx="1" fill="#2A2048" stroke="#888" stroke-width="1"/>
-      <rect x="208" y="336" width="24" height="24" rx="2" fill="#111" stroke="#888" stroke-width="1"/>
-
-      <!-- HOUSE 4: Brick red, x=266–358 -->
-      <rect x="266" y="218" width="92" height="142" fill="#C02818" stroke="#111" stroke-width="2.5"/>
-      <!-- Brick texture lines -->
-      <line x1="266" y1="235" x2="358" y2="235" stroke="#A01808" stroke-width="1" opacity="0.5"/>
-      <line x1="266" y1="252" x2="358" y2="252" stroke="#A01808" stroke-width="1" opacity="0.5"/>
-      <line x1="266" y1="269" x2="358" y2="269" stroke="#A01808" stroke-width="1" opacity="0.5"/>
-      <polygon points="266,218 266,196 280,196 280,177 294,177 294,158 312,140 330,158 330,177 344,177 344,196 358,196 358,218" fill="#A02010" stroke="#111" stroke-width="2.5"/>
-      <polyline points="266,218 266,196 280,196 280,177 294,177 294,158 312,140" stroke="#F5C8B8" stroke-width="2.5" fill="none"/>
-      <polyline points="358,218 358,196 344,196 344,177 330,177 330,158 312,140" stroke="#F5C8B8" stroke-width="2.5" fill="none"/>
-      <rect x="274" y="227" width="16" height="20" rx="1" fill="#1A1530" stroke="#555" stroke-width="1"/>
-      <rect x="297" y="227" width="16" height="20" rx="1" fill="#1A1530" stroke="#555" stroke-width="1"/>
-      <rect x="320" y="227" width="16" height="20" rx="1" fill="#1A1530" stroke="#555" stroke-width="1"/>
-      <rect x="340" y="227" width="15" height="20" rx="1" fill="#1A1530" stroke="#555" stroke-width="1"/>
-      <rect x="274" y="254" width="16" height="20" rx="1" fill="#1A1530" stroke="#555" stroke-width="1"/>
-      <rect x="297" y="254" width="16" height="20" rx="1" fill="#1A1530" stroke="#555" stroke-width="1"/>
-      <rect x="320" y="254" width="16" height="20" rx="1" fill="#1A1530" stroke="#555" stroke-width="1"/>
-      <rect x="340" y="254" width="15" height="20" rx="1" fill="#1A1530" stroke="#555" stroke-width="1"/>
-      <rect x="274" y="281" width="16" height="20" rx="1" fill="#1A1530" stroke="#555" stroke-width="1"/>
-      <rect x="297" y="281" width="16" height="20" rx="1" fill="#1A1530" stroke="#555" stroke-width="1"/>
-      <rect x="320" y="281" width="16" height="20" rx="1" fill="#1A1530" stroke="#555" stroke-width="1"/>
-      <rect x="340" y="281" width="15" height="20" rx="1" fill="#1A1530" stroke="#555" stroke-width="1"/>
-      <rect x="274" y="308" width="16" height="20" rx="1" fill="#1A1530" stroke="#555" stroke-width="1"/>
-      <rect x="297" y="308" width="16" height="20" rx="1" fill="#1A1530" stroke="#555" stroke-width="1"/>
-      <rect x="320" y="308" width="16" height="20" rx="1" fill="#1A1530" stroke="#555" stroke-width="1"/>
-      <rect x="340" y="308" width="15" height="20" rx="1" fill="#1A1530" stroke="#555" stroke-width="1"/>
-      <rect x="296" y="330" width="24" height="30" rx="2" fill="#111" stroke="#555" stroke-width="1"/>
-
-      <!-- HOUSE 5: Dark brown, x=356–444 -->
-      <rect x="356" y="225" width="88" height="135" fill="#6B4226" stroke="#111" stroke-width="2.5"/>
-      <polygon points="356,225 356,204 369,204 369,185 382,185 382,167 400,149 418,167 418,185 431,185 431,204 444,204 444,225" fill="#5A3418" stroke="#111" stroke-width="2.5"/>
-      <polyline points="356,225 356,204 369,204 369,185 382,185 382,167 400,149" stroke="#C8A060" stroke-width="2.5" fill="none"/>
-      <polyline points="444,225 444,204 431,204 431,185 418,185 418,167 400,149" stroke="#C8A060" stroke-width="2.5" fill="none"/>
-      <rect x="363" y="235" width="15" height="20" rx="1" fill="#1A1530" stroke="#555" stroke-width="1"/>
-      <rect x="384" y="235" width="15" height="20" rx="1" fill="#1A1530" stroke="#555" stroke-width="1"/>
-      <rect x="406" y="235" width="15" height="20" rx="1" fill="#1A1530" stroke="#555" stroke-width="1"/>
-      <rect x="426" y="235" width="15" height="20" rx="1" fill="#1A1530" stroke="#555" stroke-width="1"/>
-      <rect x="363" y="262" width="15" height="20" rx="1" fill="#1A1530" stroke="#555" stroke-width="1"/>
-      <rect x="384" y="262" width="15" height="20" rx="1" fill="#1A1530" stroke="#555" stroke-width="1"/>
-      <rect x="406" y="262" width="15" height="20" rx="1" fill="#1A1530" stroke="#555" stroke-width="1"/>
-      <rect x="426" y="262" width="15" height="20" rx="1" fill="#1A1530" stroke="#555" stroke-width="1"/>
-      <rect x="363" y="289" width="15" height="20" rx="1" fill="#1A1530" stroke="#555" stroke-width="1"/>
-      <rect x="384" y="289" width="15" height="20" rx="1" fill="#1A1530" stroke="#555" stroke-width="1"/>
-      <rect x="406" y="289" width="15" height="20" rx="1" fill="#1A1530" stroke="#555" stroke-width="1"/>
-      <rect x="426" y="289" width="15" height="20" rx="1" fill="#1A1530" stroke="#555" stroke-width="1"/>
-      <rect x="363" y="316" width="15" height="20" rx="1" fill="#1A1530" stroke="#555" stroke-width="1"/>
-      <rect x="384" y="316" width="15" height="20" rx="1" fill="#1A1530" stroke="#555" stroke-width="1"/>
-      <rect x="406" y="316" width="15" height="20" rx="1" fill="#1A1530" stroke="#555" stroke-width="1"/>
-      <rect x="426" y="316" width="15" height="20" rx="1" fill="#1A1530" stroke="#555" stroke-width="1"/>
-      <rect x="384" y="334" width="24" height="26" rx="2" fill="#111" stroke="#555" stroke-width="1"/>
-
-      <!-- HOUSE 6: Purple/mauve, x=560–648 -->
-      <rect x="558" y="232" width="88" height="128" fill="#7A4E8E" stroke="#111" stroke-width="2.5"/>
-      <polygon points="558,232 558,211 571,211 571,192 584,192 584,174 602,156 620,174 620,192 633,192 633,211 646,211 646,232" fill="#6A3A7E" stroke="#111" stroke-width="2.5"/>
-      <polyline points="558,232 558,211 571,211 571,192 584,192 584,174 602,156" stroke="#D8B8F0" stroke-width="2.5" fill="none"/>
-      <polyline points="646,232 646,211 633,211 633,192 620,192 620,174 602,156" stroke="#D8B8F0" stroke-width="2.5" fill="none"/>
-      <rect x="565" y="242" width="15" height="20" rx="1" fill="#1A1530" stroke="#555" stroke-width="1"/>
-      <rect x="586" y="242" width="15" height="20" rx="1" fill="#1A1530" stroke="#555" stroke-width="1"/>
-      <rect x="608" y="242" width="15" height="20" rx="1" fill="#1A1530" stroke="#555" stroke-width="1"/>
-      <rect x="628" y="242" width="15" height="20" rx="1" fill="#1A1530" stroke="#555" stroke-width="1"/>
-      <rect x="565" y="268" width="15" height="20" rx="1" fill="#1A1530" stroke="#555" stroke-width="1"/>
-      <rect x="586" y="268" width="15" height="20" rx="1" fill="#1A1530" stroke="#555" stroke-width="1"/>
-      <rect x="608" y="268" width="15" height="20" rx="1" fill="#1A1530" stroke="#555" stroke-width="1"/>
-      <rect x="628" y="268" width="15" height="20" rx="1" fill="#1A1530" stroke="#555" stroke-width="1"/>
-      <rect x="565" y="294" width="15" height="20" rx="1" fill="#1A1530" stroke="#555" stroke-width="1"/>
-      <rect x="586" y="294" width="15" height="20" rx="1" fill="#1A1530" stroke="#555" stroke-width="1"/>
-      <rect x="608" y="294" width="15" height="20" rx="1" fill="#1A1530" stroke="#555" stroke-width="1"/>
-      <rect x="628" y="294" width="15" height="20" rx="1" fill="#1A1530" stroke="#555" stroke-width="1"/>
-      <rect x="565" y="320" width="15" height="20" rx="1" fill="#1A1530" stroke="#555" stroke-width="1"/>
-      <rect x="586" y="320" width="15" height="20" rx="1" fill="#1A1530" stroke="#555" stroke-width="1"/>
-      <rect x="608" y="320" width="15" height="20" rx="1" fill="#1A1530" stroke="#555" stroke-width="1"/>
-      <rect x="628" y="320" width="15" height="20" rx="1" fill="#1A1530" stroke="#555" stroke-width="1"/>
-      <rect x="585" y="334" width="24" height="26" rx="2" fill="#111" stroke="#555" stroke-width="1"/>
-
-      <!-- ===== QUAY / EMBANKMENT ===== -->
-      <rect x="0" y="358" width="800" height="22" fill="#9A8860" stroke="#6A5830" stroke-width="1.5"/>
-      <line x1="0" y1="368" x2="800" y2="368" stroke="#7A6840" stroke-width="1" opacity="0.5"/>
-      <!-- Mooring bollards -->
-      <rect x="52" y="349" width="7" height="20" rx="2" fill="#3A2A10"/><ellipse cx="55" cy="348" rx="6" ry="5" fill="#4A3820"/>
-      <rect x="248" y="349" width="7" height="20" rx="2" fill="#3A2A10"/><ellipse cx="251" cy="348" rx="6" ry="5" fill="#4A3820"/>
-      <rect x="460" y="349" width="7" height="20" rx="2" fill="#3A2A10"/><ellipse cx="463" cy="348" rx="6" ry="5" fill="#4A3820"/>
-
-      <!-- ===== CANAL WATER ===== -->
-      <rect x="0" y="378" width="800" height="182" fill="url(#obWater)"/>
-      <rect x="0" y="378" width="800" height="7" fill="#42A5F5" opacity="0.5"/>
-      <!-- Ripples -->
-      <line x1="40" y1="405" x2="160" y2="405" stroke="#1565C0" stroke-width="1.2" opacity="0.5"/>
-      <line x1="200" y1="418" x2="360" y2="418" stroke="#1565C0" stroke-width="1.2" opacity="0.45"/>
-      <line x1="400" y1="400" x2="540" y2="400" stroke="#1565C0" stroke-width="1.2" opacity="0.5"/>
-      <line x1="80" y1="435" x2="220" y2="435" stroke="#1565C0" stroke-width="1" opacity="0.4"/>
-      <line x1="480" y1="430" x2="620" y2="430" stroke="#1565C0" stroke-width="1" opacity="0.4"/>
-
-      <!-- ===== BOATS ===== -->
-      <!-- Orange tour boat -->
-      <rect x="240" y="382" width="188" height="26" rx="5" fill="#CC4400" stroke="#111" stroke-width="2"/>
-      <rect x="255" y="360" width="158" height="23" rx="4" fill="#FF6B00" stroke="#111" stroke-width="2"/>
-      <rect x="278" y="345" width="65" height="17" rx="3" fill="#FF8C00" stroke="#111" stroke-width="1.5"/>
-      <rect x="263" y="362" width="12" height="10" rx="1" fill="#87CEEB" stroke="#111" stroke-width="1"/>
-      <rect x="281" y="362" width="12" height="10" rx="1" fill="#87CEEB" stroke="#111" stroke-width="1"/>
-      <rect x="299" y="362" width="12" height="10" rx="1" fill="#87CEEB" stroke="#111" stroke-width="1"/>
-      <rect x="317" y="362" width="12" height="10" rx="1" fill="#87CEEB" stroke="#111" stroke-width="1"/>
-      <rect x="335" y="362" width="12" height="10" rx="1" fill="#87CEEB" stroke="#111" stroke-width="1"/>
-      <rect x="353" y="362" width="12" height="10" rx="1" fill="#87CEEB" stroke="#111" stroke-width="1"/>
-      <rect x="371" y="362" width="12" height="10" rx="1" fill="#87CEEB" stroke="#111" stroke-width="1"/>
-      <!-- White smaller boat -->
-      <rect x="480" y="387" width="115" height="20" rx="4" fill="#E8E8D8" stroke="#111" stroke-width="1.5"/>
-      <rect x="492" y="371" width="88" height="17" rx="3" fill="#FFFFFF" stroke="#111" stroke-width="1.5"/>
-      <rect x="500" y="373" width="10" height="8" rx="1" fill="#87CEEB" stroke="#aaa" stroke-width="0.8"/>
-      <rect x="516" y="373" width="10" height="8" rx="1" fill="#87CEEB" stroke="#aaa" stroke-width="0.8"/>
-      <rect x="532" y="373" width="10" height="8" rx="1" fill="#87CEEB" stroke="#aaa" stroke-width="0.8"/>
-      <rect x="548" y="373" width="10" height="8" rx="1" fill="#87CEEB" stroke="#aaa" stroke-width="0.8"/>
-      <rect x="564" y="373" width="10" height="8" rx="1" fill="#87CEEB" stroke="#aaa" stroke-width="0.8"/>
-
-      <!-- ===== STONE BRIDGE (right) ===== -->
-      <rect x="648" y="342" width="152" height="22" fill="#A89868" stroke="#5A4830" stroke-width="2"/>
-      <rect x="648" y="326" width="152" height="18" fill="#B8A878" stroke="#5A4830" stroke-width="1.5"/>
-      <path d="M648,364 Q668,338 688,364" fill="#9A8858" stroke="#5A4830" stroke-width="2"/>
-      <path d="M688,364 Q708,338 728,364" fill="#9A8858" stroke="#5A4830" stroke-width="2"/>
-      <path d="M728,364 Q748,338 768,364" fill="#9A8858" stroke="#5A4830" stroke-width="2"/>
-      <path d="M768,364 Q788,338 808,364" fill="#9A8858" stroke="#5A4830" stroke-width="2"/>
-      <line x1="648" y1="325" x2="800" y2="325" stroke="#5A4830" stroke-width="1.5"/>
-
-      <!-- ===== WINDMILL (far right) ===== -->
-      <polygon points="704,360 720,360 717,255 707,255" fill="#8D6E63" stroke="#3A1A0A" stroke-width="2.5"/>
-      <rect x="708" y="270" width="7" height="10" rx="1" fill="#FFCC66"/>
-      <rect x="708" y="290" width="7" height="10" rx="1" fill="#FFCC66"/>
-      <rect x="708" y="310" width="7" height="10" rx="1" fill="#FFCC66"/>
-      <circle cx="712" cy="258" r="9" fill="#6D4C41" stroke="#3A1A0A" stroke-width="2"/>
-      <!-- Sails cross -->
-      <line x1="712" y1="210" x2="712" y2="258" stroke="#6D4C41" stroke-width="4"/>
-      <line x1="665" y1="258" x2="759" y2="258" stroke="#6D4C41" stroke-width="4"/>
-      <!-- Sail blades -->
-      <polygon points="712,258 709,210 718,218" fill="#FF8C00" stroke="#3A1A0A" stroke-width="1.5"/>
-      <polygon points="712,258 759,255 751,264" fill="#FF8C00" stroke="#3A1A0A" stroke-width="1.5"/>
-      <polygon points="712,258 709,306 718,298" fill="#FF8C00" stroke="#3A1A0A" stroke-width="1.5"/>
-      <polygon points="712,258 665,255 673,264" fill="#FF8C00" stroke="#3A1A0A" stroke-width="1.5"/>
-
-      <!-- ===== STREET LAMP (left) ===== -->
-      <rect x="29" y="278" width="6" height="82" fill="#1A2A18" stroke="#0A1A08" stroke-width="1"/>
-      <path d="M32,278 Q32,255 50,255" stroke="#1A2A18" stroke-width="5" fill="none" stroke-linecap="round"/>
-      <polygon points="46,255 56,255 58,267 44,267" fill="#1A2A18" stroke="#0A1A08" stroke-width="1"/>
-      <rect x="46" y="257" width="10" height="8" rx="1" fill="#FFE066"/>
-      <rect x="24" y="358" width="16" height="7" rx="2" fill="#1A2A18"/>
-      <circle cx="32" cy="275" r="5" fill="#1A2A18"/>
-
-      <!-- ===== BOTTOM GRADIENT (form readability) ===== -->
-      <rect x="0" y="410" width="800" height="150" fill="#180A48" opacity="0.75"/>
-    </svg>
+    <picture><source media="(min-aspect-ratio:1/1)" srcset="art/hero-wide.webp"><img src="art/hero.webp" alt="" class="ob-art"></picture>
   </div>
 
   <!-- Title at top -->
@@ -1148,93 +842,9 @@ button:active{transform:scale(0.93);}
 
 </div>
 
-<!-- Bottom nav with Amsterdam skyline SVG -->
+<!-- Bottom nav under the rooftops -->
 <nav class="bottom-nav">
-<svg class="canal-svg" viewBox="0 0 800 96" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-<!-- Dutch stepped-gable canal houses — authentic earthy palette -->
-<!-- H1 Deep orange, x=0 -->
-<rect x="0" y="36" width="80" height="60" fill="#CC4800" stroke="#1A0048" stroke-width="1.5"/>
-<polygon points="0,36 0,26 10,26 10,16 20,16 20,8 30,8 40,2 50,8 60,8 60,16 70,16 70,26 80,26 80,36" fill="#A03600" stroke="#1A0048" stroke-width="1.5"/>
-<polyline points="0,26 10,26 10,16 20,16 20,8 30,8 40,2" stroke="#F5C890" stroke-width="1.5" fill="none"/>
-<polyline points="80,26 70,26 70,16 60,16 60,8 50,8 40,2" stroke="#F5C890" stroke-width="1.5" fill="none"/>
-<rect x="5" y="42" width="12" height="10" rx="1" fill="#FFD000" stroke="#1A0048" stroke-width="1"/><rect x="23" y="42" width="12" height="10" rx="1" fill="#FFD000" stroke="#1A0048" stroke-width="1"/><rect x="45" y="42" width="12" height="10" rx="1" fill="#FFD000" stroke="#1A0048" stroke-width="1"/><rect x="63" y="42" width="12" height="10" rx="1" fill="#FFD000" stroke="#1A0048" stroke-width="1"/>
-<rect x="5" y="56" width="12" height="10" rx="1" fill="#FFD000" stroke="#1A0048" stroke-width="1"/><rect x="23" y="56" width="12" height="10" rx="1" fill="#FFD000" stroke="#1A0048" stroke-width="1"/><rect x="45" y="56" width="12" height="10" rx="1" fill="#FFD000" stroke="#1A0048" stroke-width="1"/><rect x="63" y="56" width="12" height="10" rx="1" fill="#FFD000" stroke="#1A0048" stroke-width="1"/>
-<rect x="32" y="68" width="16" height="28" rx="3" fill="#1A0048"/>
-<!-- H2 Dark brick, x=80 -->
-<rect x="80" y="34" width="80" height="62" fill="#8A2000" stroke="#1A0048" stroke-width="1.5"/>
-<polygon points="80,34 80,24 90,24 90,14 100,14 100,6 110,6 120,0 130,6 140,6 140,14 150,14 150,24 160,24 160,34" fill="#6A1800" stroke="#1A0048" stroke-width="1.5"/>
-<polyline points="80,24 90,24 90,14 100,14 100,6 110,6 120,0" stroke="#F5C890" stroke-width="1.5" fill="none"/>
-<polyline points="160,24 150,24 150,14 140,14 140,6 130,6 120,0" stroke="#F5C890" stroke-width="1.5" fill="none"/>
-<rect x="85" y="40" width="12" height="10" rx="1" fill="#FFD000" stroke="#1A0048" stroke-width="1"/><rect x="103" y="40" width="12" height="10" rx="1" fill="#FFD000" stroke="#1A0048" stroke-width="1"/><rect x="125" y="40" width="12" height="10" rx="1" fill="#FFD000" stroke="#1A0048" stroke-width="1"/><rect x="143" y="40" width="12" height="10" rx="1" fill="#FFD000" stroke="#1A0048" stroke-width="1"/>
-<rect x="85" y="54" width="12" height="10" rx="1" fill="#FFD000" stroke="#1A0048" stroke-width="1"/><rect x="103" y="54" width="12" height="10" rx="1" fill="#FFD000" stroke="#1A0048" stroke-width="1"/><rect x="125" y="54" width="12" height="10" rx="1" fill="#FFD000" stroke="#1A0048" stroke-width="1"/><rect x="143" y="54" width="12" height="10" rx="1" fill="#FFD000" stroke="#1A0048" stroke-width="1"/>
-<rect x="112" y="66" width="16" height="30" rx="3" fill="#1A0048"/>
-<!-- H3 Cream, x=160 -->
-<rect x="160" y="38" width="80" height="58" fill="#D4C590" stroke="#1A0048" stroke-width="1.5"/>
-<polygon points="160,38 160,28 170,28 170,18 180,18 180,10 190,10 200,4 210,10 220,10 220,18 230,18 230,28 240,28 240,38" fill="#B0A060" stroke="#1A0048" stroke-width="1.5"/>
-<polyline points="160,28 170,28 170,18 180,18 180,10 190,10 200,4" stroke="#6A5020" stroke-width="1.5" fill="none"/>
-<polyline points="240,28 230,28 230,18 220,18 220,10 210,10 200,4" stroke="#6A5020" stroke-width="1.5" fill="none"/>
-<rect x="165" y="44" width="12" height="10" rx="1" fill="#2A1A08" stroke="#5A4020" stroke-width="1"/><rect x="183" y="44" width="12" height="10" rx="1" fill="#2A1A08" stroke="#5A4020" stroke-width="1"/><rect x="205" y="44" width="12" height="10" rx="1" fill="#2A1A08" stroke="#5A4020" stroke-width="1"/><rect x="223" y="44" width="12" height="10" rx="1" fill="#2A1A08" stroke="#5A4020" stroke-width="1"/>
-<rect x="165" y="58" width="12" height="10" rx="1" fill="#2A1A08" stroke="#5A4020" stroke-width="1"/><rect x="183" y="58" width="12" height="10" rx="1" fill="#2A1A08" stroke="#5A4020" stroke-width="1"/><rect x="205" y="58" width="12" height="10" rx="1" fill="#2A1A08" stroke="#5A4020" stroke-width="1"/><rect x="223" y="58" width="12" height="10" rx="1" fill="#2A1A08" stroke="#5A4020" stroke-width="1"/>
-<rect x="192" y="70" width="16" height="26" rx="3" fill="#2A1A08"/>
-<!-- H4 Deep red, x=240 -->
-<rect x="240" y="33" width="80" height="63" fill="#AA1800" stroke="#1A0048" stroke-width="1.5"/>
-<polygon points="240,33 240,23 250,23 250,13 260,13 260,5 270,5 280,1 290,5 300,5 300,13 310,13 310,23 320,23 320,33" fill="#880F00" stroke="#1A0048" stroke-width="1.5"/>
-<polyline points="240,23 250,23 250,13 260,13 260,5 270,5 280,1" stroke="#F5C890" stroke-width="1.5" fill="none"/>
-<polyline points="320,23 310,23 310,13 300,13 300,5 290,5 280,1" stroke="#F5C890" stroke-width="1.5" fill="none"/>
-<rect x="245" y="39" width="12" height="10" rx="1" fill="#FFD000" stroke="#1A0048" stroke-width="1"/><rect x="263" y="39" width="12" height="10" rx="1" fill="#FFD000" stroke="#1A0048" stroke-width="1"/><rect x="285" y="39" width="12" height="10" rx="1" fill="#FFD000" stroke="#1A0048" stroke-width="1"/><rect x="303" y="39" width="12" height="10" rx="1" fill="#FFD000" stroke="#1A0048" stroke-width="1"/>
-<rect x="245" y="53" width="12" height="10" rx="1" fill="#FFD000" stroke="#1A0048" stroke-width="1"/><rect x="263" y="53" width="12" height="10" rx="1" fill="#FFD000" stroke="#1A0048" stroke-width="1"/><rect x="285" y="53" width="12" height="10" rx="1" fill="#FFD000" stroke="#1A0048" stroke-width="1"/><rect x="303" y="53" width="12" height="10" rx="1" fill="#FFD000" stroke="#1A0048" stroke-width="1"/>
-<rect x="272" y="65" width="16" height="31" rx="3" fill="#1A0048"/>
-<!-- H5 Warm orange, x=320 -->
-<rect x="320" y="36" width="80" height="60" fill="#E07500" stroke="#1A0048" stroke-width="1.5"/>
-<polygon points="320,36 320,26 330,26 330,16 340,16 340,8 350,8 360,2 370,8 380,8 380,16 390,16 390,26 400,26 400,36" fill="#B85C00" stroke="#1A0048" stroke-width="1.5"/>
-<polyline points="320,26 330,26 330,16 340,16 340,8 350,8 360,2" stroke="#F5DDB0" stroke-width="1.5" fill="none"/>
-<polyline points="400,26 390,26 390,16 380,16 380,8 370,8 360,2" stroke="#F5DDB0" stroke-width="1.5" fill="none"/>
-<rect x="325" y="42" width="12" height="10" rx="1" fill="#FFD000" stroke="#1A0048" stroke-width="1"/><rect x="343" y="42" width="12" height="10" rx="1" fill="#FFD000" stroke="#1A0048" stroke-width="1"/><rect x="365" y="42" width="12" height="10" rx="1" fill="#FFD000" stroke="#1A0048" stroke-width="1"/><rect x="383" y="42" width="12" height="10" rx="1" fill="#FFD000" stroke="#1A0048" stroke-width="1"/>
-<rect x="325" y="56" width="12" height="10" rx="1" fill="#FFD000" stroke="#1A0048" stroke-width="1"/><rect x="343" y="56" width="12" height="10" rx="1" fill="#FFD000" stroke="#1A0048" stroke-width="1"/><rect x="365" y="56" width="12" height="10" rx="1" fill="#FFD000" stroke="#1A0048" stroke-width="1"/><rect x="383" y="56" width="12" height="10" rx="1" fill="#FFD000" stroke="#1A0048" stroke-width="1"/>
-<rect x="352" y="68" width="16" height="28" rx="3" fill="#1A0048"/>
-<!-- H6 Dark brown, x=400 -->
-<rect x="400" y="40" width="80" height="56" fill="#5C3010" stroke="#1A0048" stroke-width="1.5"/>
-<polygon points="400,40 400,30 410,30 410,20 420,20 420,12 430,12 440,6 450,12 460,12 460,20 470,20 470,30 480,30 480,40" fill="#3E2008" stroke="#1A0048" stroke-width="1.5"/>
-<polyline points="400,30 410,30 410,20 420,20 420,12 430,12 440,6" stroke="#C8A060" stroke-width="1.5" fill="none"/>
-<polyline points="480,30 470,30 470,20 460,20 460,12 450,12 440,6" stroke="#C8A060" stroke-width="1.5" fill="none"/>
-<rect x="405" y="46" width="12" height="10" rx="1" fill="#FFD000" stroke="#1A0048" stroke-width="1"/><rect x="423" y="46" width="12" height="10" rx="1" fill="#FFD000" stroke="#1A0048" stroke-width="1"/><rect x="445" y="46" width="12" height="10" rx="1" fill="#FFD000" stroke="#1A0048" stroke-width="1"/><rect x="463" y="46" width="12" height="10" rx="1" fill="#FFD000" stroke="#1A0048" stroke-width="1"/>
-<rect x="405" y="60" width="12" height="10" rx="1" fill="#FFD000" stroke="#1A0048" stroke-width="1"/><rect x="423" y="60" width="12" height="10" rx="1" fill="#FFD000" stroke="#1A0048" stroke-width="1"/><rect x="445" y="60" width="12" height="10" rx="1" fill="#FFD000" stroke="#1A0048" stroke-width="1"/><rect x="463" y="60" width="12" height="10" rx="1" fill="#FFD000" stroke="#1A0048" stroke-width="1"/>
-<rect x="432" y="72" width="16" height="24" rx="3" fill="#1A0048"/>
-<!-- H7 Warm red, x=480 -->
-<rect x="480" y="35" width="80" height="61" fill="#CC3800" stroke="#1A0048" stroke-width="1.5"/>
-<polygon points="480,35 480,25 490,25 490,15 500,15 500,7 510,7 520,1 530,7 540,7 540,15 550,15 550,25 560,25 560,35" fill="#AA2A00" stroke="#1A0048" stroke-width="1.5"/>
-<polyline points="480,25 490,25 490,15 500,15 500,7 510,7 520,1" stroke="#F5C890" stroke-width="1.5" fill="none"/>
-<polyline points="560,25 550,25 550,15 540,15 540,7 530,7 520,1" stroke="#F5C890" stroke-width="1.5" fill="none"/>
-<rect x="485" y="41" width="12" height="10" rx="1" fill="#FFD000" stroke="#1A0048" stroke-width="1"/><rect x="503" y="41" width="12" height="10" rx="1" fill="#FFD000" stroke="#1A0048" stroke-width="1"/><rect x="525" y="41" width="12" height="10" rx="1" fill="#FFD000" stroke="#1A0048" stroke-width="1"/><rect x="543" y="41" width="12" height="10" rx="1" fill="#FFD000" stroke="#1A0048" stroke-width="1"/>
-<rect x="485" y="55" width="12" height="10" rx="1" fill="#FFD000" stroke="#1A0048" stroke-width="1"/><rect x="503" y="55" width="12" height="10" rx="1" fill="#FFD000" stroke="#1A0048" stroke-width="1"/><rect x="525" y="55" width="12" height="10" rx="1" fill="#FFD000" stroke="#1A0048" stroke-width="1"/><rect x="543" y="55" width="12" height="10" rx="1" fill="#FFD000" stroke="#1A0048" stroke-width="1"/>
-<rect x="512" y="67" width="16" height="29" rx="3" fill="#1A0048"/>
-<!-- H8 Golden wheat, x=560 -->
-<rect x="560" y="37" width="80" height="59" fill="#C09830" stroke="#1A0048" stroke-width="1.5"/>
-<polygon points="560,37 560,27 570,27 570,17 580,17 580,9 590,9 600,3 610,9 620,9 620,17 630,17 630,27 640,27 640,37" fill="#9A7820" stroke="#1A0048" stroke-width="1.5"/>
-<polyline points="560,27 570,27 570,17 580,17 580,9 590,9 600,3" stroke="#6A5020" stroke-width="1.5" fill="none"/>
-<polyline points="640,27 630,27 630,17 620,17 620,9 610,9 600,3" stroke="#6A5020" stroke-width="1.5" fill="none"/>
-<rect x="565" y="43" width="12" height="10" rx="1" fill="#2A1A08" stroke="#5A4020" stroke-width="1"/><rect x="583" y="43" width="12" height="10" rx="1" fill="#2A1A08" stroke="#5A4020" stroke-width="1"/><rect x="605" y="43" width="12" height="10" rx="1" fill="#2A1A08" stroke="#5A4020" stroke-width="1"/><rect x="623" y="43" width="12" height="10" rx="1" fill="#2A1A08" stroke="#5A4020" stroke-width="1"/>
-<rect x="565" y="57" width="12" height="10" rx="1" fill="#2A1A08" stroke="#5A4020" stroke-width="1"/><rect x="583" y="57" width="12" height="10" rx="1" fill="#2A1A08" stroke="#5A4020" stroke-width="1"/><rect x="605" y="57" width="12" height="10" rx="1" fill="#2A1A08" stroke="#5A4020" stroke-width="1"/><rect x="623" y="57" width="12" height="10" rx="1" fill="#2A1A08" stroke="#5A4020" stroke-width="1"/>
-<rect x="592" y="69" width="16" height="27" rx="3" fill="#2A1A08"/>
-<!-- H9 Brown-orange, x=640 -->
-<rect x="640" y="34" width="80" height="62" fill="#B84000" stroke="#1A0048" stroke-width="1.5"/>
-<polygon points="640,34 640,24 650,24 650,14 660,14 660,6 670,6 680,0 690,6 700,6 700,14 710,14 710,24 720,24 720,34" fill="#943000" stroke="#1A0048" stroke-width="1.5"/>
-<polyline points="640,24 650,24 650,14 660,14 660,6 670,6 680,0" stroke="#F5C890" stroke-width="1.5" fill="none"/>
-<polyline points="720,24 710,24 710,14 700,14 700,6 690,6 680,0" stroke="#F5C890" stroke-width="1.5" fill="none"/>
-<rect x="645" y="40" width="12" height="10" rx="1" fill="#FFD000" stroke="#1A0048" stroke-width="1"/><rect x="663" y="40" width="12" height="10" rx="1" fill="#FFD000" stroke="#1A0048" stroke-width="1"/><rect x="685" y="40" width="12" height="10" rx="1" fill="#FFD000" stroke="#1A0048" stroke-width="1"/><rect x="703" y="40" width="12" height="10" rx="1" fill="#FFD000" stroke="#1A0048" stroke-width="1"/>
-<rect x="645" y="54" width="12" height="10" rx="1" fill="#FFD000" stroke="#1A0048" stroke-width="1"/><rect x="663" y="54" width="12" height="10" rx="1" fill="#FFD000" stroke="#1A0048" stroke-width="1"/><rect x="685" y="54" width="12" height="10" rx="1" fill="#FFD000" stroke="#1A0048" stroke-width="1"/><rect x="703" y="54" width="12" height="10" rx="1" fill="#FFD000" stroke="#1A0048" stroke-width="1"/>
-<rect x="672" y="66" width="16" height="30" rx="3" fill="#1A0048"/>
-<!-- H10 Dark red, x=720 -->
-<rect x="720" y="36" width="80" height="60" fill="#882800" stroke="#1A0048" stroke-width="1.5"/>
-<polygon points="720,36 720,26 730,26 730,16 740,16 740,8 750,8 760,2 770,8 780,8 780,16 790,16 790,26 800,26 800,36" fill="#661A00" stroke="#1A0048" stroke-width="1.5"/>
-<polyline points="720,26 730,26 730,16 740,16 740,8 750,8 760,2" stroke="#F5C890" stroke-width="1.5" fill="none"/>
-<polyline points="800,26 790,26 790,16 780,16 780,8 770,8 760,2" stroke="#F5C890" stroke-width="1.5" fill="none"/>
-<rect x="725" y="42" width="12" height="10" rx="1" fill="#FFD000" stroke="#1A0048" stroke-width="1"/><rect x="743" y="42" width="12" height="10" rx="1" fill="#FFD000" stroke="#1A0048" stroke-width="1"/><rect x="765" y="42" width="12" height="10" rx="1" fill="#FFD000" stroke="#1A0048" stroke-width="1"/><rect x="783" y="42" width="12" height="10" rx="1" fill="#FFD000" stroke="#1A0048" stroke-width="1"/>
-<rect x="725" y="56" width="12" height="10" rx="1" fill="#FFD000" stroke="#1A0048" stroke-width="1"/><rect x="743" y="56" width="12" height="10" rx="1" fill="#FFD000" stroke="#1A0048" stroke-width="1"/><rect x="765" y="56" width="12" height="10" rx="1" fill="#FFD000" stroke="#1A0048" stroke-width="1"/><rect x="783" y="56" width="12" height="10" rx="1" fill="#FFD000" stroke="#1A0048" stroke-width="1"/>
-<rect x="752" y="68" width="16" height="28" rx="3" fill="#1A0048"/>
-<!-- Canal water -->
-<rect x="0" y="93" width="800" height="3" fill="#4A00D0" opacity="0.8"/>
-</svg>
+<img class="canal-svg" src="art/skyline.webp" alt="">
 <div class="tab-bar">
   <button class="tab-btn active" id="tb0" onclick="switchTab('missions',this)"><span class="ti">🎯</span><span data-i18n="tabMissions">Missions</span></button>
   <button class="tab-btn" id="tb1" onclick="switchTab('skills',this)"><span class="ti">🛠️</span><span data-i18n="tabSkills">Skills</span></button>
@@ -2552,52 +2162,14 @@ function updateHeader() {
 // from the south-east into the middle.
 const MAP_SCENERY = `
 <defs>
-  <linearGradient id="landG" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0%"  stop-color="#241063"/>
-    <stop offset="100%" stop-color="#170A42"/>
-  </linearGradient>
-  <linearGradient id="waterG" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0%"  stop-color="#12406E"/>
-    <stop offset="100%" stop-color="#0B2C50"/>
-  </linearGradient>
   <filter id="nGlow" x="-60%" y="-60%" width="220%" height="220%">
     <feGaussianBlur stdDeviation="7" result="b"/>
     <feMerge><feMergeNode in="b"/><feMergeNode in="b"/></feMerge>
   </filter>
 </defs>
-
-<rect width="400" height="440" fill="url(#landG)"/>
-
-<!-- The IJ: the open water Noord sits across from -->
-<path d="M0,74 Q60,66 104,76 T208,76 Q262,68 306,78 T400,74 L400,120
-         Q330,128 286,118 T182,118 Q120,126 74,116 T0,120 Z"
-      fill="url(#waterG)"/>
-<path d="M0,74 Q60,66 104,76 T208,76 Q262,68 306,78 T400,74"
-      fill="none" stroke="#2E7FC4" stroke-width="1.8" opacity=".6"/>
-
-<!-- The ferry, which is genuinely how you cross to Noord -->
-<path d="M202,116 L200,80" fill="none" stroke="#5FA8DE" stroke-width="2.2"
-      stroke-dasharray="5 6" stroke-linecap="round" opacity=".75"/>
-
-<!-- Grachtengordel: Singel, Herengracht, Keizersgracht, Prinsengracht -->
-<g fill="none" stroke="#3B8FD4" stroke-linecap="round">
-  <path d="M156,122 A 66  58 0 1 0 274,122" stroke-width="4" opacity=".7"/>
-  <path d="M133,122 A 87  77 0 1 0 297,122" stroke-width="4" opacity=".64"/>
-  <path d="M111,122 A108  96 0 1 0 319,122" stroke-width="4" opacity=".58"/>
-  <path d="M 89,122 A129 115 0 1 0 341,122" stroke-width="4" opacity=".52"/>
-</g>
-
-<!-- The Amstel, running up from the south into the centre -->
-<path d="M296,440 Q304,380 286,330 Q270,292 276,248 Q280,210 264,180"
-      fill="none" stroke="#2E7FC4" stroke-width="5.5" opacity=".55"
-      stroke-linecap="round"/>
-
-<!-- Vondelpark, the one big green in the south-west -->
-<ellipse cx="74" cy="300" rx="54" ry="28" fill="#1C5230" opacity=".6"
-         transform="rotate(-18 74 300)"/>
-
-<text x="52" y="102" style="font-family:'Fredoka',sans-serif;font-size:10.5px;
-      fill:#6FA6D0;letter-spacing:2.6px;opacity:.85;">HET IJ</text>
+<image href="art/map.webp" width="400" height="440"/>
+<text x="30" y="103" style="font-family:'Fredoka',sans-serif;font-weight:600;font-size:12px;
+      fill:#D8F3FF;letter-spacing:2.6px;">HET IJ</text>
 `;
 
 // Cards are the way in; the map is the way to see the whole city at once.
@@ -2630,7 +2202,7 @@ function renderMap() {
     const sub  = hint ? (nl ? 'Begin hier!' : 'Start here!')
                       : `${done}/${ms.length} ${nl ? 'klaar' : 'done'}`;
     return `<div class="mreg ${cls}${hint ? ' hint' : ''}" role="button" tabindex="0" onclick="goReg('${r.id}')">
-      <div class="ri">${r.icon}</div>
+      <img class="ri" src="art/${r.id}.webp" alt="" width="104" height="104">
       <div class="rn">${districtName(r.id)}</div>
       <div class="rs">${sub}</div>
     </div>`;
@@ -2647,8 +2219,8 @@ function renderMap() {
     if (hint) cls += ' hint';
 
     // Labels sit below each node, except Noord which would run off the top
-    const labelY = r.y + 50;
-    const progY  = r.y + 65;
+    const labelY = r.y + 47;
+    const progY  = r.y + 60;
     const status = hint ? (nl ? 'Begin hier!' : 'Start here!') : `${done}/${ms.length}`;
     const aria   = `${districtName(r.id)} — ${done} ${nl?'van':'of'} ${ms.length} ${nl?'voltooid':'done'}`;
 
@@ -2660,7 +2232,8 @@ function renderMap() {
       <circle class="nbody" cx="${r.x}" cy="${r.y}" r="30"/>
       <circle class="nring" cx="${r.x}" cy="${r.y}" r="30"
               fill="none" stroke-width="3.5"/>
-      <text class="nicon" x="${r.x}" y="${r.y + 1}">${r.icon}</text>
+      <image href="art/${r.id}.webp" x="${r.x - 31}" y="${r.y - 37}" width="62" height="62"/>
+      <rect class="nplate" x="${r.x - 44}" y="${r.y + 33}" width="88" height="33" rx="11"/>
       <text class="nlabel" x="${r.x}" y="${labelY}">${districtName(r.id)}</text>
       <text class="nprog"  x="${r.x}" y="${progY}">${status}</text>
     </g>`;
@@ -2723,7 +2296,7 @@ function renderNext() {
   const m = open[nextSkip % open.length], draft = hasDraft(m.id);
   el.innerHTML = `<div class="nextcard">
     <div class="nx-top"><span class="nx-k">${tr(draft ? 'carryOn' : 'upNext')}</span>${open.length > 1 ? `<button class="nx-swap" onclick="nextSkip++;renderNext()">${tr('swap')}</button>` : ''}</div>
-    <div class="nx-main"><div class="nx-ic">${m.icon}</div><div>
+    <div class="nx-main"><img class="nx-ic" src="art/${m.region}.webp" alt="" width="104" height="104"><div>
       <div class="nx-t">${t(m,'title')}</div>
       <div class="nx-w">${placeOf(m)}<br>${timeOf(m)}, ${costOf(m).toLowerCase()}</div>
     </div></div>
@@ -3058,7 +2631,7 @@ function showCardReveal(id, isNew) {
   document.getElementById('crBody').innerHTML = `
     ${head}
     <div class="cr-card r-${r}" style="--glow:${RARITY[r].glow}">
-      <div class="cr-ic">${m.icon}</div>
+      <div class="cr-ic"><img src="art/${m.region}.webp" alt=""><span>${m.icon}</span></div>
       <div class="cr-t" id="crTitle">${t_title(m)}</div>
       <div class="cr-r">${RARITY[r][nl?'nl':'en']}</div>
     </div>

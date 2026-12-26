@@ -62,6 +62,16 @@ npx cap sync ios
 npx cap open ios
 (Don't forget to add the NSCameraUsageDescription permission to your Info.plist to allow the in-app camera to work!)
 
+```
+
+### Artwork
+The city scenes, district miniatures and map are 3D renders built from one model kit in `scripts/art/`:
+```bash
+pip install bpy pillow
+python scripts/art/scenes.py all renders      # or one name, e.g. canals; add 40 12 for a quick preview
+python scripts/art/finish.py renders art
+```
+
 🚲 Ready to explore?
 Grab your coat, watch out for the trams, and let's go discover Amsterdam!
 

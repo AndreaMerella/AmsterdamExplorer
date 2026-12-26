@@ -21,8 +21,8 @@ files.forEach(f => {
   }
 });
 
-// Fonts and icons are folders
-['fonts', 'icons'].forEach(d => {
+// Fonts, icons and artwork are folders
+['fonts', 'icons', 'art'].forEach(d => {
   fs.cpSync(path.join(ROOT, d), path.join(WWW, d), { recursive: true });
   console.log(`✓ Copied ${d}/`);
 });
