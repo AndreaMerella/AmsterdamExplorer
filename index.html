@@ -1874,6 +1874,12 @@ function badgeName(b)    { return nlOn() && BADGE_NL[b.id] ? BADGE_NL[b.id] : b.
 // Put the fixed interface text into the current language
 function applyLang() {
   document.documentElement.lang = LANG;
+  // Browsers offer to translate the Dutch app into English, which it already speaks, and
+  // turn De Pijp into "The Pipe". In English, translating into other languages stays possible.
+  document.documentElement.translate = LANG !== 'nl';
+  document.documentElement.classList.toggle('notranslate', LANG === 'nl');
+  document.querySelector('meta[name="google"]')?.remove();
+  if (LANG === 'nl') document.head.insertAdjacentHTML('beforeend', '<meta name="google" content="notranslate">');
   document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = tr(el.dataset.i18n); });
   document.querySelectorAll('[data-i18n-html]').forEach(el => { el.innerHTML = tr(el.dataset.i18nHtml); });
   document.querySelectorAll('[data-i18n-ph]').forEach(el => { el.placeholder = tr(el.dataset.i18nPh); });
@@ -2323,7 +2329,7 @@ function renderMap() {
                       : `${done}/${ms.length} ${nl ? 'klaar' : 'done'}`;
     return `<div class="mreg ${cls}${hint ? ' hint' : ''}" role="button" tabindex="0" onclick="goReg('${r.id}')">
       <img class="ri" src="art/${r.id}.webp" alt="" width="104" height="104">
-      <div class="rn">${districtName(r.id)}</div>
+      <div class="rn"${keepName(r.id)}>${districtName(r.id)}</div>
       <div class="rs">${sub}</div>
     </div>`;
   }).join('');
@@ -2443,7 +2449,7 @@ function renderMissions() {
   if (listFilter === 'quick') vis = vis.filter(m => MISSION_INFO[m.id].min < 20);
   vis.sort((a, b) => S.done.includes(a.id) - S.done.includes(b.id));   // finished ones sink
   const header = reg
-    ? `<div class="reg-filter-bar"><button class="reg-back-btn" onclick="clearRegion()">${LANG==='nl'?'← Alle wijken':'← All Regions'}</button><span>${reg.icon} ${districtName(reg.id)}</span></div>`
+    ? `<div class="reg-filter-bar"><button class="reg-back-btn" onclick="clearRegion()">${LANG==='nl'?'← Alle wijken':'← All Regions'}</button><span${keepName(reg.id)}>${reg.icon} ${districtName(reg.id)}</span></div>`
     : '';
 
   if (!inRegion) { list.innerHTML=header+'<div class="mempty">'+(LANG==='nl'?'Hier staan nog geen opdrachten voor jouw leeftijd — kies een ander stadsdeel! 🗺️':'No missions here for your age group — try another district! 🗺️')+'</div>'; return; }
@@ -2797,6 +2803,8 @@ function districtName(id) {
   const r = REGIONS.find(x => x.id === id); if (!r) return '';
   return (LANG === 'nl' && DISTRICT_NL[id]) || r.en;
 }
+// Real place names stay as they are when a browser translates the page
+const keepName = id => DISTRICT_NL[id] ? '' : ' translate="no"';
 function t_title(m) { return typeof t === 'function' ? t(m, 'title') : m.title; }
 
 let cardRevealState = null;
