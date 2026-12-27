@@ -2489,8 +2489,9 @@ function voiceClip(url) {
 // Save this language's recordings for later, so they also play without signal
 async function saveVoices() {
   if (S.mode !== 'young' || !navigator.serviceWorker || navigator.connection?.saveData) return;
-  await navigator.serviceWorker.ready;
-  if (!navigator.serviceWorker.controller) return;
+  // On a first visit the worker takes over a moment after the page has loaded
+  if (!navigator.serviceWorker.controller)
+    await new Promise(r => navigator.serviceWorker.addEventListener('controllerchange', r, {once:true}));
   const lang = LANG;
   for (const id in VOICE[lang]) {
     if (LANG !== lang) return;
