@@ -5,7 +5,9 @@
 // a cache-first document never updates, and players sit on an old build
 // forever without knowing it. Network-first keeps them current when they
 // have signal, and the cache still carries them when they do not.
-const CACHE = 'ams-adventure-v9';
+const CACHE = 'ams-adventure-v10';
+// Recordings carry their own version in the address, so they survive a new release
+const VOICES = 'ams-voices';
 const ASSETS = ['./', './index.html', './manifest.json',
   './fonts/fredoka.woff2', './fonts/bangers.woff2', './fonts/caveat.woff2',
   './icons/icon-192.png', './icons/apple-touch-icon.png',
@@ -23,7 +25,7 @@ self.addEventListener('activate', (e) => {
   e.waitUntil(
     caches.keys()
       .then((keys) => Promise.all(
-        keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))
+        keys.filter((k) => k !== CACHE && k !== VOICES).map((k) => caches.delete(k))
       ))
       .then(() => self.clients.claim())
   );
@@ -64,7 +66,7 @@ self.addEventListener('fetch', (e) => {
         .then((res) => {
           if (res.ok && e.request.url.startsWith(self.location.origin)) {
             const copy = res.clone();
-            caches.open(CACHE).then((c) => c.put(e.request, copy));
+            caches.open(e.request.url.includes('/voice/') ? VOICES : CACHE).then((c) => c.put(e.request, copy));
           }
           return res;
         })

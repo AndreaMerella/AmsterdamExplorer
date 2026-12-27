@@ -72,6 +72,11 @@ python scripts/art/scenes.py all renders      # or one name, e.g. canals; add 40
 python scripts/art/finish.py renders art
 ```
 
+### Read-aloud
+Ages 5–8 can hear each short mission. The recordings live in `voice/`, one MP3 per mission and language, made with
+Kokoro (Apache 2.0) for English and Piper's "alex" voice (CC0 recordings) for Dutch. After changing a short text, run
+`python scripts/voice/make.py <models dir> nl 38` for that mission; the script's first lines say where to get the models.
+
 🚲 Ready to explore?
 Grab your coat, watch out for the trams, and let's go discover Amsterdam!
 
