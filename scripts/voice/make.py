@@ -20,14 +20,17 @@ SR, GAP = 24000, 0.65
 SOUNDS = {'hagelslag': 'hˈɑːxəlslˌɑx', 'Nijntje': 'nˈAntʃə', 'bakfiets': 'bˈɑkfˌits', 'stroopwafel': 'stɹˈOpwˌɑfəl',
           'Noord': 'nˈOɹt', 'Sarphati': 'sɑɹfˈɑti', 'De Pijp': 'də pˈAp', 'het IJ': 'hət ˈA', 'the IJ': 'ði ˈA', 'IJ': 'ˈA',
           'Begijnensloot': 'bəxˈAnənslˌOt', 'Begijnhof': 'bəxˈAnhˌɔf', 'Ruysdael': 'ɹˈWzdɑl', 'Uylenburgh': 'ˈWlənbˌɜɹx',
-          'Houten Huys': 'hˈWtən hˈWs', 'ophaalbruggen': 'ˈɔphɑlbɹˌʌxən', 'ophaalbrug': 'ˈɔphɑlbɹˌʌx', 'op vlucht': 'ɔp flˈʌxt',
+          'Houten Huys': 'hˈWtən hˈWs', 'ophaalbruggen': 'ˈɔphɑlbɹˌʌxən', 'ophaalbrug': 'ˈɔphɑlbɹˌʌx', 'op vlucht': 'ɔp vlˈɜht',
           'Jordaan': 'jɔɹdˈɑn', 'Gerard Dou': 'xˈAɹɑɹt dˈW', 'Museumkaart': 'myzˈAəmkˌɑɹt', 'koekje': 'kˈukjə',
-          'tuitgevel': 'tˈWtxˌAvəl', 'lijstgevel': 'lˈAstxˌAvəl', 'gracht': 'xɹˈɑxt', 'graag': 'xɹˈɑx',
+          'Nachtwacht': 'nˈɑhtwˌɑht',
+          **{a + 'gevel' + z: f'{b}hˌAvəl' + e for a, b in [('tuit', 'tˈWt'), ('lijst', 'lˈAst'), ('trap', 'tɹˈɑp'), ('klok', 'klˈɔk'),
+             ('hals', 'hˈɑls'), ('punt', 'pˈʌnt')] for z, e in [('', ''), ('s', 's')]}, 'gevelstenen': 'hˈAvəlstˌAnən',
+          'gracht': 'xɹˈɑxt', 'graag': 'xɹˈɑx',
           'Goedemorgen': 'xˌudəmˈɔɹxən', 'Goedemiddag': 'xˌudəmˈɪdɑx',
           **dict.fromkeys(['Dank je wel', 'Herengracht', 'Prinsengracht', 'Keizersgracht', 'Jan Steen', 'Frans Hals',
                            'Papegaai', 'Stationsplein', 'Waterlooplein', 'Westerkerk', 'Oude Kerk', 'Nieuwmarkt', 'Kalverstraat',
                            'Albert Cuyp', 'Ferdinand Bol', 'Govert Flinck', 'Hobbema', 'Het Houten', 'Vondelpark', 'Bosbaan',
-                           'Nachtwacht', 'Gedempte', 'Stadspas', 'Centraal', 'Vogel', 'stiekem', 'jatten', 'gozer', 'mazzel',
+                           'Gedempte', 'Stadspas', 'Centraal', 'Vogel', 'stiekem', 'jatten', 'gozer', 'mazzel',
                            'Mazzel', 'tof', 'sluis', 'Dick Bruna', 'Amsterdamse Bos', 'Alsjeblieft', 'alsjeblieft'])}
 ACRONYMS = {'GVB', 'VOC', 'NDSM', 'XXX', 'IJ', 'UP'}
 NUMBERS = {'en': ['one', 'two', 'three', 'four'], 'nl': ['één', 'twee', 'drie', 'vier']}
