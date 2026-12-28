@@ -5,7 +5,7 @@
 // a cache-first document never updates, and players sit on an old build
 // forever without knowing it. Network-first keeps them current when they
 // have signal, and the cache still carries them when they do not.
-const CACHE = 'ams-adventure-v11';
+const CACHE = 'ams-adventure-v12';
 // Recordings carry their own version in the address, so they survive a new release
 const VOICES = 'ams-voices';
 const ASSETS = ['./', './index.html', './manifest.json',

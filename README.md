@@ -73,8 +73,9 @@ python scripts/art/finish.py renders art
 ```
 
 ### Read-aloud
-Ages 5–8 can hear each short mission. The recordings live in `voice/`, one MP3 per mission and language, made with
-Kokoro (Apache 2.0) for English and Piper's "alex" voice (CC0 recordings) for Dutch. After changing a short text, run
+Every mission can be read aloud. The recordings live in `voice/`, one MP3 per mission and language (`38` for ages 5–8, `t38` for
+ages 9–14), made with
+Kokoro (Apache 2.0) for English and Piper's "alex" voice (CC0 recordings) for Dutch. After changing a text, run
 `python scripts/voice/make.py <models dir> nl 38` for that mission; the script's first lines say where to get the models.
 
 🚲 Ready to explore?
