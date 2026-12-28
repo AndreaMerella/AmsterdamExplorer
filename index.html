@@ -651,6 +651,7 @@ button:active{transform:scale(0.93);}
 .ysteps li::before{content:counter(y);flex:none;width:34px;height:34px;border-radius:50%;background:#FFD000;color:#1E0A52;font-weight:700;display:grid;place-items:center;}
 .yintro{color:#fff;font-size:1.2em;line-height:1.45;margin-bottom:12px;border-radius:10px;}
 .yintro.now,.ysteps li.now{background:rgba(0,207,255,0.24);border-color:var(--cyan);}
+span.now{background:rgba(0,207,255,0.3);box-shadow:0 0 0 3px rgba(0,207,255,0.3);border-radius:4px;color:#fff;-webkit-box-decoration-break:clone;box-decoration-break:clone;}
 .ymore{margin-bottom:14px;}
 .ymore summary{min-height:44px;display:flex;align-items:center;gap:8px;color:#D0C0F0;cursor:pointer;}
 .ymore summary::before{content:'▸';}.ymore[open] summary::before{content:'▾';}
@@ -1148,7 +1149,7 @@ const YOUNG = {
 
 // Recordings of the short missions: a version, then the second each line starts.
 // Written by scripts/voice/make.py
-const VOICE = {"en":{"1":["c4f6e2",0.0,4.75,7.94,10.23],"2":["7adf10",0.0,3.13,6.6,10.55],"3":["8d68b6",0.0,4.18,7.1,9.15],"4":["4bd68e",0.0,5.0,8.02,10.06],"5":["d0a5b5",0.0,4.58,8.53,10.18],"6":["de6e08",0.0,3.81,6.64,9.07],"7":["1758d2",0.0,3.64,5.88,9.7],"8":["5cb96f",0.0,3.56,5.73,8.21],"9":["37dd20",0.0,4.54,7.9,10.03],"10":["75d60a",0.0,2.67,5.07,8.17],"11":["d0952e",0.0,3.57,7.09,9.22],"12":["c8909e",0.0,3.4,6.55,9.6],"13":["27ef2c",0.0,4.09,6.68,9.58],"16":["d02f08",0.0,4.7,6.92,9.64],"26":["a4dadd",0.0,3.53,6.01,8.4],"27":["398084",0.0,2.83,7.06,10.28],"28":["927f43",0.0,3.12,5.42,8.47],"31":["5bf519",0.0,2.68,6.46,9.77],"32":["c80756",0.0,2.54,6.04,8.01],"33":["753220",0.0,2.6,5.39,8.19],"35":["92fc89",0.0,2.58,5.21,7.07],"36":["7ef4f3",0.0,2.97,5.63,7.34],"38":["ca5071",0.0,4.68,10.09,13.51],"39":["9a62b2",0.0,2.88,4.75,7.13],"40":["f449ba",0.0,3.4,6.53,8.85],"41":["b28f39",0.0,3.19,7.06,9.58],"42":["3d266a",0.0,3.19,6.01,8.24],"43":["324a68",0.0,3.44,7.02,10.97],"44":["da4481",0.0,3.44,5.67,8.79],"45":["ff00f9",0.0,3.5,5.96,9.31],"46":["6fc3fe",0.0,2.44,4.66,7.26],"48":["20bbf7",0.0,2.45,5.65,8.7],"49":["5c7ab4",0.0,2.78,4.6,6.69]},"nl":{"1":["2719f5",0.0,4.97,8.48,10.86],"2":["6ced1a",0.0,3.57,6.8,10.65],"3":["0496e2",0.0,4.49,7.81,10.25],"4":["0bec89",0.0,4.52,7.4,9.15],"5":["582726",0.0,4.71,8.34,10.06],"6":["4e2865",0.0,3.95,7.05,9.4],"7":["f1f6f5",0.0,3.39,5.31,9.89],"8":["431dfa",0.0,4.18,6.28,8.65],"9":["4eda80",0.0,4.48,7.66,9.77],"10":["c39909",0.0,2.85,5.01,8.15],"11":["1726fc",0.0,2.81,6.34,8.51],"12":["580085",0.0,2.65,6.3,9.63],"13":["6bdf2b",0.0,4.42,6.63,10.01],"16":["8962e2",0.0,4.47,6.88,9.47],"26":["886086",0.0,3.21,5.71,8.07],"27":["463ca5",0.0,3.27,8.06,10.87],"28":["5ed82a",0.0,3.33,5.48,9.2],"31":["0975c2",0.0,2.87,5.97,10.2],"32":["cc59f3",0.0,2.46,5.38,7.08],"33":["713040",0.0,2.28,4.91,7.55],"35":["bb9440",0.0,2.51,4.9,6.95],"36":["bd85bc",0.0,3.16,6.17,7.91],"38":["b93329",0.0,4.97,10.55,13.4],"39":["3ee61e",0.0,3.1,4.88,7.26],"40":["4141ae",0.0,3.13,6.57,9.18],"41":["c4cdac",0.0,2.67,6.36,8.27],"42":["a1649e",0.0,3.18,6.35,9.13],"43":["425135",0.0,3.17,7.06,10.98],"44":["8da7e8",0.0,3.5,5.39,8.39],"45":["6396fe",0.0,3.55,5.87,8.69],"46":["a1a325",0.0,2.81,5.45,8.58],"48":["ad96ab",0.0,2.89,6.26,9.15],"49":["385b5b",0.0,3.03,5.45,7.5]}};
+const VOICE = {"en":{"1":["c4f6e2",0.0,4.75,7.94,10.23],"2":["7adf10",0.0,3.13,6.6,10.55],"3":["8d68b6",0.0,4.18,7.1,9.15],"4":["4bd68e",0.0,5.0,8.02,10.06],"5":["d0a5b5",0.0,4.58,8.53,10.18],"6":["de6e08",0.0,3.81,6.64,9.07],"7":["1758d2",0.0,3.64,5.88,9.7],"8":["5cb96f",0.0,3.56,5.73,8.21],"9":["37dd20",0.0,4.54,7.9,10.03],"10":["75d60a",0.0,2.67,5.07,8.17],"11":["d0952e",0.0,3.57,7.09,9.22],"12":["c8909e",0.0,3.4,6.55,9.6],"13":["27ef2c",0.0,4.09,6.68,9.58],"16":["d02f08",0.0,4.7,6.92,9.64],"26":["a4dadd",0.0,3.53,6.01,8.4],"27":["398084",0.0,2.83,7.06,10.28],"28":["927f43",0.0,3.12,5.42,8.47],"31":["5bf519",0.0,2.68,6.46,9.77],"32":["c80756",0.0,2.54,6.04,8.01],"33":["753220",0.0,2.6,5.39,8.19],"35":["92fc89",0.0,2.58,5.21,7.07],"36":["7ef4f3",0.0,2.97,5.63,7.34],"38":["ca5071",0.0,4.68,10.09,13.51],"39":["9a62b2",0.0,2.88,4.75,7.13],"40":["f449ba",0.0,3.4,6.53,8.85],"41":["b28f39",0.0,3.19,7.06,9.58],"42":["3d266a",0.0,3.19,6.01,8.24],"43":["324a68",0.0,3.44,7.02,10.97],"44":["da4481",0.0,3.44,5.67,8.79],"45":["ff00f9",0.0,3.5,5.96,9.31],"46":["6fc3fe",0.0,2.44,4.66,7.26],"48":["20bbf7",0.0,2.45,5.65,8.7],"49":["5c7ab4",0.0,2.78,4.6,6.69],"t2":["276679",0.0,3.29,7.93,12.19,16.31,24.34,25.6],"t3":["db850d",0.0,6.03,10.32,14.08,18.78,24.43,33.14],"t9":["265c08",0.0,2.04,10.52,13.42,15.55,20.88,26.35,29.74,36.07],"t11":["da41fe",0.0,3.68,9.41,11.66,13.46,17.23,19.38,24.41,29.48,33.5,36.32],"t14":["e27a37",0.0,13.21,15.45,18.03,25.95,31.96,40.57,52.1,59.12,68.11],"t17":["955570",0.0,7.69,11.32,17.72,24.42,27.81,35.68,40.56],"t18":["9cf50b",0.0,4.12,10.83,13.25,23.65,26.18,28.74,34.19,39.87,42.49],"t19":["ba13c7",0.0,12.13,14.88,17.77,38.34,41.68,45.99],"t23":["48197e",0.0,9.44,16.13,21.47,29.0,33.7,41.28,49.08],"t25":["1614e1",0.0,6.28,11.96,14.44,18.1,21.24],"t26":["45f03f",0.0,5.38,16.57,20.42,25.97,33.81,35.9,43.43],"t29":["050343",0.0,3.18,7.86,9.64,11.1,13.97,16.5,18.9,30.66,32.8,38.06],"t30":["942d63",0.0,13.58,25.64,35.7,47.38,50.18,56.71,59.8,65.41,69.59,74.96],"t31":["784130",0.0,5.24,14.72,17.15,19.37,31.78],"t37":["8f2eb4",0.0,2.15,5.72,8.55,11.51,16.53,19.39,22.28,27.24,29.24,33.88,39.72,45.09,48.15]},"nl":{"1":["2719f5",0.0,4.97,8.48,10.86],"2":["6ced1a",0.0,3.57,6.8,10.65],"3":["0496e2",0.0,4.49,7.81,10.25],"4":["0bec89",0.0,4.52,7.4,9.15],"5":["582726",0.0,4.71,8.34,10.06],"6":["4e2865",0.0,3.95,7.05,9.4],"7":["f1f6f5",0.0,3.39,5.31,9.89],"8":["431dfa",0.0,4.18,6.28,8.65],"9":["4eda80",0.0,4.48,7.66,9.77],"10":["c39909",0.0,2.85,5.01,8.15],"11":["1726fc",0.0,2.81,6.34,8.51],"12":["580085",0.0,2.65,6.3,9.63],"13":["6bdf2b",0.0,4.42,6.63,10.01],"16":["8962e2",0.0,4.47,6.88,9.47],"26":["886086",0.0,3.21,5.71,8.07],"27":["463ca5",0.0,3.27,8.06,10.87],"28":["5ed82a",0.0,3.33,5.48,9.2],"31":["0975c2",0.0,2.87,5.97,10.2],"32":["cc59f3",0.0,2.46,5.38,7.08],"33":["713040",0.0,2.28,4.91,7.55],"35":["bb9440",0.0,2.51,4.9,6.95],"36":["bd85bc",0.0,3.16,6.17,7.91],"38":["b93329",0.0,4.97,10.55,13.4],"39":["3ee61e",0.0,3.1,4.88,7.26],"40":["4141ae",0.0,3.13,6.57,9.18],"41":["c4cdac",0.0,2.67,6.36,8.27],"42":["a1649e",0.0,3.18,6.35,9.13],"43":["425135",0.0,3.17,7.06,10.98],"44":["8da7e8",0.0,3.5,5.39,8.39],"45":["6396fe",0.0,3.55,5.87,8.69],"46":["a1a325",0.0,2.81,5.45,8.58],"48":["ad96ab",0.0,2.89,6.26,9.15],"49":["385b5b",0.0,3.03,5.45,7.5],"t2":["189ef9",0.0,2.88,6.77,11.73,16.0,23.72,25.22],"t3":["a1e6b1",0.0,6.34,10.1,14.24,18.72,25.0,33.1],"t5":["c391e7",0.0,7.85,15.83,18.99,28.14,35.16],"t8":["9d5803",0.0,6.54,9.45,11.98,16.81,23.45,27.35,30.95],"t9":["f5160a",0.0,1.9,9.17,11.82,13.95,16.58,22.16,25.34,32.45],"t11":["a5167d",0.0,3.84,7.91,10.11,11.77,15.18,17.12,22.46,27.0,31.15,34.23],"t13":["6ce4c1",0.0,4.35,10.1,13.26,17.25,20.17],"t14":["97f7e2",0.0,10.62,13.11,15.9,23.31,29.16,37.39,48.59,55.67,64.27],"t15":["770000",0.0,4.98,12.98,16.82,19.01,23.75,31.57],"t16":["f2391a",0.0,5.76,15.19,18.65,22.78,27.02,32.65],"t17":["6a92bc",0.0,7.26,10.7,17.23,24.45,27.79,35.11,39.85],"t18":["60b2cb",0.0,4.08,11.57,13.69,20.44,23.85,29.4,35.72,37.55],"t19":["95b87f",0.0,9.89,13.15,15.72,34.37,38.82],"t20":["9d67d6",0.0,7.76,13.27,17.78,21.41,31.56,38.05,45.01],"t21":["61ab78",0.0,4.6,9.51,15.58,17.31,20.39,26.42,30.25,35.47,37.9],"t22":["285502",0.0,12.02,14.06,16.77,19.44,20.79,28.32,34.92,42.12],"t23":["78be8c",0.0,9.0,15.02,21.07,28.51,34.36,41.28,48.03],"t24":["1398c7",0.0,8.63,13.15,14.89,19.5,21.56],"t25":["b82274",0.0,7.51,11.73,14.9,18.14,21.57],"t26":["1012e2",0.0,5.52,14.78,18.23,27.44,34.99,36.99,45.03],"t29":["065687",0.0,3.23,7.5,9.33,11.03,13.82,16.57,32.14,34.25,38.84],"t30":["3abc7a",0.0,11.07,23.49,32.39,42.06,44.52,50.83,53.33,58.85,63.17,68.83],"t31":["a566fb",0.0,4.46,15.57,17.28,19.99,30.92],"t32":["8fb5ee",0.0,6.06,11.45,18.37,23.87,28.01,30.68],"t33":["aa0a75",0.0,13.33,23.14,25.71,37.06,41.9],"t34":["7edb9f",0.0,5.81,10.54,16.87,19.13,21.98,30.23,34.28,46.73,50.22],"t35":["62cc41",0.0,4.08,7.21,15.12,18.34,24.56,26.42,33.25,36.32,38.5],"t37":["d90dbd",0.0,4.8,6.95,10.22,17.0,20.68,25.57,27.84,32.54,38.59,43.86,46.85],"t40":["f6b3be",0.0,3.95,12.29,16.14,20.94,24.2,26.32,31.81,36.24,42.59]}};
 const NL_VOICE = {
   1:{zoe:"Misschien zitten er geheime patronen in de stenen — leg er een vel papier op en wrijf met een potlood om de structuur te vangen!",paco:"Luister terwijl je voelt — klinken ruwe stenen anders als je erop tikt dan gladde?",rio:"Hoe hoog kom jij? Tel hoeveel stenen er passen tot waar je net kunt reiken!",botu:"Geef elke structuur een cijfer van 1 tot 5. Een echt wetenschappelijk onderzoek heeft een vaste schaal nodig."},
   2:{zoe:"Spiegelbeelden veranderen met elke rimpeling — wacht tot het water helemaal stil ligt en maak dan je foto.",paco:"Het wateroppervlak is net een trommelvel. Gooi er een steentje in en kijk hoe het spiegelbeeld vervormt.",rio:"Zoek het indrukwekkendste spiegelbeeld — het hoogste gebouw, perfect weerspiegeld.",botu:"Ga door je knieën en sta weer op terwijl je naar hetzelfde spiegelbeeld kijkt. Beweegt het huis mee? Licht kaatst van water af onder dezelfde hoek als waarin het aankomt — dus wat je ziet hangt af van waar jouw ogen zijn."},
@@ -2478,12 +2479,15 @@ function renderMissions() {
 // ═══════════════════════════════════════════════════════════════════
 // Missions with a track per age or per language: give each track its own paragraph
 const TRACK_RE = /\s+(?=(?:OLDER EXPLORERS|IF DUTCH IS ALREADY YOURS|IF DUTCH IS YOUR OWN LANGUAGE|OUDERE ONTDEKKERS|ALS NEDERLANDS AL VAN JOU IS|ALS NEDERLANDS JE EIGEN TAAL IS):)/g;
-function splitTracks(txt){ return txt.replace(TRACK_RE, '</p><p class="track2">'); }
 let modalOpener = null;
 
 // ── Read aloud: recordings that ship with the app ──
 let reading = null;
-const voiceUrl = id => { const v = VOICE[LANG]?.[id]; return v && `./voice/${LANG}/${id}.mp3?v=${v[0]}`; };
+// Ages 9-14 hear other texts, so their recordings are t1, t4, ...
+const voiceKey = id => S.mode === 'teen' ? 't' + id : String(id);
+const voiceUrl = id => { const k = voiceKey(id), v = VOICE[LANG]?.[k]; return v && `./voice/${LANG}/${k}.mp3?v=${v[0]}`; };
+// One element per sentence, so the one being read can light up
+const sayable = txt => txt.replace(/\S.*?(?:[.!?]+["'”’)]*(?=\s+["'“‘(]?[A-ZÀ-Ý0-9])|$)/gs, x => `<span data-say>${x}</span>`);
 // Whole files: Safari will not play a cached recording in pieces, as it would a plain src
 const voiceClips = {};
 function voiceClip(url) {
@@ -2494,18 +2498,21 @@ function voiceClip(url) {
 }
 // Save this language's recordings for later, so they also play without signal
 async function saveVoices() {
-  if (S.mode !== 'young' || !navigator.serviceWorker || navigator.connection?.saveData) return;
+  if (!S.mode || !navigator.serviceWorker || navigator.connection?.saveData) return;
   // On a first visit the worker takes over a moment after the page has loaded
   if (!navigator.serviceWorker.controller)
     await new Promise(r => navigator.serviceWorker.addEventListener('controllerchange', r, {once:true}));
-  const lang = LANG;
-  for (const id in VOICE[lang]) {
-    if (LANG !== lang) return;
-    try { await (await fetch(voiceUrl(id))).arrayBuffer(); } catch { return; }
+  const lang = LANG, mode = S.mode;
+  for (const m of modeMissions()) {
+    if (LANG !== lang || S.mode !== mode) return;
+    try { if (voiceUrl(m.id)) await (await fetch(voiceUrl(m.id))).arrayBuffer(); } catch { return; }
   }
 }
 function lightLine(i) {
-  document.querySelectorAll('#mBody [data-say]').forEach((e, n) => e.classList.toggle('now', n === i));
+  document.querySelectorAll('#mBody [data-say]').forEach((e, n) => {
+    if (n === i && !e.classList.contains('now')) e.scrollIntoView({block:'nearest', behavior:'smooth'});
+    e.classList.toggle('now', n === i);
+  });
 }
 function stopReading(msg) {
   if (reading) { const r = reading; reading = null; r.pause(); }
@@ -2518,7 +2525,7 @@ function stopReading(msg) {
 async function toggleReading() {
   if (reading) return stopReading();
   stopReading();
-  const starts = VOICE[LANG][currentMissionId].slice(1);
+  const starts = VOICE[LANG][voiceKey(currentMissionId)].slice(1);
   const a = reading = new Audio();
   const b = document.getElementById('sayBtn');
   b.textContent = tr('readStop'); b.setAttribute('aria-pressed', 'true');
@@ -2579,8 +2586,9 @@ function openMission(id) {
     : '';
 
   const short = S.mode === 'young' && YOUNG[id]?.[LANG === 'nl' ? 1 : 0];
-  const fullText = `<p class="mdesc">${t(m,'desc')}</p>
-    <div class="cbox"><h4>🎯 ${LANG==='nl'?'Opdracht':'Challenge'}</h4><p>${splitTracks(t(m,'challenge'))}</p></div>`;
+  const say = short ? x => x : sayable;
+  const fullText = `<p class="mdesc">${say(t(m,'desc'))}</p>
+    <div class="cbox"><h4>🎯 ${LANG==='nl'?'Opdracht':'Challenge'}</h4><p>${t(m,'challenge').split(TRACK_RE).map(say).join('</p><p class="track2">')}</p></div>`;
 
   document.getElementById('mBody').innerHTML = `
     <div class="mhead"><span>${m.icon}</span><div class="mtitle" id="mTitle">${t(m,'title')}</div></div>
@@ -2588,7 +2596,7 @@ function openMission(id) {
       <div class="where">📍 ${placeOf(m)}${info.map ? `<a href="https://www.google.com/maps/dir/?api=1&travelmode=walking&destination=${encodeURIComponent(info.map)}" target="_blank" rel="noopener noreferrer">${tr('directions')}</a>` : ''}</div>
       <div>⏱️ ${timeOf(m)}</div><div>💶 ${costOf(m)}</div>
     </div>
-    ${short && voiceUrl(id) ? `<button type="button" class="say" id="sayBtn" aria-pressed="false" onclick="toggleReading()">${tr('readAloud')}</button><div class="say-msg" id="sayMsg" role="status"></div>` : ''}
+    ${voiceUrl(id) ? `<button type="button" class="say" id="sayBtn" aria-pressed="false" onclick="toggleReading()">${tr('readAloud')}</button><div class="say-msg" id="sayMsg" role="status"></div>` : ''}
     ${short ? `<p class="yintro" data-say>${short[0]}</p>
     <ol class="ysteps">${short.slice(1).map(x => `<li data-say><span>${x}</span></li>`).join('')}</ol>
     <details class="ymore"><summary>${tr('moreText')}</summary>${fullText}</details>` : fullText}
