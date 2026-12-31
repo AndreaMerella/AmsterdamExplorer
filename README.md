@@ -80,4 +80,7 @@ Kokoro (Apache 2.0) for English and Piper's "alex" voice (CC0 recordings) for Du
 🚲 Ready to explore?
 Grab your coat, watch out for the trams, and let's go discover Amsterdam!
 
+## Copyright
+© 2026 Andrea Merella. All rights reserved. The app is free to use, for families and schools; its code, texts, missions and artwork are not free to copy, republish or resell. See [LICENSE](LICENSE).
+
 Created with ❤️ for the little explorers of North Holland.
