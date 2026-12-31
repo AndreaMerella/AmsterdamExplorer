@@ -5,7 +5,7 @@
 // a cache-first document never updates, and players sit on an old build
 // forever without knowing it. Network-first keeps them current when they
 // have signal, and the cache still carries them when they do not.
-const CACHE = 'ams-adventure-v12';
+const CACHE = 'ams-adventure-v13';
 // Recordings carry their own version in the address, so they survive a new release
 const VOICES = 'ams-voices';
 const ASSETS = ['./', './index.html', './manifest.json',
@@ -39,6 +39,11 @@ function isPage(req) {
       || req.url.endsWith('/index.html');
 }
 
+// The schools page and Kevin's page, which are not the app
+function isPageOfItsOwn(req) {
+  return /\/(schools|kevin)\//.test(new URL(req.url).pathname);
+}
+
 self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET') return;
 
@@ -49,11 +54,13 @@ self.addEventListener('fetch', (e) => {
         .then((res) => {
           if (res && res.ok) {
             const copy = res.clone();
-            caches.open(CACHE).then((c) => c.put('./index.html', copy));
+            // Only the app itself is the offline page; schools/ and kevin/ keep their own copy
+            caches.open(CACHE).then((c) => c.put(isPageOfItsOwn(e.request) ? e.request : './index.html', copy));
           }
           return res;
         })
-        .catch(() => caches.match('./index.html').then((r) => r || caches.match('./')))
+        .catch(() => caches.match(isPageOfItsOwn(e.request) ? e.request : './index.html')
+          .then((r) => r || caches.match('./index.html')).then((r) => r || caches.match('./')))
     );
     return;
   }

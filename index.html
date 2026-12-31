@@ -850,6 +850,11 @@ button:active{transform:scale(0.93);}
       <button class="btn pop" style="margin-top:8px;" onclick="parentGate(secureReset)" data-i18n="resetAll">🗑️ Reset All Progress</button>
       <button class="btn pop" style="margin-top:8px;background:linear-gradient(135deg,#333,#222);box-shadow:0 3px 0 #111;" onclick="changePin()" data-i18n="changePin">🔑 Change PIN</button>
     </div>
+    <div class="pcard">
+      <div class="ctitle" style="font-size:1.05em;" data-i18n="supportTitle">🍦 BUY KEVIN AN ICE CREAM</div>
+      <p style="font-size:0.87em;color:var(--dim);line-height:1.62;margin-bottom:10px;" data-i18n="supportText">For grown-ups: this app is free and stays free. If your family likes it, you can buy Kevin an ice cream.</p>
+      <button class="btn sec pop" onclick="parentGate(()=>{location.href='kevin/?lang='+LANG;})" data-i18n="supportBtn">🍦 Meet Kevin</button>
+    </div>
     <div class="pcard" style="font-size:0.87em;color:var(--dim);line-height:1.62;">
       <div class="ctitle" style="font-size:1.05em;" data-i18n="about">📋 ABOUT</div>
       <p id="aboutPrivacy" data-i18n="privacy">Everything you do here is stored on this device alone. No account, no login, no tracking, no analytics. The one exception is the prize request at the very end: if a parent chooses to send it, the name, email and photo they enter are transmitted so a prize can be posted. The Directions button opens Google Maps, outside this app.</p>
@@ -1748,6 +1753,10 @@ const UI = {
   changeAge:     ['🔄 Change Age Profile', '🔄 Leeftijd wijzigen'],
   resetAll:      ['🗑️ Reset All Progress', '🗑️ Alle voortgang wissen'],
   changePin:     ['🔑 Change PIN', '🔑 Pincode wijzigen'],
+  supportTitle:  ['🍦 BUY KEVIN AN ICE CREAM', '🍦 TRAKTEER KEVIN OP EEN IJSJE'],
+  supportText:   ['For grown-ups: this app is free and stays free. If your family likes it, you can buy Kevin an ice cream.',
+                  'Voor ouders: deze app is gratis en blijft gratis. Heeft jullie gezin er plezier van? Trakteer Kevin dan op een ijsje.'],
+  supportBtn:    ['🍦 Meet Kevin', '🍦 Dit is Kevin'],
   about:         ['📋 ABOUT', '📋 OVER DEZE APP'],
   privacy:       ['Everything you do here is stored on this device alone. No account, no login, no tracking, no analytics. The one exception is the prize request at the very end: if a parent chooses to send it, the name, email and photo they enter are transmitted so a prize can be posted. The Directions button opens Google Maps, outside this app.',
                   'Alles wat je hier doet, wordt alleen op dit apparaat bewaard. Geen account, geen inlog, geen tracking, geen statistieken. De enige uitzondering is de prijsaanvraag helemaal aan het eind: als een ouder ervoor kiest die te versturen, worden de ingevulde naam, het e-mailadres en de foto verzonden, zodat de prijs kan worden opgestuurd. De knop Route opent Google Maps, buiten deze app.'],
