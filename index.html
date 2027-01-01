@@ -707,12 +707,15 @@ button:active{transform:scale(0.93);}
 }
 #celebrationOverlay.active { display: flex; }
 #confettiCanvas { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
-#celebStep1, #celebStep2, #celebStep3 { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; width: 100%; max-width: 380px; }
+#celebStep1, #celebStep2 { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; width: 100%; max-width: 380px; }
 .win-icon { font-size: 6em; animation: pop-badge 1s infinite alternate; }
 .win-title { font-family: 'Bangers', cursive; font-size: 3em; color: #F9A825; margin: 10px 0; }
 .win-msg { color: #fff; font-size: 1.1em; margin-bottom: 18px; padding: 0 16px; line-height: 1.5; }
-.prize-photo-thumb img { width: 64px; height: 64px; object-fit: cover; border-radius: 10px; border: 3px solid transparent; cursor: pointer; transition: border-color 0.15s, transform 0.1s; display: block; }
-.prize-photo-thumb img.selected { border-color: #F9A825; transform: scale(1.1); }
+.prize-photo-thumb { padding: 0; border: 0; background: none; cursor: pointer; }
+.prize-photo-thumb img { width: 60px; height: 60px; object-fit: cover; border-radius: 10px; border: 3px solid transparent; display: block; }
+.prize-photo-thumb[aria-pressed=true] img { border-color: #F9A825; }
+#certImg { width: 100%; max-width: 250px; border-radius: 8px; margin-bottom: 10px; aspect-ratio: 1240/1754; background: #FFF6E4; }
+#certPhotos { display: flex; gap: 8px; overflow-x: auto; max-width: 100%; margin-bottom: 10px; }
 .prize-input { font-family: 'Fredoka', sans-serif; font-size: 1em; padding: 10px 14px; border-radius: 12px; border: none; width: 100%; margin-bottom: 8px; background: rgba(255,255,255,0.12); color: #fff; }
 .prize-input::placeholder { color: rgba(255,255,255,0.5); }
 #celebStep2 { background: linear-gradient(160deg,#2D1278,#1A0850); border: 2px solid rgba(255,208,0,.4); border-radius: 20px; padding: 16px 14px 12px; }
@@ -857,7 +860,7 @@ button:active{transform:scale(0.93);}
     </div>
     <div class="pcard" style="font-size:0.87em;color:var(--dim);line-height:1.62;">
       <div class="ctitle" style="font-size:1.05em;" data-i18n="about">📋 ABOUT</div>
-      <p id="aboutPrivacy" data-i18n="privacy">Everything you do here is stored on this device alone. No account, no login, no tracking, no analytics. The one exception is the prize request at the very end: if a parent chooses to send it, the name, email and photo they enter are transmitted so a prize can be posted. The Directions button opens Google Maps, outside this app.</p>
+      <p id="aboutPrivacy" data-i18n="privacy">Everything you do here is stored on this device alone. No account, no login, no tracking, no analytics. The certificate at the end is made on this device too: nothing is sent unless you share it yourself. The Directions button opens Google Maps, outside this app.</p>
       <p style="margin-top:7px;" data-i18n="aboutModes">Junior missions (5–8): sensory discovery. Explorer missions (9–14): science, urban history &amp; logic.</p>
       <p style="margin-top:7px;" data-i18n="copyright">© 2026 Andrea Merella. All rights reserved. Free to use, for families and schools. Not to copy or resell.</p>
     </div>
@@ -924,9 +927,6 @@ button:active{transform:scale(0.93);}
 // ═══════════════════════════════════════════════════════════════════
 const isNative = !!(window.Capacitor?.isNative);
 
-// ── Prize config – fill these in after signing up (both are free) ──
-// ImgBB:     imgbb.com → sign up → API → generate key
-// Formspree: formspree.io → New Form → copy the form ID from the URL
 // ── 4 Amsterdam Adventure characters ──
 const CHARACTERS = [
   { id:'zoe', name:'Zoë', title:'Tulip Explorer', emoji:'🌷', color:'#FF3DB0', bg:'linear-gradient(145deg,#5A006A,#1E0A52)',
@@ -943,14 +943,6 @@ const CHARACTERS = [
     avatar:'data:image/webp;base64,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' },
 ];
 window.CHARACTERS = CHARACTERS;
-
-const PRIZE_CONFIG = {
-  imgbbKey:     'YOUR_IMGBB_API_KEY',
-  formspreeUrl: 'https://formspree.io/f/YOUR_FORM_ID',
-  // Until Formspree is set up, prize requests fall back to a pre-addressed
-  // email to this inbox. Change it to whichever address should receive them.
-  prizeInbox:   'andrea.merella.audio@gmail.com'
-};
 
 const Prefs = (() => {
   if (isNative && window.Capacitor?.Plugins?.Preferences) return window.Capacitor.Plugins.Preferences;
@@ -1758,8 +1750,8 @@ const UI = {
                   'Voor ouders: deze app is gratis en blijft gratis. Heeft jullie gezin er plezier van? Trakteer Kevin dan op een ijsje.'],
   supportBtn:    ['🍦 Meet Kevin', '🍦 Dit is Kevin'],
   about:         ['📋 ABOUT', '📋 OVER DEZE APP'],
-  privacy:       ['Everything you do here is stored on this device alone. No account, no login, no tracking, no analytics. The one exception is the prize request at the very end: if a parent chooses to send it, the name, email and photo they enter are transmitted so a prize can be posted. The Directions button opens Google Maps, outside this app.',
-                  'Alles wat je hier doet, wordt alleen op dit apparaat bewaard. Geen account, geen inlog, geen tracking, geen statistieken. De enige uitzondering is de prijsaanvraag helemaal aan het eind: als een ouder ervoor kiest die te versturen, worden de ingevulde naam, het e-mailadres en de foto verzonden, zodat de prijs kan worden opgestuurd. De knop Route opent Google Maps, buiten deze app.'],
+  privacy:       ['Everything you do here is stored on this device alone. No account, no login, no tracking, no analytics. The certificate at the end is made on this device too: nothing is sent unless you share it yourself. The Directions button opens Google Maps, outside this app.',
+                  'Alles wat je hier doet, wordt alleen op dit apparaat bewaard. Geen account, geen inlog, geen tracking, geen statistieken. Ook het diploma aan het eind wordt op dit apparaat gemaakt: er wordt niets verstuurd, tenzij je het zelf deelt. De knop Route opent Google Maps, buiten deze app.'],
   copyright:     ['© 2026 Andrea Merella. All rights reserved. Free to use, for families and schools. Not to copy or resell.',
                   '© 2026 Andrea Merella. Alle rechten voorbehouden. Gratis te gebruiken, voor gezinnen en scholen. Niet kopiëren of doorverkopen.'],
   aboutModes:    ['Junior missions (5–8): sensory discovery. Explorer missions (9–14): science, urban history & logic.',
@@ -1836,22 +1828,21 @@ const UI = {
   resetConfirm:  ['Reset ALL progress? This cannot be undone!', 'ALLE voortgang wissen? Dit kun je niet ongedaan maken!'],
   cityMaster:    ['CITY MASTER!', 'STADSMEESTER!'],
   cityMasterMsg: ["You've completed every mission in Amsterdam!<br>The city is officially yours, Explorer.", 'Je hebt alle opdrachten in Amsterdam voltooid!<br>De stad is officieel van jou, ontdekker.'],
-  claimPrize:    ['🎁 Claim Your Prize!', '🎁 Haal je prijs op!'],
+  certBtn:       ['📜 Get your certificate!', '📜 Haal je diploma op!'],
   keepExploring: ['Keep Exploring! 🗺️', 'Verder ontdekken! 🗺️'],
-  yourPrize:     ['Your Prize!', 'Jouw prijs!'],
-  pickPhoto:     ["Pick your favourite journal photo — we'll turn it into a custom puzzle just for you!", 'Kies je mooiste foto uit je dagboek — wij maken er een puzzel van, speciaal voor jou!'],
-  noPhotos:      ['No photos in journal yet — take some on your adventures!', "Nog geen foto's in je dagboek — maak er een paar onderweg!"],
-  selected:      ['Selected:', 'Gekozen:'],
-  parentNamePh:  ["Parent's name (optional)", 'Naam ouder (optioneel)'],
-  parentEmailPh: ["Parent's email (for the prize) *", 'E-mail ouder (voor de prijs) *'],
-  sendPrize:     ['📬 Send Prize Request!', '📬 Prijs aanvragen!'],
-  needEmail:     ['⚠️ Please enter a parent email!', '⚠️ Vul het e-mailadres van een ouder in!'],
-  sending:       ['⏳ Sending your request…', '⏳ Je aanvraag wordt verstuurd…'],
-  sendFailed:    ['❌ Something went wrong — please try again!', '❌ Er ging iets mis — probeer het nog eens!'],
-  sentTitle:     ['Request Sent!', 'Aanvraag verstuurd!'],
-  sentMsg:       ["We've got it! Your custom puzzle is being prepared.<br>Check your inbox soon.", 'We hebben hem ontvangen! Je eigen puzzel wordt gemaakt.<br>Kijk binnenkort in je inbox.'],
-  lastStepTitle: ['One Last Step!', 'Nog één stap!'],
-  lastStepMsg:   ["We've opened your email app with everything filled in.<br><strong>Press send</strong> to finish your request!", 'We hebben je mailprogramma geopend met alles al ingevuld.<br><strong>Druk op verzenden</strong> om je aanvraag af te ronden!'],
+  certTitle:     ['Your certificate!', 'Jouw diploma!'],
+  certName:      ['Your name', 'Je naam'],
+  certPick:      ['Pick a photo from your journal to go on it. You can also leave it out.', 'Kies een foto uit je dagboek voor op je diploma. Zonder foto kan ook.'],
+  certSave:      ['💾 Save or print', '💾 Bewaren of printen'],
+  certSaved:     ['Saved! Look in your downloads or photos.', "Bewaard! Kijk bij je downloads of foto's."],
+  certFailed:    ['That did not work. Press and hold the certificate to save it.', 'Dat lukte niet. Houd het diploma ingedrukt om het te bewaren.'],
+  certFile:      ['true-amsterdammer', 'echte-amsterdammer'],
+  certHead:      ['TRUE AMSTERDAMMER', 'ECHTE AMSTERDAMMER'],
+  certThis:      ['This certificate is for', 'Dit diploma is voor'],
+  certNobody:    ['a brave explorer', 'een dappere ontdekker'],
+  certWhy:       ['who completed all {n} missions in Amsterdam, looked up, minded the bikes and may now be called a True Amsterdammer.', 'die alle {n} opdrachten in Amsterdam heeft voltooid, omhoog heeft gekeken, op de fietsen heeft gelet en zich nu een echte Amsterdammer mag noemen.'],
+  certSigned:    ['Signed by Zoë, Paco, Rio and Botu', 'Getekend door Zoë, Paco, Rio en Botu'],
+  certKevin:     ['Kevin is still looking for the exit of the museum shop.', 'Kevin zoekt nog steeds de uitgang van de museumwinkel.'],
 };
 function tr(k) { const v = UI[k]; return v ? v[LANG === 'nl' ? 1 : 0] : k; }
 
@@ -2970,113 +2961,113 @@ function dismissCelebration() {
 function showCelebStep1() {
   document.getElementById('celebStep1').style.display = 'flex';
   document.getElementById('celebStep2').style.display = 'none';
-  document.getElementById('celebStep3').style.display = 'none';
 }
 
-function showPrizeClaim() {
+// ── Certificate: drawn here, on the device, and never sent anywhere ──
+let certPhoto = null, certTurn = 0;
+const allDone = () => modeMissions().length > 0 && doneInMode().length >= modeMissions().length;
+
+function openCertificate() {
+  document.getElementById('celebrationOverlay').classList.add('active');
+  showCertificate();
+}
+
+function showCertificate() {
   document.getElementById('celebStep1').style.display = 'none';
   document.getElementById('celebStep2').style.display = 'flex';
-  document.getElementById('celebStep3').style.display = 'none';
-  document.getElementById('prizeStatus').textContent = '';
-
-  // Populate photo picker from journal
-  const grid = document.getElementById('prizePhotoGrid');
-  const photos = S.journal.flatMap(j => (j.photos || []).map(p => ({url: p, id: j.id})));
-  if (!photos.length) {
-    grid.innerHTML = `<div style="color:rgba(255,255,255,0.5);font-size:0.85em;">${tr('noPhotos')}</div>`;
-  } else {
-    grid.innerHTML = photos.map((p, i) =>
-      `<div class="prize-photo-thumb" onclick="selectPrizePhoto('${i}', this)">
-         <img data-url="${p.url}" src="${p.url}" alt="">
-       </div>`
-    ).join('');
-  }
-  selectedPrizePhoto = null;
-  document.getElementById('selectedPhotoPreview').style.display = 'none';
-}
-
-let selectedPrizePhoto = null;
-
-function selectPrizePhoto(idx, el) {
-  document.querySelectorAll('.prize-photo-thumb img').forEach(img => img.classList.remove('selected'));
-  const img = el.querySelector('img');
-  img.classList.add('selected');
-  selectedPrizePhoto = img.dataset.url;
-  document.getElementById('selectedPhotoImg').src = selectedPrizePhoto;
-  document.getElementById('selectedPhotoPreview').style.display = 'block';
-}
-
-async function submitPrizeRequest() {
-  const parentName  = document.getElementById('prizeParentName').value.trim();
-  const parentEmail = document.getElementById('prizeParentEmail').value.trim();
-  const status      = document.getElementById('prizeStatus');
-
-  if (!parentEmail) { status.textContent = tr('needEmail'); return; }
-
-  const btn = document.querySelector('#celebStep2 .btn.ylw');
-  btn.disabled = true;
-  status.textContent = tr('sending');
-
-  try {
-    let photoUrl = selectedPrizePhoto || null;
-
-    // If a photo is selected and ImgBB is configured, host it so the URL is clickable in the email
-    if (selectedPrizePhoto && PRIZE_CONFIG.imgbbKey !== 'YOUR_IMGBB_API_KEY') {
-      const base64 = selectedPrizePhoto.split(',')[1];
-      const fd = new FormData();
-      fd.append('image', base64);
-      const r = await fetch(`https://api.imgbb.com/1/upload?key=${PRIZE_CONFIG.imgbbKey}`, {method:'POST', body:fd});
-      const d = await r.json();
-      photoUrl = d?.data?.url || photoUrl;
-    }
-
-    const payload = {
-      childName:   S.name || 'Explorer',
-      parentName,
-      parentEmail,
-      missions:    `${S.done.length} completed`,
-      mode:        S.mode === 'teen' ? 'Explorer (9-14)' : 'Junior (5-8)',
-      photo:       photoUrl && photoUrl.startsWith('http') ? photoUrl : '(base64 — configure ImgBB key to get a link)',
-      _replyto:    parentEmail,
-      _subject:    `🏆 Prize Request — ${S.name || 'Explorer'} conquered Amsterdam!`
+  document.getElementById('certStatus').textContent = '';
+  document.getElementById('certName').value = S.name || '';
+  certPhoto = null;
+  const photos = S.journal.flatMap(j => j.photos || []), box = document.getElementById('certPhotos');
+  document.getElementById('certPick').style.display = photos.length ? '' : 'none';
+  box.innerHTML = '';
+  photos.forEach(src => {
+    const b = document.createElement('button'), i = new Image();
+    b.type = 'button'; b.className = 'prize-photo-thumb'; b.setAttribute('aria-pressed', 'false');
+    i.src = src; i.alt = tr('photoNeeded'); b.append(i);
+    b.onclick = () => {
+      certPhoto = certPhoto === src ? null : src;
+      box.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b && !!certPhoto)));
+      drawCertificate();
     };
+    box.append(b);
+  });
+  drawCertificate();
+}
 
-    // Whether the request actually reached anyone decides what we promise.
-    // Never tell a child a prize is coming when nothing was delivered.
-    let delivered = false;
+const loadPic = src => new Promise(ok => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = src; });
 
-    if (PRIZE_CONFIG.formspreeUrl.includes('YOUR_FORM_ID')) {
-      // Not wired up yet: hand the parent a pre-addressed email to send.
-      const body = encodeURIComponent(
-        `Child: ${payload.childName}\nProfile: ${payload.mode}\nMissions: ${payload.missions}\nParent: ${parentName}\nReply to: ${parentEmail}\nPhoto: ${photoUrl || 'none'}`
-      );
-      window.location.href = `mailto:${encodeURIComponent(PRIZE_CONFIG.prizeInbox)}` +
-        `?subject=${encodeURIComponent(payload._subject)}&body=${body}`;
-    } else {
-      const r = await fetch(PRIZE_CONFIG.formspreeUrl, {
-        method:'POST',
-        headers:{'Content-Type':'application/json','Accept':'application/json'},
-        body: JSON.stringify(payload)
-      });
-      if (!r.ok) throw new Error('submit failed');
-      delivered = true;
-    }
+async function drawCertificate() {
+  const turn = ++certTurn, W = 1240, H = 1754, INK = '#2A0F6E';
+  const c = document.createElement('canvas'); c.width = W; c.height = H;
+  const x = c.getContext('2d');
+  const [hero, photo, ...faces] = await Promise.all([loadPic('art/hero.webp'), certPhoto ? loadPic(certPhoto) : null, ...CHARACTERS.map(k => loadPic(k.avatar))]);
+  await Promise.all(['110px Bangers', '600 90px Caveat', '400 40px Fredoka', '600 40px Fredoka'].map(f => document.fonts.load(f))).catch(() => {});
+  if (turn !== certTurn) return;                     // a newer name or photo is already being drawn
+  const box = (X, Y, w, h, r) => { x.beginPath(); x.roundRect ? x.roundRect(X, Y, w, h, r) : x.rect(X, Y, w, h); };
+  const cover = (i, X, Y, w, h, fy = .5) => { const k = Math.max(w / i.width, h / i.height), sw = w / k, sh = h / k; x.drawImage(i, (i.width - sw) / 2, (i.height - sh) * fy, sw, sh, X, Y, w, h); };
+  const fit = (s, font, size, max) => { do { x.font = font.replace('#', size); size -= 2; } while (x.measureText(s).width > max && size > 20); };
+  x.textAlign = 'center'; x.textBaseline = 'alphabetic';
+  // paper and frame
+  x.fillStyle = '#FFF6E4'; x.fillRect(0, 0, W, H);
+  x.lineWidth = 14; x.strokeStyle = INK; box(34, 34, W - 68, H - 68, 40); x.stroke();
+  x.lineWidth = 5; x.strokeStyle = '#E9A400'; box(54, 54, W - 108, H - 108, 28); x.stroke();
+  // the city
+  x.save(); box(80, 80, W - 160, 700, 20); x.clip();
+  if (hero) cover(hero, 80, 80, W - 160, 700, .15); else { x.fillStyle = '#5B2FC0'; x.fillRect(80, 80, W - 160, 700); }
+  x.restore();
+  // title across the edge of the picture
+  const head = tr('certHead');
+  fit(head, '#px Bangers', 170, W - 200); x.lineJoin = 'round';
+  x.lineWidth = 34; x.strokeStyle = INK; x.strokeText(head, W / 2, 825);
+  x.fillStyle = '#FFD000'; x.fillText(head, W / 2, 825);
+  // who and why
+  const name = document.getElementById('certName').value.trim() || tr('certNobody');
+  x.fillStyle = INK; x.font = '400 40px Fredoka'; x.fillText(tr('certThis'), W / 2, 930);
+  fit(name, '600 #px Caveat', 150, W - 260); x.fillStyle = '#D8255A'; x.fillText(name, W / 2, 1062);
+  x.fillStyle = INK; x.font = '400 38px Fredoka';
+  let line = '', y = 1140;
+  for (const w of tr('certWhy').replace('{n}', modeMissions().length).split(' ')) {
+    if (x.measureText(line + w).width > W - 350) { x.fillText(line.trim(), W / 2, y); y += 52; line = ''; }
+    line += w + ' ';
+  }
+  x.fillText(line.trim(), W / 2, y);
+  // the four guides, with a photo beside them if there is one
+  const mid = photo ? 790 : W / 2, r = photo ? 62 : 74, step = r * 2 + 22;
+  if (photo) {
+    x.save(); x.translate(285, 1478); x.rotate(-.05);
+    x.shadowColor = 'rgba(40,10,90,.35)'; x.shadowBlur = 24; x.shadowOffsetY = 8;
+    x.fillStyle = '#fff'; x.fillRect(-160, -165, 320, 330); x.shadowColor = 'transparent';
+    cover(photo, -142, -147, 284, 262); x.restore();
+  }
+  faces.forEach((f, i) => {
+    const X = mid + (i - 1.5) * step, Y = 1420;
+    x.save(); x.beginPath(); x.arc(X, Y, r, 0, 7); x.fillStyle = CHARACTERS[i].color; x.fill(); x.clip();
+    if (f) cover(f, X - r, Y - r, r * 2, r * 2); x.restore();
+    x.lineWidth = 7; x.strokeStyle = CHARACTERS[i].color; x.beginPath(); x.arc(X, Y, r, 0, 7); x.stroke();
+  });
+  x.fillStyle = INK; fit(tr('certSigned'), '600 #px Fredoka', 34, 680); x.fillText(tr('certSigned'), mid, 1540);
+  const day = new Date().toLocaleDateString(LANG === 'nl' ? 'nl-NL' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+  x.font = '400 32px Fredoka'; x.fillText('Amsterdam, ' + day, mid, 1588);
+  fit(tr('certKevin'), 'italic 400 #px Fredoka', 26, photo ? 590 : 900); x.globalAlpha = .75; x.fillText(tr('certKevin'), mid, 1634); x.globalAlpha = 1;
+  x.font = '600 26px Fredoka'; x.fillText('amsterdamadventure.nl', mid, 1676);
+  const img = document.getElementById('certImg');
+  img.src = c.toDataURL('image/png'); img.alt = head + ': ' + name;
+}
 
-    if (delivered) {
-      document.getElementById('celebStep3Icon').textContent  = '📬';
-      document.getElementById('celebStep3Title').textContent = tr('sentTitle');
-      document.getElementById('celebStep3Msg').innerHTML     = tr('sentMsg');
-    } else {
-      document.getElementById('celebStep3Icon').textContent  = '✉️';
-      document.getElementById('celebStep3Title').textContent = tr('lastStepTitle');
-      document.getElementById('celebStep3Msg').innerHTML     = tr('lastStepMsg');
-    }
-
-    document.getElementById('celebStep2').style.display = 'none';
-    document.getElementById('celebStep3').style.display = 'flex';
-  } catch(e) {
-    status.textContent = tr('sendFailed');
-    btn.disabled = false;
+async function saveCertificate() {
+  const status = document.getElementById('certStatus'), name = tr('certFile') + '.png';
+  status.textContent = '';
+  try {
+    const src = document.getElementById('certImg').src, raw = atob(src.split(',')[1]);
+    const file = new File([Uint8Array.from(raw, k => k.charCodeAt(0))], name, { type: 'image/png' });
+    // On a phone the share sheet offers Save, Print and AirDrop; elsewhere it downloads
+    if (matchMedia('(pointer:coarse)').matches && navigator.canShare?.({ files: [file] })) { await navigator.share({ files: [file] }); return; }
+    const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = name; document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+    status.textContent = tr('certSaved');
+  } catch (e) {
+    if (e.name !== 'AbortError') status.textContent = tr('certFailed');
   }
 }
 
@@ -3447,8 +3438,9 @@ function renderBadges() {
 // ═══════════════════════════════════════════════════════════════════
 function renderJournal() {
   const el = document.getElementById('journalE');
-  if (!S.journal.length) { el.innerHTML=`<div class="jempty">${tr('journalEmpty')}</div>`; return; }
-  el.innerHTML = [...S.journal].reverse().map(e=>{
+  const cert = allDone() ? `<button class="btn ylw pop" style="margin-bottom:12px;" onclick="openCertificate()">${tr('certBtn')}</button>` : '';
+  if (!S.journal.length) { el.innerHTML=cert+`<div class="jempty">${tr('journalEmpty')}</div>`; return; }
+  el.innerHTML = cert + [...S.journal].reverse().map(e=>{
     const m = MISSIONS.find(m=>m.id===e.id);
     const ph=(e.photos||[]).map(s=>`<div class="jpit" onclick="openLightbox('${s}')"><img src="${s}" alt=""></div>`).join('');
     return `<div class="je">
@@ -3532,36 +3524,20 @@ initApp();
     <div class="win-icon">🏆</div>
     <div class="win-title" data-i18n="cityMaster">CITY MASTER!</div>
     <div class="win-msg" data-i18n-html="cityMasterMsg">You've completed every mission in Amsterdam!<br>The city is officially yours, Explorer.</div>
-    <button class="btn ylw pop" style="max-width:240px;margin-bottom:10px;" onclick="showPrizeClaim()" data-i18n="claimPrize">🎁 Claim Your Prize!</button>
+    <button class="btn ylw pop" style="max-width:240px;margin-bottom:10px;" onclick="showCertificate()" data-i18n="certBtn">📜 Get your certificate!</button>
     <button class="btn sec pop" style="max-width:240px;" onclick="dismissCelebration()" data-i18n="keepExploring">Keep Exploring! 🗺️</button>
   </div>
 
-  <!-- Step 2: Prize claim form -->
+  <!-- Step 2: the certificate, drawn on this device -->
   <div id="celebStep2" style="display:none;">
-    <div style="font-size:2.5em;margin-bottom:4px;">🎁</div>
-    <div class="win-title" style="font-size:2em;" data-i18n="yourPrize">Your Prize!</div>
-    <div class="win-msg" style="font-size:0.95em;margin-bottom:10px;" data-i18n="pickPhoto">Pick your favourite journal photo — we'll turn it into a custom puzzle just for you!</div>
-
-    <div id="prizePhotoGrid" style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:10px;max-height:150px;overflow-y:auto;width:100%;"></div>
-
-    <div id="selectedPhotoPreview" style="display:none;margin-bottom:10px;">
-      <div style="color:#F9A825;font-size:0.8em;margin-bottom:4px;" data-i18n="selected">Selected:</div>
-      <img id="selectedPhotoImg" style="width:80px;height:80px;object-fit:cover;border-radius:10px;border:3px solid #F9A825;" alt="">
-    </div>
-
-    <input id="prizeParentName"  class="prize-input" type="text"  data-i18n-ph="parentNamePh" placeholder="Parent's name (optional)">
-    <input id="prizeParentEmail" class="prize-input" type="email" data-i18n-ph="parentEmailPh" placeholder="Parent's email (for the prize) *">
-    <button class="btn ylw pop" style="max-width:260px;margin-bottom:8px;" onclick="submitPrizeRequest()" data-i18n="sendPrize">📬 Send Prize Request!</button>
-    <button class="btn sec pop" style="max-width:260px;" onclick="showCelebStep1()" data-i18n="back">← Back</button>
-    <div id="prizeStatus" class="prize-status"></div>
-  </div>
-
-  <!-- Step 3: Confirmation -->
-  <div id="celebStep3" style="display:none;">
-    <div id="celebStep3Icon" style="font-size:3em;margin-bottom:8px;">📬</div>
-    <div class="win-title" id="celebStep3Title" style="font-size:2em;">Request Sent!</div>
-    <div class="win-msg" id="celebStep3Msg">We've got it! Your custom puzzle is being prepared.<br>Check your inbox soon.</div>
-    <button class="btn ylw pop" style="max-width:240px;" onclick="dismissCelebration()" data-i18n="keepExploring">Keep Exploring! 🗺️</button>
+    <div class="win-title" style="font-size:2em;margin-top:0;" data-i18n="certTitle">Your certificate!</div>
+    <img id="certImg" alt="">
+    <input id="certName" class="prize-input" type="text" maxlength="24" autocomplete="off" data-i18n-ph="certName" placeholder="Your name" oninput="drawCertificate()">
+    <div id="certPick" style="color:#fff;font-size:0.85em;margin-bottom:6px;" data-i18n="certPick">Pick a photo from your journal to go on it. You can also leave it out.</div>
+    <div id="certPhotos"></div>
+    <button class="btn ylw pop" style="max-width:260px;margin-bottom:8px;" onclick="saveCertificate()" data-i18n="certSave">💾 Save or print</button>
+    <button class="btn sec pop" style="max-width:260px;" onclick="dismissCelebration()" data-i18n="keepExploring">Keep Exploring! 🗺️</button>
+    <div id="certStatus" class="prize-status" role="status"></div>
   </div>
 </div>
 <div id="cardReveal" role="dialog" aria-modal="true" aria-labelledby="crTitle">
