@@ -918,7 +918,8 @@ button:active{transform:scale(0.93);}
 
 <!-- Lightbox -->
 <div id="lbModal" class="modal" onclick="closeModal('lbModal')">
-  <div class="mc center"><img id="lbImg" alt="" style="max-width:100%;max-height:80vh;border-radius:8px;display:none;margin:0 auto;object-fit:contain;"></div>
+  <div class="mc center"><img id="lbImg" alt="" style="max-width:100%;max-height:80vh;border-radius:8px;display:none;margin:0 auto;object-fit:contain;">
+    <button type="button" class="btn sec pop" style="max-width:240px;margin:10px auto 2px;" data-i18n="photoDelete" onclick="event.stopPropagation();deletePhoto()">🗑️ Delete photo</button></div>
 </div>
 
 <script>
@@ -1700,7 +1701,7 @@ const freshState = () => ({
   name:'', mode:null,
   done:[], unlocked:REGIONS.map(r=>r.id),
   xp:{explorer:0,active:0,nature:0,language:0,photographer:0,detective:0,creator:0,masterCrafter:0,urbanHistorian:0,architect:0,scientist:0},
-  badges:[], journal:[], drafts:{}, grandFinale:false, character:null
+  badges:[], journal:[], drafts:{}, finales:{}, character:null
 });
 let S = freshState();
 let tabHistory = [];
@@ -1769,6 +1770,9 @@ const UI = {
   addAnother:    ['Add Another Photo', 'Nog een foto toevoegen'],
   missionDone:   ['✅ MISSION COMPLETE!', '✅ OPDRACHT VOLBRACHT!'],
   photoNeeded:   ['Photo needed', 'Foto nodig'],
+  photoBad:      ['This photo cannot be opened. Try another one.', 'Deze foto kan niet worden geopend. Probeer een andere.'],
+  photoDelete:   ['🗑️ Delete photo', '🗑️ Foto verwijderen'],
+  photoSure:     ['Delete this photo? You cannot get it back.', 'Deze foto verwijderen? Je krijgt hem niet meer terug.'],
   photoFirst:    ['📸 Take a photo first to unlock the Race!', '📸 Maak eerst een foto om de race vrij te spelen!'],
   race:          ['🚲 Race to Complete!', '🚲 Race naar de finish!'],
   markDone:      ['✅ Mark Complete!', '✅ Afvinken!'],
@@ -1819,7 +1823,9 @@ const UI = {
   pinConfirm:    ['Confirm your PIN:', 'Bevestig je pincode:'],
   pinMismatch:   ['PINs did not match. Please try again.', 'De pincodes komen niet overeen. Probeer het opnieuw.'],
   pinEnter:      ['Enter parent PIN:', 'Vul de pincode voor ouders in:'],
-  pinWrong:      ['Incorrect PIN.', 'Onjuiste pincode.'],
+  pinWrong:      ['Incorrect PIN.\n\nForgotten it? Press OK, solve a sum and choose a new one.', 'Onjuiste pincode.\n\nVergeten? Druk op OK, los een som op en kies een nieuwe.'],
+  pinSum:        ['For grown-ups: how much is {sum}?', 'Voor volwassenen: hoeveel is {sum}?'],
+  pinSumWrong:   ['That is not the right answer. Your PIN has not changed.', 'Dat is niet het goede antwoord. De pincode is niet gewijzigd.'],
   pinCurrent:    ['Enter current PIN to change it:', 'Vul je huidige pincode in om hem te wijzigen:'],
   pinNew:        ['Enter new 4-digit PIN:', 'Kies een nieuwe pincode van 4 cijfers:'],
   pinNewConfirm: ['Confirm new PIN:', 'Bevestig de nieuwe pincode:'],
@@ -2019,7 +2025,7 @@ const Photos = (() => {
       tx.oncomplete = () => ok(q.result); tx.onabort = tx.onerror = () => no(tx.error);
     });
   };
-  return { put:(k,v) => run('readwrite', s => s.put(v,k)), get:k => run('readonly', s => s.get(k)), clear:() => run('readwrite', s => s.clear()) };
+  return { put:(k,v) => run('readwrite', s => s.put(v,k)), get:k => run('readonly', s => s.get(k)), del:k => run('readwrite', s => s.delete(k)), clear:() => run('readwrite', s => s.clear()) };
 })();
 const photoKeys = new Map();   // photo data -> { key, stored }
 const isPhoto = v => typeof v === 'string' && v.startsWith('data:image');
@@ -2201,8 +2207,13 @@ async function enterPin(msg) {
   const entered = await ask(tr(msg), 'pin');
   if (entered === null) return false;
   if (entered === localStorage.getItem('amsAdv3_pin')) return true;
-  await ask(tr('pinWrong'), 'tell');
-  return false;
+  if (!await ask(tr('pinWrong'), 'sure')) return false;
+  // Forgotten PIN: a sum with a four-digit answer, then a new PIN
+  const n = () => 34 + Math.floor(Math.random() * 56), a = n(), b = n();
+  const answer = await ask(tr('pinSum').replace('{sum}', `${a} × ${b}`), 'pin');
+  if (answer === null) return false;
+  if (Number(answer) !== a * b) { await ask(tr('pinSumWrong'), 'tell'); return false; }
+  return choosePin('pinNew', 'pinNewConfirm', 'pinMismatch2');
 }
 async function parentGate(cb) {
   const ok = localStorage.getItem('amsAdv3_pin')
@@ -2630,6 +2641,8 @@ function handlePhotoFile(event, missionId) {
     processPhotoData(c.toDataURL('image/jpeg', 0.6), missionId);
     URL.revokeObjectURL(url);
   };
+  img.onerror = () => { URL.revokeObjectURL(url); ask(tr('photoBad'), 'tell'); };
+  event.target.value = '';   // so the same photo can be chosen again
   img.src = url;
 }
 
@@ -2794,7 +2807,7 @@ function renderCards() {
       const r = CARDS[m.id][0], got = S.done.includes(m.id);
       const label = got ? t_title(m) : districtName(m.region);
       return `<div class="acard r-${r}${got ? '' : ' locked'}" role="button" tabindex="0"
-        aria-label="${got ? t_title(m) : (nl ? 'Nog niet verdiend' : 'Not yet earned')} — ${RARITY[r][nl?'nl':'en']}"
+        aria-label="${label} ${RARITY[r][nl?'nl':'en']}${got ? '' : (nl ? ', nog niet verdiend' : ', not yet earned')}"
         onclick="${got ? `showCardReveal(${m.id},false)` : `openMission(${m.id})`}"
         onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}">
         <div class="ac-ic">${got ? m.icon : '❔'}</div>
@@ -2862,8 +2875,8 @@ function checkBadges(quiet) {
 }
 
 function triggerGrandFinale() {
-  if (S.grandFinale) return;          // only fire once
-  S.grandFinale = true;
+  if (S.finales[S.mode]) return;      // once for each age group
+  S.finales[S.mode] = true;
   saveS();
 
   // Reset overlay to step 1
@@ -3475,6 +3488,17 @@ function openLightbox(src) {
   img.src = src;
   img.style.display = 'block';
   document.getElementById('lbModal').classList.add('active');
+}
+async function deletePhoto() {
+  const src = document.getElementById('lbImg').src;
+  if (!await ask(tr('photoSure'), 'sure')) return;
+  for (const e of [...S.journal, ...Object.values(S.drafts)]) e.photos = (e.photos || []).filter(p => p !== src);
+  const rec = photoKeys.get(src); photoKeys.delete(src);
+  await saveS();
+  if (rec) Photos.del(rec.key).catch(() => {});
+  closeModal('lbModal');
+  renderJournal();
+  if (document.getElementById('mModal').classList.contains('active')) openMission(currentMissionId);
 }
 function closeModal(id) {
   if (id==='mModal') stopReading();
